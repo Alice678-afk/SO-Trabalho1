@@ -6,7 +6,7 @@ static struct Conta contas[N_CONTAS];
 int mercado_init(long long saldo_inicial, int acoes_iniciais) {
 
     if (saldo_inicial < 0 || acoes_iniciais < 0) {
-        fprintf(stderr, "mercado_init: saldo_inicial negativo (%lld) e acoes_iniciais negativas (%d)", saldo_inicial, acoes_iniciais);
+        fprintf(stderr, "mercado_init: saldo_inicial negativo (%lld) e acoes_iniciais negativas (%d)\n", saldo_inicial, acoes_iniciais);
         return -1;
     }
 
