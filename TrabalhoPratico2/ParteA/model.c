@@ -23,6 +23,53 @@ int mercado_init(long long saldo_inicial, int acoes_iniciais) {
     return 0; 
 }
 
+struct Conta *conta_obter(int id){
+
+    if (id < 0 || id >= N_CONTAS)
+        return NULL;
+    return &contas[id];
+}
+
+int conta_reservar_fundos(struct Conta *c, long long valor){
+    if (c == NULL || valor <= 0)
+        return -1;
+    if (c->saldo < valor)
+        return -1;
+    c->saldo -= valor;
+    c->saldo_reservado += valor;
+    return 0;
+}
+
+int conta_libertar_fundos(struct Conta *c, long long valor){
+    if (c == NULL || valor <= 0)
+        return -1;
+    if (c->saldo_reservado < valor)
+        return -1;
+    c->saldo_reservado -= valor;
+    c->saldo += valor;
+    return 0;
+}
+
+int conta_reservar_acoes(struct Conta *c, int acao, int qtd){
+    if (c == NULL || acao < 0 || acao >= N_ACOES || qtd <= 0)
+        return -1;
+    if (c->acoes[acao] < qtd)
+        return -1;
+    c->acoes[acao] -= qtd;
+    c->acoes_reservadas[acao] += qtd;
+    return 0;
+}
+
+int conta_libertar_acoes(struct Conta *c, int acao, int qtd){
+    if (c == NULL || acao < 0 || acao >= N_ACOES || qtd <= 0)
+        return -1;
+    if (c->acoes_reservadas[acao] < qtd)
+        return -1;
+    c->acoes_reservadas[acao] -= qtd;
+    c->acoes[acao] += qtd;
+    return 0;    
+}
+
 void mercado_imprimir(void) {
     for (int i = 0; i < N_CONTAS; i++) {
         printf("conta %d (corretora %d): saldo=%lld reservado=%lld acoes=[", contas[i].id, contas[i].corretora, contas[i].saldo, contas[i].saldo_reservado);
