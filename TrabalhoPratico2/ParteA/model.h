@@ -26,6 +26,7 @@ typedef enum {
     ORDEM_VENDA
 } TipoOrdem;
 
+/** @brief Uma ordem de compra ou venda. */
 typedef struct {
     int id;
     int conta_id;
@@ -35,15 +36,6 @@ typedef struct {
     long long preco;
     EstadoOrdem estado;
 } Ordem;
-
-typedef struct {
-    N_ORDENS_MAX = 64;
-    static LivroOrdens livro_ordens[N_ACOES];
-    int proximo;
-    pthread_mutex_t lock; /**< Mutex para garantir acesso thread-safe à conta */
-}
-
-static struct Conta contas[N_CONTAS];
 
 /**
  * @brief Representa a conta de um investidor e os seus ativos.

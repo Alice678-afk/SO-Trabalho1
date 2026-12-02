@@ -51,8 +51,9 @@ int mercado_init(long long saldo_inicial, int acoes_iniciais) {
             contas[i].acoes_reservadas[a] = 0;
         }
 
-        if (pthread_mutex_init(&contas[i].lock, NULL) != 0) {
-            fprintf(stderr, "[ERRO] mercado_init: falha ao inicializar mutex da conta %d\n", i);
+        int ret = pthread_mutex_init(&contas[i].lock, NULL);
+        if (ret != 0) {
+            fprintf(stderr, "[ERRO] pthread_mutex_init: %s\n", strerror(ret));
             /* Limpa os mutexes já inicializados antes de abortar */
             for (int j = 0; j < i; j++) {
                 pthread_mutex_destroy(&contas[j].lock);
@@ -73,6 +74,24 @@ void mercado_destroy(void) {
     }
 }
 
+void mercado_imprimir(void) {
+    for (int i = 0; i < N_CONTAS; i++) {
+        struct Conta *c = &contas[i];
+        if (bloquear(c) != 0) {
+            continue;                      /* não consegui bloquear: salta esta conta */
+        }
+
+        printf("Conta %d (Corretora %d) | Saldo: %lld (Res: %lld) | Ações: [",
+               c->id, c->corretora, c->saldo, c->saldo_reservado);
+        for (int a = 0; a < N_ACOES; a++) {
+            printf("%d ", c->acoes[a]);
+        }
+        printf("]\n");
+
+        desbloquear(c);
+    }
+}
+
 /* OPERAÇÕES SOBRE CONTAS                                                    */
 
 struct Conta *conta_obter(int id) {
@@ -87,7 +106,7 @@ int conta_reservar_fundos(struct Conta *c, long long valor) {
         return -1;
     }
 
-    if (bloquear() != 0) {
+    if (bloquear(c) != 0) {
         return -1;
     }
 
@@ -104,18 +123,20 @@ int conta_reservar_fundos(struct Conta *c, long long valor) {
 }
 
 int conta_libertar_fundos(struct Conta *c, long long valor) {
-    if (c == NULL || valor <= 0 || c->saldo_reservado < valor) {
+    if (c == NULL || valor <= 0) {
         return -1;
     }
 
-    if (bloquear() != 0) {
+    if (bloquear(c) != 0) {
         return -1;
     }
 
-    if (c->saldo >= valor) {
-    c->saldo_reservado -= valor;
-    c->saldo           += valor;
-    resultado = 0;
+    int resultado = -1;
+
+    if (c->saldo_reservado >= valor) {
+        c->saldo_reservado -= valor;
+        c->saldo           += valor;
+        resultado = 0;
     }
 
     desbloquear(c);
@@ -123,24 +144,28 @@ int conta_libertar_fundos(struct Conta *c, long long valor) {
 }
 
 int conta_reservar_acoes(struct Conta *c, int acao, int qtd) {
-    if (c == NULL || acao < 0 || acao >= N_ACOES || qtd <= 0 || c->acoes[acao] < qtd) {
+    if (c == NULL || acao < 0 || acao >= N_ACOES || qtd <= 0) {
         return -1;
     }
 
-    if (bloquear() != 0) {
+    if (bloquear(c) != 0) {
         return -1;
     }
 
-    c->acoes[acao]            -= qtd;
-    c->acoes_reservadas[acao] += qtd;
-    resultado 0;
+    int resultado = -1;
+
+    if (c->acoes[acao] >= qtd) {
+        c->acoes[acao]            -= qtd;
+        c->acoes_reservadas[acao] += qtd;
+        resultado = 0;
+    }
 
     desbloquear(c);
     return resultado
 }
 
 int conta_libertar_acoes(struct Conta *c, int acao, int qtd) {
-    if (c == NULL || acao < 0 || acao >= N_ACOES || qtd <= 0 || c->acoes_reservadas[acao] < qtd) {
+    if (c == NULL || acao < 0 || acao >= N_ACOES || qtd <= 0) {
         return -1;
     }
 
@@ -148,9 +173,13 @@ int conta_libertar_acoes(struct Conta *c, int acao, int qtd) {
         return -1;
     }   
 
-    c->acoes_reservadas[acao] -= qtd;
-    c->acoes[acao]            += qtd;
-    resultado = 0;
+    int resultado = -1;
+
+    if (c->acoes_reservadas[acao] >= qtd) {
+        c->acoes_reservadas[acao] -= qtd;
+        c->acoes[acao]            += qtd;
+        resultado = 0;
+    }
 
     desbloquear(c);
     return resultado;
@@ -201,20 +230,4 @@ int ordem_ler(int id, Ordem *destino) {
 
     desbloquear(&livro->lock);
     return 0;
-}
-
-void mercado_imprimir(void) {
-    for (int i = 0; i < N_CONTAS; i++) {
-        printf("Conta %d (Corretora %d) | Saldo: %lld (Res: %lld) | Ações: [",
-               contas[i].id,
-               contas[i].corretora,
-               contas[i].saldo,
-               contas[i].saldo_reservado);
-
-        for (int a = 0; a < N_ACOES; a++) {
-            printf("%d ", contas[i].acoes[a]);
-        }
-        
-        printf("]\n");
-    }
 }

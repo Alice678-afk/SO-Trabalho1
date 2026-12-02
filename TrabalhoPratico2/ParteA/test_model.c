@@ -3,17 +3,23 @@
 
 int main(void)
 {
-    if (mercado_init(100000, 10) != 0)             // caso normal: tem de devolver 0
-        return 1;
-    mercado_imprimir();
-
-    struct Conta *c1 = conta_obter(1);       // c1 é uma nota com o endereço da conta1
-    if (c1 == NULL)                        // verifica SEMPRE antes de usar um endereço
+    if (mercado_init(100000, 10) != 0)      /* 1000,00 EUR e 10 ações de cada título por conta */
         return 1;
 
-    if (conta_obter(99) == NULL)            // mesa que não existe
-        printf("conta 99: nao existe (NULL)\n");
+    struct Conta *c = conta_obter(0);       /* pega na conta 0 */
+    if (c == NULL) {
+        mercado_destroy();
+        return 1;
+    }
 
-    printf("caso invalido devolve: %d (esperado -1)\n", mercado_init(-1, 10));   // caso de erro
+    printf("reservar 30000: %d (esperado 0)\n", conta_reservar_fundos(c, 30000));
+    printf("saldo=%lld reservado=%lld (esperado 70000 e 30000)\n", c->saldo, c->saldo_reservado);
+    printf("reservar 80000: %d (esperado -1, so ha 70000 livres)\n", conta_reservar_fundos(c, 80000));
+    printf("libertar 30000: %d (esperado 0)\n", conta_libertar_fundos(c, 30000));
+    printf("reservar 5 acoes do titulo 2: %d (esperado 0)\n", conta_reservar_acoes(c, 2, 5));
+    printf("reservar 9 acoes do titulo 2: %d (esperado -1, so ha 5 livres)\n", conta_reservar_acoes(c, 2, 9));
+
+    mercado_imprimir();                     /* mostra o estado de todas as contas */
+    mercado_destroy();                      /* liberta os mutexes */
     return 0;
 }
