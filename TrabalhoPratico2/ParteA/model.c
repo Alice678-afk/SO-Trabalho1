@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <pthread.h>
-#include <string.h>
+#include <string.h> //strerror
 #include "model.h"
 
 /* ESTADO INTERNO DO MÓDULO                                                  */
@@ -41,6 +41,7 @@ int mercado_init(long long saldo_inicial, int acoes_iniciais) {
 
     for (int i = 0; i < N_CONTAS; i++) {
         contas[i].id              = i;
+        /* Distribui as contas pelas corretoras de forma alternada */
         contas[i].corretora       = i % N_CORRETORAS;
         contas[i].saldo           = saldo_inicial;
         contas[i].saldo_reservado = 0;
@@ -58,7 +59,6 @@ int mercado_init(long long saldo_inicial, int acoes_iniciais) {
             }
             return -1;
         }
-
     }
 
     return 0;
@@ -66,23 +66,10 @@ int mercado_init(long long saldo_inicial, int acoes_iniciais) {
 
 void mercado_destroy(void) {
     for (int i = 0; i < N_CONTAS; i++) {
-        pthread_mutex_destroy(&contas[i].lock);
-    }
-}
-
-void mercado_imprimir(void) {
-    for (int i = 0; i < N_CONTAS; i++) {
-        printf("Conta %d (Corretora %d) | Saldo: %lld (Res: %lld) | Ações: [",
-               contas[i].id,
-               contas[i].corretora,
-               contas[i].saldo,
-               contas[i].saldo_reservado);
-
-        for (int a = 0; a < N_ACOES; a++) {
-            printf("%d ", contas[i].acoes[a]);
+        int ret = pthread_mutex_destroy(&contas[i].lock);
+        if (ret != 0) {
+            fprintf(stderr, "pthread_mutex_destroy: %s\n", strerror(ret));
         }
-        
-        printf("]\n");
     }
 }
 
@@ -100,9 +87,20 @@ int conta_reservar_fundos(struct Conta *c, long long valor) {
         return -1;
     }
 
-    c->saldo           -= valor;
-    c->saldo_reservado += valor;
-    return 0;
+    if (bloquear() != 0) {
+        return -1;
+    }
+
+    int resultado = -1;
+
+    if (c->saldo >= valor) {
+        c->saldo           -= valor;
+        c->saldo_reservado += valor;
+        resultado = 0;
+    }
+
+    desbloquear(c);
+    return resultado;
 }
 
 int conta_libertar_fundos(struct Conta *c, long long valor) {
@@ -110,9 +108,18 @@ int conta_libertar_fundos(struct Conta *c, long long valor) {
         return -1;
     }
 
+    if (bloquear() != 0) {
+        return -1;
+    }
+
+    if (c->saldo >= valor) {
     c->saldo_reservado -= valor;
     c->saldo           += valor;
-    return 0;
+    resultado = 0;
+    }
+
+    desbloquear(c);
+    return resultado;
 }
 
 int conta_reservar_acoes(struct Conta *c, int acao, int qtd) {
@@ -120,9 +127,16 @@ int conta_reservar_acoes(struct Conta *c, int acao, int qtd) {
         return -1;
     }
 
+    if (bloquear() != 0) {
+        return -1;
+    }
+
     c->acoes[acao]            -= qtd;
     c->acoes_reservadas[acao] += qtd;
-    return 0;
+    resultado 0;
+
+    desbloquear(c);
+    return resultado
 }
 
 int conta_libertar_acoes(struct Conta *c, int acao, int qtd) {
@@ -130,7 +144,30 @@ int conta_libertar_acoes(struct Conta *c, int acao, int qtd) {
         return -1;
     }
 
+    if (bloquear(c) != 0) {
+        return -1;
+    }   
+
     c->acoes_reservadas[acao] -= qtd;
     c->acoes[acao]            += qtd;
-    return 0;
+    resultado = 0;
+
+    desbloquear(c);
+    return resultado;
+}
+
+void mercado_imprimir(void) {
+    for (int i = 0; i < N_CONTAS; i++) {
+        printf("Conta %d (Corretora %d) | Saldo: %lld (Res: %lld) | Ações: [",
+               contas[i].id,
+               contas[i].corretora,
+               contas[i].saldo,
+               contas[i].saldo_reservado);
+
+        for (int a = 0; a < N_ACOES; a++) {
+            printf("%d ", contas[i].acoes[a]);
+        }
+        
+        printf("]\n");
+    }
 }

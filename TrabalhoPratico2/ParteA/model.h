@@ -12,17 +12,17 @@
 /* ESTRUTURAS DE DADOS                                                       */
 
 /**
- * @brief Representa a conta de um investidor e os seus ativos bloqueados.
+ * @brief Representa a conta de um investidor e os seus ativos.
  */
 struct Conta {
     int id;
     int corretora;
     
-    long long saldo;
-    long long saldo_reservado;
+    long long saldo;            /**< Saldo disponível para compras */
+    long long saldo_reservado;  /**< Saldo preso em ordens pendentes */
     
-    int acoes[N_ACOES];
-    int acoes_reservadas[N_ACOES];
+    int acoes[N_ACOES];            /**< Ações disponíveis para venda */
+    int acoes_reservadas[N_ACOES]; /**< Ações presas em ordens pendentes */
     
     pthread_mutex_t lock; /**< Mutex para garantir acesso thread-safe à conta */
 };
@@ -31,7 +31,7 @@ struct Conta {
 
 /**
  * @brief Inicializa o estado global do mercado e as respetivas contas.
- * @return 0 em caso de sucesso, ou um valor negativo em caso de erro.
+ * @return 0 em caso de sucesso, ou -1 em caso de erro.
  */
 int mercado_init(long long saldo_inicial, int acoes_iniciais);
 
@@ -53,10 +53,33 @@ void mercado_destroy(void);
  */
 struct Conta *conta_obter(int id);
 
+/**
+ * @brief Passa um valor do saldo disponível para o saldo reservado.
+ * Nota: Quem chamar esta função tem de bloquear o mutex da conta antes.
+ * @return 0 se correr bem, -1 se não houver saldo ou os dados forem inválidos.
+ */
 int conta_reservar_fundos(struct Conta *c, long long valor);
+
+/**
+ * @brief Devolve um valor do saldo reservado para o saldo disponível.
+ * Nota: Requer o mutex da conta bloqueado.
+ * @return 0 se correr bem, -1 em caso de erro.
+ */
 int conta_libertar_fundos(struct Conta *c, long long valor);
 
+/**
+ * @brief Passa ações disponíveis para reservadas (para ordens de venda).
+ * Nota: Requer o mutex da conta bloqueado.
+ * @return 0 se correr bem, -1 se não houver ações suficientes ou dados inválidos.
+ */
 int conta_reservar_acoes(struct Conta *c, int acao, int qtd);
+
+/**
+ * @brief Devolve ações reservadas para disponíveis (ex: ordem cancelada).
+ * Nota: Requer o mutex da conta bloqueado.
+ * @return 0 se correr bem, -1 em caso de erro.
+ */
 int conta_libertar_acoes(struct Conta *c, int acao, int qtd);
 
 #endif /* MODEL_H */
+
