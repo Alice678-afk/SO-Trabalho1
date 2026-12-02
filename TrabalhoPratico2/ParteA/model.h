@@ -12,6 +12,40 @@
 /* ESTRUTURAS DE DADOS                                                       */
 
 /**
+ * @brief Representa o estado de uma ordem de compra ou venda no mercado.
+ */
+typedef enum {
+    ORDEM_LIVRE,
+    ORDEM_PENDENTE,
+    ORDEM_EXECUTADA,
+    ORDEM_ABORTADA,
+} EstadoOrdem;
+
+typedef enum {
+    ORDEM_COMPRA,
+    ORDEM_VENDA
+} TipoOrdem;
+
+typedef struct {
+    int id;
+    int conta_id;
+    TipoOrdem tipo;
+    int acao;
+    int qtd;
+    long long preco;
+    EstadoOrdem estado;
+} Ordem;
+
+typedef struct {
+    N_ORDENS_MAX = 64;
+    static LivroOrdens livro_ordens[N_ACOES];
+    int proximo;
+    pthread_mutex_t lock; /**< Mutex para garantir acesso thread-safe à conta */
+}
+
+static struct Conta contas[N_CONTAS];
+
+/**
  * @brief Representa a conta de um investidor e os seus ativos.
  */
 struct Conta {

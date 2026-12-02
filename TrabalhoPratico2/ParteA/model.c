@@ -156,6 +156,53 @@ int conta_libertar_acoes(struct Conta *c, int acao, int qtd) {
     return resultado;
 }
 
+int ordem_submeter(int conta_id, TipoOrdem tipo, int acao, int qtd, long long preco) {
+    struct Conta *c = conta_obter(conta_id);
+    if (c == NULL || acao < 0 || acao >= N_ACOES || qtd <= 0 || preco <= 0) {
+        return -1;
+    }
+
+    if (bloquear(c) != 0) {
+        return -1;
+    }
+
+    int resultado = -1;
+
+    if (tipo == ORDEM_COMPRA) {
+        long long total = (long long)qtd * preco;
+        if (c->saldo >= total) {
+            c->saldo           -= total;
+            c->saldo_reservado += total;
+            resultado = 0;
+        }
+    } else if (tipo == ORDEM_VENDA) {
+        if (c->acoes[acao] >= qtd) {
+            c->acoes[acao]            -= qtd;
+            c->acoes_reservadas[acao] += qtd;
+            resultado = 0;
+        }
+    }
+
+    desbloquear(c);
+    return resultado;
+}
+
+int ordem_ler(int id, Ordem *destino) {
+    if (id < 0 || id >= N_ORDENS_MAX || destino == NULL) {
+        return -1;
+    }
+
+    LivroOrdens *livro = &livro_ordens[id];
+    if (bloquear(&livro->lock) != 0) {
+        return -1;
+    }
+
+    *destino = livro->ordens[id];
+
+    desbloquear(&livro->lock);
+    return 0;
+}
+
 void mercado_imprimir(void) {
     for (int i = 0; i < N_CONTAS; i++) {
         printf("Conta %d (Corretora %d) | Saldo: %lld (Res: %lld) | Ações: [",
