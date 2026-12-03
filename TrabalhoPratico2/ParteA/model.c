@@ -7,6 +7,8 @@
 
 static struct Conta contas[N_CONTAS];
 
+static LivroOrdens livros[N_ACOES];
+
 /* GESTÃO DE CONCORRÊNCIA                                                     */
 
 static int bloquear(struct Conta *c) {
@@ -28,6 +30,39 @@ static int desbloquear(struct Conta *c) {
         return -1;
     }
     return 0;
+}
+
+static int livros_inicializar(void) {
+    int inicializados = 0;
+
+    for (int i = 0; i < N_ACOES; i++) {
+        livros[i].proximo_id = 0;
+
+        int ret = pthread_mutex_init(&livros[i].lock, NULL);
+        if (ret != 0) {
+            fprintf(stderr, "[ERRO] pthread_mutex_init: %s\n", strerror(ret));
+            goto erro;
+        }
+
+        ret = pthread_cond_init(&livros[i].cond, NULL);
+        if (ret != 0) {
+            fprintf(stderr, "[ERRO] pthread_cond_init: %s\n", strerror(ret));
+            pthread_mutex_destroy(&livros[i].lock);
+            goto erro;
+        }
+
+        inicializados++;
+    }
+
+    return 0;
+
+erro:
+    for (int j = 0; j< inicializados; j++) {
+        pthread_cond_destroy(&livros[j].cond);
+        pthread_mutex_destroy(&livros[j].lock);
+    }
+
+    return -1:
 }
 
 /* GESTÃO DO MERCADO                                                         */
@@ -60,6 +95,14 @@ int mercado_init(long long saldo_inicial, int acoes_iniciais) {
             }
             return -1;
         }
+    }
+
+    if (livros_inicializar() != 0) {
+        for (int i = 0; i < N_CONTAS; i++) {
+            pthread_mutex_destroy(&contas[i].lock);
+        }
+
+        return -1;
     }
 
     return 0;
@@ -102,7 +145,7 @@ struct Conta *conta_obter(int id) {
 }
 
 int conta_reservar_fundos(struct Conta *c, long long valor) {
-    if (c == NULL || valor <= 0 || c->saldo < valor) {
+    if (c == NULL || valor <= 0) {
         return -1;
     }
 
@@ -161,7 +204,7 @@ int conta_reservar_acoes(struct Conta *c, int acao, int qtd) {
     }
 
     desbloquear(c);
-    return resultado
+    return resultado;
 }
 
 int conta_libertar_acoes(struct Conta *c, int acao, int qtd) {
@@ -216,18 +259,4 @@ int ordem_submeter(int conta_id, TipoOrdem tipo, int acao, int qtd, long long pr
     return resultado;
 }
 
-int ordem_ler(int id, Ordem *destino) {
-    if (id < 0 || id >= N_ORDENS_MAX || destino == NULL) {
-        return -1;
-    }
 
-    LivroOrdens *livro = &livro_ordens[id];
-    if (bloquear(&livro->lock) != 0) {
-        return -1;
-    }
-
-    *destino = livro->ordens[id];
-
-    desbloquear(&livro->lock);
-    return 0;
-}

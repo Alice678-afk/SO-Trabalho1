@@ -8,6 +8,7 @@
 #define N_CONTAS     8  /**< Número total de contas no sistema */
 #define N_ACOES      4  /**< Número de tipos de ações disponíveis */
 #define N_CORRETORAS 2  /**< Número de corretoras ativas */
+#define N_ORDENS_MAX  64 /**< Número máximo de ordens guardadas por livro */
 
 /* ESTRUTURAS DE DADOS                                                       */
 
@@ -36,6 +37,13 @@ typedef struct {
     long long preco;
     EstadoOrdem estado;
 } Ordem;
+
+typedef struct {
+    Ordem ordens[N_ORDENS_MAX];
+    int proximo_id;
+    pthread_mutex_t lock;
+    pthread_cond_t cond;
+} LivroOrdens;
 
 /**
  * @brief Representa a conta de um investidor e os seus ativos.
