@@ -39,6 +39,12 @@ static int livros_inicializar(void) {
     for (int i = 0; i < N_ACOES; i++) {
         livros[i].proximo_id = 0;
 
+        memset(livros[i].ordens, 0, sizeof(livros[i].ordens));
+
+        for (int j = 0; j < N_ORDENS_MAX; j++) {
+            livros[i].ordens[j].estado = ORDEM_LIVRE;
+        }
+
         int ret = pthread_mutex_init(&livros[i].lock, NULL);
         if (ret != 0) {
             fprintf(stderr, "[ERRO] pthread_mutex_init: %s\n", strerror(ret));
@@ -496,6 +502,9 @@ int ordem_esperar(int acao, int id_ordem) {
     }
 
     int estado = ordem->estado;
+
+    /* Libertar a posição depois de obter o resultado */
+    ordem->estado = ORDEM_LIVRE;
 
     pthread_mutex_unlock(&livro->lock);
 
