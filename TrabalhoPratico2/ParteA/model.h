@@ -9,6 +9,7 @@
 #define N_ACOES      4  /**< Número de tipos de ações disponíveis */
 #define N_CORRETORAS 2  /**< Número de corretoras ativas */
 #define N_ORDENS_MAX  64 /**< Número máximo de ordens guardadas por livro */
+#define N_ORDENS_TOTAL_MAX (N_ACOES * N_ORDENS_MAX) /**< Número máximo de ordens no mercado */
 
 /* ESTRUTURAS DE DADOS                                                       */
 
@@ -96,33 +97,36 @@ int conta_reservar_fundos(struct Conta *c, long long valor);
 
 /**
  * @brief Devolve um valor do saldo reservado para o saldo disponível.
- * Nota: Requer o mutex da conta bloqueado.
+ * Nota: A função bloqueia e desbloqueia internamente o mutex da conta.
  * @return 0 se correr bem, -1 em caso de erro.
  */
 int conta_libertar_fundos(struct Conta *c, long long valor);
 
 /**
  * @brief Passa ações disponíveis para reservadas (para ordens de venda).
- * Nota: Requer o mutex da conta bloqueado.
+ * Nota: A função bloqueia e desbloqueia internamente o mutex da conta.
  * @return 0 se correr bem, -1 se não houver ações suficientes ou dados inválidos.
  */
 int conta_reservar_acoes(struct Conta *c, int acao, int qtd);
 
 /**
  * @brief Devolve ações reservadas para disponíveis (ex: ordem cancelada).
- * Nota: Requer o mutex da conta bloqueado.
+ * Nota: A função bloqueia e desbloqueia internamente o mutex da conta.
  * @return 0 se correr bem, -1 em caso de erro.
  */
 int conta_libertar_acoes(struct Conta *c, int acao, int qtd);
 
-#endif /* MODEL_H */
-
 /* GESTÃO DE ORDENS */
 
-/**
- * @brief Submete uma ordem de compra ou venda no mercado.
- * @param id_ordem Onde guardar o identificador atribuído à ordem.
- * @return 0 se correr bem, -1 em caso de erro.
- */
 int ordem_submeter(int conta_id, TipoOrdem tipo, int acao,
                    int qtd, long long preco, int *id_ordem);
+
+int ordens_pendentes_obter(Ordem *destino, int capacidade);
+
+int ordem_abortar(int acao, int id_ordem);
+
+int ordem_esperar(int acao, int id_ordem);
+
+int ordem_marcar_executada(int acao, int id_ordem);
+
+#endif /* MODEL_H */

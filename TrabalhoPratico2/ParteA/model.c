@@ -333,4 +333,208 @@ int ordem_submeter(int conta_id, TipoOrdem tipo, int acao,
     return 0;
 }
 
+int ordens_pendentes_obter(Ordem *destino, int capacidade) {
+    if (destino == NULL || capacidade <= 0) {
+        return -1;
+    }
+
+    int bloqueados = 0;
+
+    /* Bloquear todos os livros */
+    for (int a = 0; a < N_ACOES; a++) {
+        int ret = pthread_mutex_lock(&livros[a].lock);
+
+        if (ret != 0) {
+            fprintf(stderr, "[ERRO] pthread_mutex_lock: %s\n",
+                    strerror(ret));
+
+            for (int j = bloqueados - 1; j >= 0; j--) {
+                pthread_mutex_unlock(&livros[j].lock);
+            }
+
+            return -1;
+        }
+
+        bloqueados++;
+    }
+
+    int total = 0;
+
+    /* Copiar apenas as ordens pendentes */
+    for (int a = 0; a < N_ACOES; a++) {
+        for (int i = 0; i < N_ORDENS_MAX; i++) {
+
+            if (livros[a].ordens[i].estado == ORDEM_PENDENTE) {
+
+                if (total >= capacidade) {
+                    for (int j = N_ACOES - 1; j >= 0; j--) {
+                        pthread_mutex_unlock(&livros[j].lock);
+                    }
+
+                    return -1;
+                }
+
+                destino[total] = livros[a].ordens[i];
+                total++;
+            }
+        }
+    }
+
+    /* Desbloquear os livros */
+    for (int a = N_ACOES - 1; a >= 0; a--) {
+        pthread_mutex_unlock(&livros[a].lock);
+    }
+
+    return total;
+}
+
+int ordem_abortar(int acao, int id_ordem) {
+    if (acao < 0 || acao >= N_ACOES || id_ordem <= 0) {
+        return -1;
+    }
+
+    LivroOrdens *livro = &livros[acao];
+
+    int ret = pthread_mutex_lock(&livro->lock);
+    if (ret != 0) {
+        fprintf(stderr, "[ERRO] pthread_mutex_lock: %s\n",
+                strerror(ret));
+        return -1;
+    }
+
+    /* Procurar a ordem pendente */
+    Ordem *ordem = NULL;
+
+    for (int i = 0; i < N_ORDENS_MAX; i++) {
+        if (livro->ordens[i].id == id_ordem &&
+            livro->ordens[i].estado == ORDEM_PENDENTE) {
+
+            ordem = &livro->ordens[i];
+            break;
+        }
+    }
+
+    if (ordem == NULL) {
+        pthread_mutex_unlock(&livro->lock);
+        return -1;
+    }
+
+    /* Obter a conta que submeteu a ordem */
+    struct Conta *c = conta_obter(ordem->conta_id);
+
+    if (c == NULL) {
+        pthread_mutex_unlock(&livro->lock);
+        return -1;
+    }
+
+    /* Devolver os recursos reservados */
+    int resultado = -1;
+
+    if (ordem->tipo == ORDEM_COMPRA) {
+        long long total = (long long)ordem->qtd * ordem->preco;
+        resultado = conta_libertar_fundos(c, total);
+
+    } else if (ordem->tipo == ORDEM_VENDA) {
+        resultado = conta_libertar_acoes(c, ordem->acao, ordem->qtd);
+    }
+
+    if (resultado != 0) {
+        pthread_mutex_unlock(&livro->lock);
+        return -1;
+    }
+
+    /* Marcar a ordem como abortada */
+    ordem->estado = ORDEM_ABORTADA;
+
+    /* Acordar threads que estejam à espera */
+    pthread_cond_broadcast(&livro->cond);
+
+    pthread_mutex_unlock(&livro->lock);
+
+    return 0;
+}
+
+int ordem_esperar(int acao, int id_ordem) {
+    if (acao < 0 || acao >= N_ACOES || id_ordem <= 0) {
+        return -1;
+    }
+
+    LivroOrdens *livro = &livros[acao];
+
+    int ret = pthread_mutex_lock(&livro->lock);
+    if (ret != 0) {
+        fprintf(stderr, "[ERRO] pthread_mutex_lock: %s\n",
+                strerror(ret));
+        return -1;
+    }
+
+    Ordem *ordem = NULL;
+
+    /* Procurar a ordem */
+    for (int i = 0; i < N_ORDENS_MAX; i++) {
+        if (livro->ordens[i].id == id_ordem) {
+            ordem = &livro->ordens[i];
+            break;
+        }
+    }
+
+    if (ordem == NULL) {
+        pthread_mutex_unlock(&livro->lock);
+        return -1;
+    }
+
+    /* Esperar enquanto a ordem estiver pendente */
+    while (ordem->estado == ORDEM_PENDENTE) {
+        ret = pthread_cond_wait(&livro->cond, &livro->lock);
+
+        if (ret != 0) {
+            fprintf(stderr, "[ERRO] pthread_cond_wait: %s\n",
+                    strerror(ret));
+            pthread_mutex_unlock(&livro->lock);
+            return -1;
+        }
+    }
+
+    int estado = ordem->estado;
+
+    pthread_mutex_unlock(&livro->lock);
+
+    return estado;
+}
+
+
+int ordem_marcar_executada(int acao, int id_ordem) {
+    if (acao < 0 || acao >= N_ACOES || id_ordem <= 0) {
+        return -1;
+    }
+
+    LivroOrdens *livro = &livros[acao];
+
+    int ret = pthread_mutex_lock(&livro->lock);
+    if (ret != 0) {
+        fprintf(stderr, "[ERRO] pthread_mutex_lock: %s\n",
+                strerror(ret));
+        return -1;
+    }
+
+    /* Procurar a ordem pendente */
+    for (int i = 0; i < N_ORDENS_MAX; i++) {
+        Ordem *ordem = &livro->ordens[i];
+
+        if (ordem->id == id_ordem &&
+            ordem->estado == ORDEM_PENDENTE) {
+
+            ordem->estado = ORDEM_EXECUTADA;
+
+            pthread_cond_broadcast(&livro->cond);
+            pthread_mutex_unlock(&livro->lock);
+
+            return 0;
+        }
+    }
+
+    pthread_mutex_unlock(&livro->lock);
+    return -1;
+}
+
 
