@@ -241,7 +241,9 @@ int conta_libertar_acoes(struct Conta *c, int acao, int qtd) {
     return resultado;
 }
 
-int ordem_submeter(int conta_id, TipoOrdem tipo, int acao, int qtd, long long preco, int *id_ordem) {
+int ordem_submeter(int conta_id, TipoOrdem tipo, int acao,
+                   int qtd, long long preco, int *id_ordem) {
+
     struct Conta *c = conta_obter(conta_id);
 
     if (c == NULL || id_ordem == NULL ||
@@ -254,9 +256,9 @@ int ordem_submeter(int conta_id, TipoOrdem tipo, int acao, int qtd, long long pr
         return -1;
     }
 
-    long long total = (long long) qtd * preco;
+    long long total = (long long)qtd * preco;
 
-    // Reservar os recursos necessários à ordem
+    /* Reservar os recursos necessários à ordem */
     if (tipo == ORDEM_COMPRA) {
         if (conta_reservar_fundos(c, total) != 0) {
             return -1;
@@ -269,6 +271,7 @@ int ordem_submeter(int conta_id, TipoOrdem tipo, int acao, int qtd, long long pr
         return -1;
     }
 
+    /* Obter e bloquear o livro da ação */
     LivroOrdens *livro = &livros[acao];
 
     int ret = pthread_mutex_lock(&livro->lock);
@@ -284,6 +287,50 @@ int ordem_submeter(int conta_id, TipoOrdem tipo, int acao, int qtd, long long pr
 
         return -1;
     }
+
+    /* Procurar uma posição livre */
+    int posicao = -1;
+
+    for (int i = 0; i < N_ORDENS_MAX; i++) {
+        if (livro->ordens[i].estado == ORDEM_LIVRE) {
+            posicao = i;
+            break;
+        }
+    }
+
+    /* Se o livro estiver cheio, devolver os recursos */
+    if (posicao == -1) {
+        pthread_mutex_unlock(&livro->lock);
+
+        if (tipo == ORDEM_COMPRA) {
+            conta_libertar_fundos(c, total);
+        } else {
+            conta_libertar_acoes(c, acao, qtd);
+        }
+
+        return -1;
+    }
+
+    /* Preencher a ordem */
+    Ordem *ordem = &livro->ordens[posicao];
+
+    ordem->id = ++livro->proximo_id;
+    ordem->conta_id = conta_id;
+    ordem->tipo = tipo;
+    ordem->acao = acao;
+    ordem->qtd = qtd;
+    ordem->preco = preco;
+    ordem->estado = ORDEM_PENDENTE;
+
+    /* Devolver o ID atribuído */
+    *id_ordem = ordem->id;
+
+    /* Avisar as threads à espera de alterações */
+    pthread_cond_broadcast(&livro->cond);
+
+    pthread_mutex_unlock(&livro->lock);
+
+    return 0;
 }
 
 
