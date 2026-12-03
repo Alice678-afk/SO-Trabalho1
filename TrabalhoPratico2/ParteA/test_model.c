@@ -1,25 +1,81 @@
 #include <stdio.h>
+#include <assert.h>
+#include <pthread.h>
 #include "model.h"
 
-int main(void)
-{
-    if (mercado_init(100000, 10) != 0)      /* 1000,00 EUR e 10 ações de cada título por conta */
-        return 1;
+    int main(void) {
+        assert(mercado_init(1000, 10) == 0);
 
-    struct Conta *c = conta_obter(0);       /* pega na conta 0 */
-    if (c == NULL) {
+        int id_compra;
+        int id_venda;
+
+        /* Submeter uma compra de 2 ações a 100 */
+        assert(ordem_submeter(0, ORDEM_COMPRA, 0,
+                            2, 100, &id_compra) == 0);
+
+        /* Submeter uma venda de 2 ações a 80 */
+        assert(ordem_submeter(1, ORDEM_VENDA, 0,
+                            2, 80, &id_venda) == 0);
+
+        /* Confirmar que existem duas ordens pendentes */
+        Ordem pendentes[N_ORDENS_TOTAL_MAX];
+
+        int total = ordens_pendentes_obter(
+            pendentes, N_ORDENS_TOTAL_MAX
+        );
+
+        assert(total == 2);
+
+        /* Executar a transação por 90 por ação */
+        assert(ordens_executar(
+            0, id_compra, id_venda, 90
+        ) == 0);
+
+        /* Confirmar que ambas foram executadas */
+        assert(ordem_esperar(0, id_compra) == ORDEM_EXECUTADA);
+        assert(ordem_esperar(0, id_venda) == ORDEM_EXECUTADA);
+
+        /* Verificar o estado final das contas */
+        struct Conta *comprador = conta_obter(0);
+        struct Conta *vendedor = conta_obter(1);
+
+        pthread_mutex_lock(&comprador->lock);
+
+        assert(comprador->saldo == 820);
+        assert(comprador->saldo_reservado == 0);
+        assert(comprador->acoes[0] == 12);
+        assert(comprador->acoes_reservadas[0] == 0);
+
+        pthread_mutex_unlock(&comprador->lock);
+
+        pthread_mutex_lock(&vendedor->lock);
+
+        assert(vendedor->saldo == 1090);
+        assert(vendedor->acoes[0] == 8);
+        assert(vendedor->acoes_reservadas[0] == 0);
+
+        pthread_mutex_unlock(&vendedor->lock);
+
+        printf("Teste de compra e venda: OK!\n");
+
+        /* Testar o aborto de uma ordem */
+        int id_aborto;
+
+        assert(ordem_submeter(0, ORDEM_COMPRA, 1,
+                            1, 50, &id_aborto) == 0);
+
+        assert(ordem_abortar(1, id_aborto) == 0);
+
+        assert(ordem_esperar(1, id_aborto) == ORDEM_ABORTADA);
+
+        assert(comprador->saldo == 820);
+        assert(comprador->saldo_reservado == 0);
+
+        printf("Teste de aborto: OK!\n");
+
         mercado_destroy();
-        return 1;
+
+        printf("Todos os testes passaram!\n");
+
+        return 0;
     }
-
-    printf("reservar 30000: %d (esperado 0)\n", conta_reservar_fundos(c, 30000));
-    printf("saldo=%lld reservado=%lld (esperado 70000 e 30000)\n", c->saldo, c->saldo_reservado);
-    printf("reservar 80000: %d (esperado -1, so ha 70000 livres)\n", conta_reservar_fundos(c, 80000));
-    printf("libertar 30000: %d (esperado 0)\n", conta_libertar_fundos(c, 30000));
-    printf("reservar 5 acoes do titulo 2: %d (esperado 0)\n", conta_reservar_acoes(c, 2, 5));
-    printf("reservar 9 acoes do titulo 2: %d (esperado -1, so ha 5 livres)\n", conta_reservar_acoes(c, 2, 9));
-
-    mercado_imprimir();                     /* mostra o estado de todas as contas */
-    mercado_destroy();                      /* liberta os mutexes */
-    return 0;
-}
