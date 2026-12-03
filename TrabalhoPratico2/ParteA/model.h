@@ -117,3 +117,12 @@ int conta_libertar_acoes(struct Conta *c, int acao, int qtd);
 
 #endif /* MODEL_H */
 
+/* GESTÃO DE ORDENS */
+
+/**
+ * @brief Submete uma ordem de compra ou venda no mercado.
+ * @param id_ordem Onde guardar o identificador atribuído à ordem.
+ * @return 0 se correr bem, -1 em caso de erro.
+ */
+int ordem_submeter(int conta_id, TipoOrdem tipo, int acao,
+                   int qtd, long long preco, int *id_ordem);

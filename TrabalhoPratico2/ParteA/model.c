@@ -2,6 +2,7 @@
 #include <pthread.h>
 #include <string.h> //strerror
 #include "model.h"
+#include <limits.h> // LLONG_MAX
 
 /* ESTADO INTERNO DO MÓDULO                                                  */
 
@@ -62,7 +63,7 @@ erro:
         pthread_mutex_destroy(&livros[j].lock);
     }
 
-    return -1:
+    return -1;
 }
 
 /* GESTÃO DO MERCADO                                                         */
@@ -109,6 +110,18 @@ int mercado_init(long long saldo_inicial, int acoes_iniciais) {
 }
 
 void mercado_destroy(void) {
+    for (int i = 0; i < N_ACOES; i++) {
+        int ret = pthread_cond_destroy(&livros[i].cond);
+        if (ret != 0) {
+            fprintf(stderr, "pthread_cond_destroy: %s\n", strerror(ret));
+        }
+
+        ret = pthread_mutex_destroy(&livros[i].lock);
+        if (ret != 0) {
+            fprintf(stderr, "pthread_mutex_destroy: %s\n", strerror(ret));
+        }
+    }
+
     for (int i = 0; i < N_CONTAS; i++) {
         int ret = pthread_mutex_destroy(&contas[i].lock);
         if (ret != 0) {
@@ -228,35 +241,49 @@ int conta_libertar_acoes(struct Conta *c, int acao, int qtd) {
     return resultado;
 }
 
-int ordem_submeter(int conta_id, TipoOrdem tipo, int acao, int qtd, long long preco) {
+int ordem_submeter(int conta_id, TipoOrdem tipo, int acao, int qtd, long long preco, int *id_ordem) {
     struct Conta *c = conta_obter(conta_id);
-    if (c == NULL || acao < 0 || acao >= N_ACOES || qtd <= 0 || preco <= 0) {
+
+    if (c == NULL || id_ordem == NULL ||
+        acao < 0 || acao >= N_ACOES ||
+        qtd <= 0 || preco <= 0) {
         return -1;
     }
 
-    if (bloquear(c) != 0) {
+    if (preco > LLONG_MAX / qtd) {
         return -1;
     }
 
-    int resultado = -1;
+    long long total = (long long) qtd * preco;
 
+    // Reservar os recursos necessários à ordem
     if (tipo == ORDEM_COMPRA) {
-        long long total = (long long)qtd * preco;
-        if (c->saldo >= total) {
-            c->saldo           -= total;
-            c->saldo_reservado += total;
-            resultado = 0;
+        if (conta_reservar_fundos(c, total) != 0) {
+            return -1;
         }
     } else if (tipo == ORDEM_VENDA) {
-        if (c->acoes[acao] >= qtd) {
-            c->acoes[acao]            -= qtd;
-            c->acoes_reservadas[acao] += qtd;
-            resultado = 0;
+        if (conta_reservar_acoes(c, acao, qtd) != 0) {
+            return -1;
         }
+    } else {
+        return -1;
     }
 
-    desbloquear(c);
-    return resultado;
+    LivroOrdens *livro = &livros[acao];
+
+    int ret = pthread_mutex_lock(&livro->lock);
+
+    if (ret != 0) {
+        fprintf(stderr, "[ERRO] pthread_mutex_lock: %s\n", strerror(ret));
+
+        if (tipo == ORDEM_COMPRA) {
+            conta_libertar_fundos(c, total);
+        } else {
+            conta_libertar_acoes(c, acao, qtd);
+        }
+
+        return -1;
+    }
 }
 
 
