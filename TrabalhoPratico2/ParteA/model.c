@@ -174,7 +174,8 @@ int conta_reservar_fundos(struct Conta *c, long long valor) {
 
     int resultado = -1;
 
-    if (c->saldo >= valor) {
+    if (c->saldo >= valor &&
+        c->saldo_reservado <= LLONG_MAX - valor) {
         c->saldo           -= valor;
         c->saldo_reservado += valor;
         resultado = 0;
@@ -194,8 +195,9 @@ int conta_libertar_fundos(struct Conta *c, long long valor) {
     }
 
     int resultado = -1;
-
-    if (c->saldo_reservado >= valor) {
+    
+    if (c->saldo_reservado >= valor &&
+        c->saldo <= LLONG_MAX - valor) {
         c->saldo_reservado -= valor;
         c->saldo           += valor;
         resultado = 0;
@@ -216,7 +218,8 @@ int conta_reservar_acoes(struct Conta *c, int acao, int qtd) {
 
     int resultado = -1;
 
-    if (c->acoes[acao] >= qtd) {
+    if (c->acoes[acao] >= qtd &&
+        c->acoes_reservadas[acao] <= INT_MAX - qtd) {
         c->acoes[acao]            -= qtd;
         c->acoes_reservadas[acao] += qtd;
         resultado = 0;
@@ -237,7 +240,8 @@ int conta_libertar_acoes(struct Conta *c, int acao, int qtd) {
 
     int resultado = -1;
 
-    if (c->acoes_reservadas[acao] >= qtd) {
+    if (c->acoes_reservadas[acao] >= qtd &&
+        c->acoes[acao] <= INT_MAX - qtd) {
         c->acoes_reservadas[acao] -= qtd;
         c->acoes[acao]            += qtd;
         resultado = 0;
@@ -478,7 +482,9 @@ int ordem_esperar(int acao, int id_ordem) {
 
     /* Procurar a ordem */
     for (int i = 0; i < N_ORDENS_MAX; i++) {
-        if (livro->ordens[i].id == id_ordem) {
+        if (livro->ordens[i].id == id_ordem &&
+            livro->ordens[i].estado != ORDEM_LIVRE) {
+
             ordem = &livro->ordens[i];
             break;
         }
@@ -503,47 +509,153 @@ int ordem_esperar(int acao, int id_ordem) {
 
     int estado = ordem->estado;
 
-    /* Libertar a posição depois de obter o resultado */
-    ordem->estado = ORDEM_LIVRE;
+    /* Libertar a posição e limpar todos os dados */
+    memset(ordem, 0, sizeof(*ordem));
 
     pthread_mutex_unlock(&livro->lock);
 
     return estado;
 }
 
+int ordens_executar(int acao, int id_compra, int id_venda,
+                    long long preco_execucao) {
 
-int ordem_marcar_executada(int acao, int id_ordem) {
-    if (acao < 0 || acao >= N_ACOES || id_ordem <= 0) {
+    if (acao < 0 || acao >= N_ACOES ||
+        id_compra <= 0 || id_venda <= 0 ||
+        id_compra == id_venda || preco_execucao <= 0) {
         return -1;
     }
 
     LivroOrdens *livro = &livros[acao];
 
     int ret = pthread_mutex_lock(&livro->lock);
+
     if (ret != 0) {
         fprintf(stderr, "[ERRO] pthread_mutex_lock: %s\n",
                 strerror(ret));
         return -1;
     }
 
-    /* Procurar a ordem pendente */
+    Ordem *compra = NULL;
+    Ordem *venda = NULL;
+
+    /* Procurar as duas ordens pendentes */
     for (int i = 0; i < N_ORDENS_MAX; i++) {
-        Ordem *ordem = &livro->ordens[i];
+        Ordem *o = &livro->ordens[i];
 
-        if (ordem->id == id_ordem &&
-            ordem->estado == ORDEM_PENDENTE) {
+        if (o->estado != ORDEM_PENDENTE) {
+            continue;
+        }
 
-            ordem->estado = ORDEM_EXECUTADA;
+        if (o->id == id_compra && o->tipo == ORDEM_COMPRA) {
+            compra = o;
+        }
 
-            pthread_cond_broadcast(&livro->cond);
-            pthread_mutex_unlock(&livro->lock);
-
-            return 0;
+        if (o->id == id_venda && o->tipo == ORDEM_VENDA) {
+            venda = o;
         }
     }
 
+    if (compra == NULL || venda == NULL) {
+        pthread_mutex_unlock(&livro->lock);
+        return -1;
+    }
+
+    /* Validar se as ordens podem ser correspondidas */
+    if (compra->conta_id == venda->conta_id ||
+        compra->qtd != venda->qtd ||
+        preco_execucao > compra->preco ||
+        preco_execucao < venda->preco) {
+
+        pthread_mutex_unlock(&livro->lock);
+        return -1;
+    }
+
+        /* Obter as contas envolvidas */
+    struct Conta *comprador = conta_obter(compra->conta_id);
+    struct Conta *vendedor = conta_obter(venda->conta_id);
+
+    if (comprador == NULL || vendedor == NULL) {
+        pthread_mutex_unlock(&livro->lock);
+        return -1;
+    }
+
+    /* Verificar os limites dos cálculos */
+    int qtd = compra->qtd;
+
+    if (qtd <= 0 ||
+        compra->preco > LLONG_MAX / qtd ||
+        preco_execucao > LLONG_MAX / qtd) {
+        pthread_mutex_unlock(&livro->lock);
+        return -1;
+    }
+
+    long long valor_reservado = compra->preco * (long long)qtd;
+    long long valor_execucao = preco_execucao * (long long)qtd;
+    long long reembolso = valor_reservado - valor_execucao;
+
+    /* Bloquear as contas por ordem crescente de ID */
+    struct Conta *primeira;
+    struct Conta *segunda;
+
+    if (comprador->id < vendedor->id) {
+        primeira = comprador;
+        segunda = vendedor;
+    } else {
+        primeira = vendedor;
+        segunda = comprador;
+    }
+
+    ret = pthread_mutex_lock(&primeira->lock);
+
+    if (ret != 0) {
+        pthread_mutex_unlock(&livro->lock);
+        return -1;
+    }
+
+    ret = pthread_mutex_lock(&segunda->lock);
+
+    if (ret != 0) {
+        pthread_mutex_unlock(&primeira->lock);
+        pthread_mutex_unlock(&livro->lock);
+        return -1;
+    }
+
+    /* Verificar se existem recursos suficientes */
+    int valido =
+        comprador->saldo_reservado >= valor_reservado &&
+        vendedor->acoes_reservadas[acao] >= qtd &&
+        comprador->saldo <= LLONG_MAX - reembolso &&
+        vendedor->saldo <= LLONG_MAX - valor_execucao &&
+        comprador->acoes[acao] <= INT_MAX - qtd;
+
+    if (!valido) {
+        pthread_mutex_unlock(&segunda->lock);
+        pthread_mutex_unlock(&primeira->lock);
+        pthread_mutex_unlock(&livro->lock);
+        return -1;
+    }
+
+    /* Executar a transferência */
+    comprador->saldo_reservado -= valor_reservado;
+    comprador->saldo += reembolso;
+
+    vendedor->acoes_reservadas[acao] -= qtd;
+    comprador->acoes[acao] += qtd;
+
+    vendedor->saldo += valor_execucao;
+
+    /* Marcar as ordens como executadas */
+    compra->estado = ORDEM_EXECUTADA;
+    venda->estado = ORDEM_EXECUTADA;
+
+    /* Acordar as threads à espera */
+    pthread_cond_broadcast(&livro->cond);
+
+    /* Desbloquear tudo */
+    pthread_mutex_unlock(&segunda->lock);
+    pthread_mutex_unlock(&primeira->lock);
     pthread_mutex_unlock(&livro->lock);
-    return -1;
+
+    return 0;
 }
-
-

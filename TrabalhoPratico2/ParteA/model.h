@@ -76,7 +76,7 @@ int mercado_init(long long saldo_inicial, int acoes_iniciais);
 void mercado_imprimir(void);
 
 /**
- * @brief Liberta os recursos alocados e destrói os mutexes das contas.
+ *  * @brief Destrói os mutexes e as variáveis de condição do mercado.
  */
 void mercado_destroy(void);
 
@@ -127,6 +127,7 @@ int ordem_abortar(int acao, int id_ordem);
 
 int ordem_esperar(int acao, int id_ordem);
 
-int ordem_marcar_executada(int acao, int id_ordem);
+int ordens_executar(int acao, int id_compra, int id_venda,
+                    long long preco_execucao);
 
 #endif /* MODEL_H */
