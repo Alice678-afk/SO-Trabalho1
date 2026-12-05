@@ -1,0 +1,2 @@
+[1796474783.596] [ABORTO] ordem=3 conta=1 acao=0 quantidade=2
+[1796474783.596] [DEADLOCK] Deadlock detetado: ordem 3 (acao 0) abortada com sucesso
