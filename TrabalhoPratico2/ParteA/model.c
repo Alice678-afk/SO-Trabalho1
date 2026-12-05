@@ -3,6 +3,7 @@
 #include <string.h> //strerror
 #include "model.h"
 #include <limits.h> // LLONG_MAX
+#include "logger.h"
 
 /* ESTADO INTERNO DO MÓDULO                                                  */
 
@@ -271,12 +272,20 @@ int ordem_submeter(int conta_id, TipoOrdem tipo, int acao,
     /* Reservar os recursos necessários à ordem */
     if (tipo == ORDEM_COMPRA) {
         if (conta_reservar_fundos(c, total) != 0) {
+            log_event("REJEITADA",
+                    "conta=%d tipo=%d acao=%d quantidade=%d preco=%lld",
+                    conta_id, tipo, acao, qtd, preco);
             return -1;
         }
+
     } else if (tipo == ORDEM_VENDA) {
         if (conta_reservar_acoes(c, acao, qtd) != 0) {
+            log_event("REJEITADA",
+                    "conta=%d tipo=%d acao=%d quantidade=%d preco=%lld",
+                    conta_id, tipo, acao, qtd, preco);
             return -1;
         }
+
     } else {
         return -1;
     }
@@ -317,6 +326,10 @@ int ordem_submeter(int conta_id, TipoOrdem tipo, int acao,
         } else {
             conta_libertar_acoes(c, acao, qtd);
         }
+
+        log_event("REJEITADA",
+            "conta=%d tipo=%d acao=%d quantidade=%d preco=%lld motivo=livro_cheio",
+            conta_id, tipo, acao, qtd, preco);
 
         return -1;
     }
@@ -456,6 +469,10 @@ int ordem_abortar(int acao, int id_ordem) {
     /* Marcar a ordem como abortada */
     ordem->estado = ORDEM_ABORTADA;
 
+    log_event("ABORTO",
+          "ordem=%d conta=%d acao=%d quantidade=%d",
+          ordem->id, c->id, acao, ordem->qtd);
+
     /* Acordar threads que estejam à espera */
     pthread_cond_broadcast(&livro->cond);
 
@@ -496,6 +513,12 @@ int ordem_esperar(int acao, int id_ordem) {
     }
 
     /* Esperar enquanto a ordem estiver pendente */
+    if (ordem->estado == ORDEM_PENDENTE) {
+    log_event("BLOQUEIO",
+              "conta=%d ordem=%d acao=%d",
+              ordem->conta_id, ordem->id, acao);
+    }
+
     while (ordem->estado == ORDEM_PENDENTE) {
         ret = pthread_cond_wait(&livro->cond, &livro->lock);
 
@@ -648,6 +671,12 @@ int ordens_executar(int acao, int id_compra, int id_venda,
     /* Marcar as ordens como executadas */
     compra->estado = ORDEM_EXECUTADA;
     venda->estado = ORDEM_EXECUTADA;
+
+    log_event("TRANSACAO",
+            "acao=%d ordem_compra=%d ordem_venda=%d conta_compradora=%d conta_vendedora=%d quantidade=%d preco_execucao=%lld",
+            acao, compra->id, venda->id,
+            comprador->id, vendedor->id,
+            qtd, preco_execucao);
 
     /* Acordar as threads à espera */
     pthread_cond_broadcast(&livro->cond);

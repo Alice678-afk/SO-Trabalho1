@@ -90,7 +90,7 @@ struct Conta *conta_obter(int id);
 
 /**
  * @brief Passa um valor do saldo disponível para o saldo reservado.
- * Nota: Quem chamar esta função tem de bloquear o mutex da conta antes.
+ * Nota: A função bloqueia e desbloqueia internamente o mutex da conta.
  * @return 0 se correr bem, -1 se não houver saldo ou os dados forem inválidos.
  */
 int conta_reservar_fundos(struct Conta *c, long long valor);

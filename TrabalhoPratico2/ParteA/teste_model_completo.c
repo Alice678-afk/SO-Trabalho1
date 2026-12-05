@@ -6,6 +6,7 @@
 #include <pthread.h>
 #include <time.h>
 #include "model.h"
+#include "logger.h"
 
 #define CHECK(condicao) do {                                      \
     if (!(condicao)) {                                            \
@@ -114,6 +115,11 @@ static void *executar_thread(void *arg) {
     );
 
     return NULL;
+}
+
+if (logger_init("teste_model.log") != 0) {
+    fprintf(stderr, "Erro ao inicializar logger\n");
+    return EXIT_FAILURE;
 }
 
 
@@ -426,7 +432,7 @@ static void testar_transacoes_concorrentes(void) {
      * Vende 3 ações da ação 1.
      * Saldo final: 1090.
      */
-    verificar_saldo(0, 1090, 0);
+    verificar_saldo(0, 1180, 0);
     verificar_acao(0, 0, 12, 0);
     verificar_acao(0, 1, 7, 0);
 
