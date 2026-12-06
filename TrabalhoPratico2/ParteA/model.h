@@ -11,6 +11,7 @@
 #define N_ORDENS_MAX  64 /**< Número máximo de ordens guardadas por livro */
 #define N_ORDENS_TOTAL_MAX (N_ACOES * N_ORDENS_MAX) /**< Número máximo de ordens no mercado */
 #define TIMEOUT_ORDEM_SEG 5 /**< Tempo máximo de espera por uma ordem (em segundos) */
+#define TIMEOUT_FUNDOS_SEG 5 /**< Tempo máximo de espera por fundos reservados (em segundos) */
 
 /* ESTRUTURAS DE DADOS                                                       */
 
@@ -47,6 +48,17 @@ typedef struct {
     pthread_cond_t cond;
 } LivroOrdens;
 
+typedef struct {
+    int conta_id;
+
+    long long saldo_disponivel;
+    long long saldo_reservado;
+    long long fundos_pedidos;
+
+    int acoes_disponiveis[N_ACOES];
+    int acoes_reservadas[N_ACOES];
+} EstadoRecursos;
+
 /**
  * @brief Representa a conta de um investidor e os seus ativos.
  */
@@ -61,6 +73,9 @@ struct Conta {
     int acoes_reservadas[N_ACOES]; /**< Ações presas em ordens pendentes */
     
     pthread_mutex_t lock; /**< Mutex para garantir acesso thread-safe à conta */
+
+    pthread_cond_t cond_fundos;
+    long long fundos_pedidos;
 };
 
 /* GESTÃO DO MERCADO                                                         */
@@ -130,5 +145,7 @@ int ordem_esperar(int acao, int id_ordem);
 
 int ordens_executar(int acao, int id_compra, int id_venda,
                     long long preco_execucao);
+
+int recursos_obter(EstadoRecursos *destino, int capacidade);
 
 #endif /* MODEL_H */

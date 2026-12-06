@@ -86,31 +86,52 @@ int mercado_init(long long saldo_inicial, int acoes_iniciais) {
         return -1;
     }
 
-    for (int i = 0; i < N_CONTAS; i++) {
-        contas[i].id              = i;
-        /* Distribui as contas pelas corretoras de forma alternada */
-        contas[i].corretora       = i % N_CORRETORAS;
-        contas[i].saldo           = saldo_inicial;
-        contas[i].saldo_reservado = 0;
+for (int i = 0; i < N_CONTAS; i++) {
+    contas[i].id = i;
+    contas[i].corretora = i % N_CORRETORAS;
+    contas[i].saldo = saldo_inicial;
+    contas[i].saldo_reservado = 0;
+    contas[i].fundos_pedidos = 0;
 
-        for (int a = 0; a < N_ACOES; a++) {
-            contas[i].acoes[a]            = acoes_iniciais;
-            contas[i].acoes_reservadas[a] = 0;
-        }
-
-        int ret = pthread_mutex_init(&contas[i].lock, NULL);
-        if (ret != 0) {
-            fprintf(stderr, "[ERRO] pthread_mutex_init: %s\n", strerror(ret));
-            /* Limpa os mutexes já inicializados antes de abortar */
-            for (int j = 0; j < i; j++) {
-                pthread_mutex_destroy(&contas[j].lock);
-            }
-            return -1;
-        }
+    for (int a = 0; a < N_ACOES; a++) {
+        contas[i].acoes[a] = acoes_iniciais;
+        contas[i].acoes_reservadas[a] = 0;
     }
+
+    int ret = pthread_mutex_init(&contas[i].lock, NULL);
+
+    if (ret != 0) {
+        fprintf(stderr, "[ERRO] pthread_mutex_init: %s\n",
+                strerror(ret));
+
+        for (int j = 0; j < i; j++) {
+            pthread_cond_destroy(&contas[j].cond_fundos);
+            pthread_mutex_destroy(&contas[j].lock);
+        }
+
+        return -1;
+    }
+
+    ret = pthread_cond_init(&contas[i].cond_fundos, NULL);
+
+    if (ret != 0) {
+        fprintf(stderr, "[ERRO] pthread_cond_init: %s\n",
+                strerror(ret));
+
+        pthread_mutex_destroy(&contas[i].lock);
+
+        for (int j = 0; j < i; j++) {
+            pthread_cond_destroy(&contas[j].cond_fundos);
+            pthread_mutex_destroy(&contas[j].lock);
+        }
+
+        return -1;
+    }
+}
 
     if (livros_inicializar() != 0) {
         for (int i = 0; i < N_CONTAS; i++) {
+            pthread_cond_destroy(&contas[i].cond_fundos);
             pthread_mutex_destroy(&contas[i].lock);
         }
 
@@ -134,7 +155,14 @@ void mercado_destroy(void) {
     }
 
     for (int i = 0; i < N_CONTAS; i++) {
-        int ret = pthread_mutex_destroy(&contas[i].lock);
+        int ret = pthread_cond_destroy(&contas[i].cond_fundos);
+
+        if (ret != 0) {
+            fprintf(stderr, "pthread_cond_destroy: %s\n", strerror(ret));
+        }
+
+        ret = pthread_mutex_destroy(&contas[i].lock);
+
         if (ret != 0) {
             fprintf(stderr, "pthread_mutex_destroy: %s\n", strerror(ret));
         }
@@ -177,16 +205,86 @@ int conta_reservar_fundos(struct Conta *c, long long valor) {
         return -1;
     }
 
+    /* Verificar antecipadamente se a reserva poderia causar overflow */
+    if (c->saldo_reservado > LLONG_MAX - valor) {
+        desbloquear(c);
+        return -1;
+    }
+
+    int expirou = 0;
+    int erro = 0;
+
+    /* Só esperar quando o saldo disponível for insuficiente */
+    if (c->saldo < valor) {
+        struct timespec prazo;
+
+        if (clock_gettime(CLOCK_REALTIME, &prazo) != 0) {
+            desbloquear(c);
+            return -1;
+        }
+
+        /* O prazo absoluto é calculado uma única vez */
+        prazo.tv_sec += TIMEOUT_FUNDOS_SEG;
+
+        if (c->fundos_pedidos > LLONG_MAX - valor) {
+            desbloquear(c);
+            return -1;
+        }
+
+        c->fundos_pedidos += valor;
+
+        log_event("BLOQUEIO",
+                  "conta=%d recurso=fundos pedido=%lld saldo=%lld",
+                  c->id, valor, c->saldo);
+
+        /* Esperar até haver saldo suficiente ou terminar o prazo */
+        while (c->saldo < valor) {
+            int ret = pthread_cond_timedwait(
+                &c->cond_fundos,
+                &c->lock,
+                &prazo
+            );
+
+            if (ret == ETIMEDOUT) {
+                if (c->saldo < valor) {
+                    expirou = 1;
+                    break;
+                }
+            } else if (ret != 0) {
+                fprintf(stderr,
+                        "[ERRO] pthread_cond_timedwait: %s\n",
+                        strerror(ret));
+
+                erro = 1;
+                break;
+            }
+        }
+
+        /* Retirar o pedido da lista de recursos em espera */
+        c->fundos_pedidos -= valor;
+    }
+
     int resultado = -1;
 
-    if (c->saldo >= valor &&
+    if (!expirou && !erro && c->saldo >= valor &&
         c->saldo_reservado <= LLONG_MAX - valor) {
-        c->saldo           -= valor;
+
+        c->saldo -= valor;
         c->saldo_reservado += valor;
+
         resultado = 0;
     }
 
     desbloquear(c);
+
+    if (expirou) {
+        log_event("TIMEOUT",
+                  "conta=%d pedido_fundos=%lld",
+                  c->id, valor);
+
+        return ETIMEDOUT;
+    }
+
     return resultado;
 }
 
@@ -206,6 +304,8 @@ int conta_libertar_fundos(struct Conta *c, long long valor) {
         c->saldo_reservado -= valor;
         c->saldo           += valor;
         resultado = 0;
+
+        pthread_cond_broadcast(&c->cond_fundos);
     }
 
     desbloquear(c);
@@ -275,13 +375,17 @@ int ordem_submeter(int conta_id, TipoOrdem tipo, int acao,
 
     /* Reservar os recursos necessários à ordem */
     if (tipo == ORDEM_COMPRA) {
-        if (conta_reservar_fundos(c, total) != 0) {
-            log_event("REJEITADA",
-                    "conta=%d tipo=%d acao=%d quantidade=%d preco=%lld",
-                    conta_id, tipo, acao, qtd, preco);
+        int ret_fundos = conta_reservar_fundos(c, total);
+
+        if (ret_fundos != 0) {
+            if (ret_fundos != ETIMEDOUT) {
+                log_event("REJEITADA",
+                        "conta=%d tipo=%d acao=%d quantidade=%d preco=%lld",
+                        conta_id, tipo, acao, qtd, preco);
+            }
+
             return -1;
         }
-
     } else if (tipo == ORDEM_VENDA) {
         if (conta_reservar_acoes(c, acao, qtd) != 0) {
             log_event("REJEITADA",
@@ -717,6 +821,12 @@ int ordens_executar(int acao, int id_compra, int id_venda,
 
     vendedor->saldo += valor_execucao;
 
+    pthread_cond_broadcast(&vendedor->cond_fundos);
+
+    if (reembolso > 0) {
+        pthread_cond_broadcast(&comprador->cond_fundos);
+    }
+
     /* Marcar as ordens como executadas */
     compra->estado = ORDEM_EXECUTADA;
     venda->estado = ORDEM_EXECUTADA;
@@ -736,4 +846,33 @@ int ordens_executar(int acao, int id_compra, int id_venda,
     pthread_mutex_unlock(&livro->lock);
 
     return 0;
+}
+
+int recursos_obter(EstadoRecursos *destino, int capacidade) {
+    if (destino == NULL || capacidade < N_CONTAS) {
+        return -1;
+    }
+
+    for (int i = 0; i < N_CONTAS; i++) {
+        struct Conta *c = &contas[i];
+
+        if (bloquear(c) != 0) {
+            return -1;
+        }
+
+        destino[i].conta_id = c->id;
+
+        destino[i].saldo_disponivel = c->saldo;
+        destino[i].saldo_reservado = c->saldo_reservado;
+        destino[i].fundos_pedidos = c->fundos_pedidos;
+
+        for (int a = 0; a < N_ACOES; a++) {
+            destino[i].acoes_disponiveis[a] = c->acoes[a];
+            destino[i].acoes_reservadas[a] = c->acoes_reservadas[a];
+        }
+
+        desbloquear(c);
+    }
+
+    return N_CONTAS;
 }
