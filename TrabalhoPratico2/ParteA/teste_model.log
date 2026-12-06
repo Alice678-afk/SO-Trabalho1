@@ -1,93 +1,329 @@
-[1796592462.179] [BLOQUEIO] conta=0 recurso=fundos pedido=1200 saldo=1000
-[1796592467.179] [TIMEOUT] conta=0 pedido_fundos=1200
-[1796592467.179] [REJEITADA] conta=0 tipo=1 acao=0 quantidade=11 preco=10
-[1796592467.179] [TRANSACAO] acao=0 ordem_compra=1 ordem_venda=2 conta_compradora=0 conta_vendedora=1 quantidade=2 preco_execucao=90
-[1796592467.180] [ABORTO] ordem=1 conta=0 acao=1 quantidade=1
-[1796592467.180] [REJEITADA] conta=0 tipo=0 acao=2 quantidade=1 preco=1 motivo=livro_cheio
-[1796592467.187] [ABORTO] ordem=1 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=2 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=3 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=4 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=5 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=6 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=7 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=8 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=9 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=10 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=11 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=12 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=13 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=14 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=15 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=16 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=17 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=18 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=19 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=20 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=21 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=22 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=23 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=24 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=25 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=26 conta=0 acao=2 quantidade=1
-[1796592467.187] [ABORTO] ordem=27 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=28 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=29 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=30 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=31 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=32 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=33 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=34 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=35 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=36 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=37 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=38 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=39 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=40 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=41 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=42 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=43 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=44 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=45 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=46 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=47 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=48 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=49 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=50 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=51 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=52 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=53 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=54 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=55 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=56 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=57 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=58 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=59 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=60 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=61 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=62 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=63 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=64 conta=0 acao=2 quantidade=1
-[1796592467.188] [ABORTO] ordem=65 conta=0 acao=2 quantidade=1
-[1796592467.189] [BLOQUEIO] conta=0 ordem=1 acao=3
-[1796592467.189] [BLOQUEIO] conta=1 ordem=2 acao=3
-[1796592467.189] [BLOQUEIO] conta=3 ordem=4 acao=3
-[1796592467.190] [BLOQUEIO] conta=2 ordem=3 acao=3
-[1796592467.190] [BLOQUEIO] conta=4 ordem=5 acao=3
-[1796592467.190] [BLOQUEIO] conta=5 ordem=6 acao=3
-[1796592467.190] [BLOQUEIO] conta=6 ordem=7 acao=3
-[1796592467.190] [BLOQUEIO] conta=7 ordem=8 acao=3
-[1796592467.390] [ABORTO] ordem=1 conta=0 acao=3 quantidade=1
-[1796592467.390] [ABORTO] ordem=2 conta=1 acao=3 quantidade=1
-[1796592467.390] [ABORTO] ordem=3 conta=2 acao=3 quantidade=1
-[1796592467.390] [ABORTO] ordem=4 conta=3 acao=3 quantidade=1
-[1796592467.390] [ABORTO] ordem=5 conta=4 acao=3 quantidade=1
-[1796592467.390] [ABORTO] ordem=6 conta=5 acao=3 quantidade=1
-[1796592467.390] [ABORTO] ordem=7 conta=6 acao=3 quantidade=1
-[1796592467.390] [ABORTO] ordem=8 conta=7 acao=3 quantidade=1
-[1796592467.391] [BLOQUEIO] conta=0 ordem=1 acao=0
-[1796592467.391] [BLOQUEIO] conta=1 ordem=2 acao=0
-[1796592467.391] [BLOQUEIO] conta=1 ordem=1 acao=1
-[1796592467.391] [BLOQUEIO] conta=0 ordem=2 acao=1
-[1796592467.591] [TRANSACAO] acao=1 ordem_compra=1 ordem_venda=2 conta_compradora=1 conta_vendedora=0 quantidade=3 preco_execucao=90
-[1796592467.591] [TRANSACAO] acao=0 ordem_compra=1 ordem_venda=2 conta_compradora=0 conta_vendedora=1 quantidade=2 preco_execucao=90
+[1796592923.904] [BLOQUEIO] conta=0 recurso=fundos pedido=1200 saldo=1000
+[1796592928.904] [TIMEOUT] conta=0 pedido_fundos=1200
+[1796592928.904] [REJEITADA] conta=0 tipo=1 acao=0 quantidade=11 preco=10
+[1796592928.904] [RESERVA_FUNDOS] conta=0 valor=200
+[1796592928.904] [ORDEM_SUBMETIDA] ordem=1 conta=0 tipo=0 acao=0 quantidade=2 preco=100
+[1796592928.904] [RESERVA_ACOES] conta=1 acao=0 quantidade=2
+[1796592928.904] [ORDEM_SUBMETIDA] ordem=2 conta=1 tipo=1 acao=0 quantidade=2 preco=80
+[1796592928.904] [TRANSACAO] acao=0 ordem_compra=1 ordem_venda=2 conta_compradora=0 conta_vendedora=1 quantidade=2 preco_execucao=90
+[1796592928.904] [RESERVA_FUNDOS] conta=0 valor=50
+[1796592928.904] [ORDEM_SUBMETIDA] ordem=1 conta=0 tipo=0 acao=1 quantidade=1 preco=50
+[1796592928.904] [LIBERTACAO_FUNDOS] conta=0 valor=50
+[1796592928.904] [ABORTO] ordem=1 conta=0 acao=1 quantidade=1
+[1796592928.904] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.904] [ORDEM_SUBMETIDA] ordem=1 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.904] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.904] [ORDEM_SUBMETIDA] ordem=2 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.904] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.904] [ORDEM_SUBMETIDA] ordem=3 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=4 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=5 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=6 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=7 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=8 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=9 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=10 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=11 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=12 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=13 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=14 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=15 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=16 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=17 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=18 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=19 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=20 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=21 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=22 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=23 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=24 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=25 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=26 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=27 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=28 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=29 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=30 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=31 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=32 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=33 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=34 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=35 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=36 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=37 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=38 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=39 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=40 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=41 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=42 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=43 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=44 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=45 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=46 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.905] [ORDEM_SUBMETIDA] ordem=47 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.905] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=48 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=49 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=50 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=51 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=52 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=53 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=54 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=55 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=56 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=57 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=58 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=59 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=60 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=61 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=62 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=63 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [ORDEM_SUBMETIDA] ordem=64 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.906] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [REJEITADA] conta=0 tipo=0 acao=2 quantidade=1 preco=1 motivo=livro_cheio
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=1 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=2 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=3 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=4 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=5 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=6 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=7 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=8 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=9 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=10 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=11 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=12 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=13 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=14 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=15 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=16 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=17 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=18 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=19 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=20 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=21 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=22 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=23 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=24 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=25 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=26 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=27 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.906] [ABORTO] ordem=28 conta=0 acao=2 quantidade=1
+[1796592928.906] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=29 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=30 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=31 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=32 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=33 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=34 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=35 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=36 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=37 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=38 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=39 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=40 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=41 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=42 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=43 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=44 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=45 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=46 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=47 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=48 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=49 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=50 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=51 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=52 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=53 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=54 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=55 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=56 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=57 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=58 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=59 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=60 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=61 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=62 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=63 conta=0 acao=2 quantidade=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=64 conta=0 acao=2 quantidade=1
+[1796592928.907] [RESERVA_FUNDOS] conta=0 valor=1
+[1796592928.907] [ORDEM_SUBMETIDA] ordem=65 conta=0 tipo=0 acao=2 quantidade=1 preco=1
+[1796592928.907] [LIBERTACAO_FUNDOS] conta=0 valor=1
+[1796592928.907] [ABORTO] ordem=65 conta=0 acao=2 quantidade=1
+[1796592928.908] [RESERVA_FUNDOS] conta=0 valor=10
+[1796592928.908] [ORDEM_SUBMETIDA] ordem=1 conta=0 tipo=0 acao=3 quantidade=1 preco=10
+[1796592928.908] [RESERVA_FUNDOS] conta=1 valor=10
+[1796592928.908] [ORDEM_SUBMETIDA] ordem=2 conta=1 tipo=0 acao=3 quantidade=1 preco=10
+[1796592928.908] [RESERVA_FUNDOS] conta=2 valor=10
+[1796592928.908] [ORDEM_SUBMETIDA] ordem=3 conta=2 tipo=0 acao=3 quantidade=1 preco=10
+[1796592928.908] [RESERVA_FUNDOS] conta=3 valor=10
+[1796592928.908] [ORDEM_SUBMETIDA] ordem=4 conta=3 tipo=0 acao=3 quantidade=1 preco=10
+[1796592928.908] [RESERVA_FUNDOS] conta=4 valor=10
+[1796592928.908] [ORDEM_SUBMETIDA] ordem=5 conta=4 tipo=0 acao=3 quantidade=1 preco=10
+[1796592928.908] [RESERVA_FUNDOS] conta=6 valor=10
+[1796592928.908] [ORDEM_SUBMETIDA] ordem=6 conta=6 tipo=0 acao=3 quantidade=1 preco=10
+[1796592928.908] [RESERVA_FUNDOS] conta=5 valor=10
+[1796592928.908] [ORDEM_SUBMETIDA] ordem=7 conta=5 tipo=0 acao=3 quantidade=1 preco=10
+[1796592928.908] [RESERVA_FUNDOS] conta=7 valor=10
+[1796592928.908] [ORDEM_SUBMETIDA] ordem=8 conta=7 tipo=0 acao=3 quantidade=1 preco=10
+[1796592928.909] [BLOQUEIO] conta=0 ordem=1 acao=3
+[1796592928.909] [BLOQUEIO] conta=1 ordem=2 acao=3
+[1796592928.909] [BLOQUEIO] conta=2 ordem=3 acao=3
+[1796592928.909] [BLOQUEIO] conta=3 ordem=4 acao=3
+[1796592928.909] [BLOQUEIO] conta=4 ordem=5 acao=3
+[1796592928.909] [BLOQUEIO] conta=5 ordem=7 acao=3
+[1796592928.909] [BLOQUEIO] conta=6 ordem=6 acao=3
+[1796592928.909] [BLOQUEIO] conta=7 ordem=8 acao=3
+[1796592929.109] [LIBERTACAO_FUNDOS] conta=0 valor=10
+[1796592929.109] [ABORTO] ordem=1 conta=0 acao=3 quantidade=1
+[1796592929.109] [LIBERTACAO_FUNDOS] conta=1 valor=10
+[1796592929.109] [ABORTO] ordem=2 conta=1 acao=3 quantidade=1
+[1796592929.109] [LIBERTACAO_FUNDOS] conta=2 valor=10
+[1796592929.109] [ABORTO] ordem=3 conta=2 acao=3 quantidade=1
+[1796592929.109] [LIBERTACAO_FUNDOS] conta=3 valor=10
+[1796592929.109] [ABORTO] ordem=4 conta=3 acao=3 quantidade=1
+[1796592929.109] [LIBERTACAO_FUNDOS] conta=4 valor=10
+[1796592929.109] [ABORTO] ordem=5 conta=4 acao=3 quantidade=1
+[1796592929.109] [LIBERTACAO_FUNDOS] conta=5 valor=10
+[1796592929.109] [ABORTO] ordem=7 conta=5 acao=3 quantidade=1
+[1796592929.109] [LIBERTACAO_FUNDOS] conta=6 valor=10
+[1796592929.109] [ABORTO] ordem=6 conta=6 acao=3 quantidade=1
+[1796592929.109] [LIBERTACAO_FUNDOS] conta=7 valor=10
+[1796592929.109] [ABORTO] ordem=8 conta=7 acao=3 quantidade=1
+[1796592929.110] [RESERVA_FUNDOS] conta=0 valor=200
+[1796592929.110] [ORDEM_SUBMETIDA] ordem=1 conta=0 tipo=0 acao=0 quantidade=2 preco=100
+[1796592929.110] [RESERVA_ACOES] conta=1 acao=0 quantidade=2
+[1796592929.110] [ORDEM_SUBMETIDA] ordem=2 conta=1 tipo=1 acao=0 quantidade=2 preco=80
+[1796592929.110] [RESERVA_FUNDOS] conta=1 valor=300
+[1796592929.110] [ORDEM_SUBMETIDA] ordem=1 conta=1 tipo=0 acao=1 quantidade=3 preco=100
+[1796592929.110] [RESERVA_ACOES] conta=0 acao=1 quantidade=3
+[1796592929.110] [ORDEM_SUBMETIDA] ordem=2 conta=0 tipo=1 acao=1 quantidade=3 preco=80
+[1796592929.110] [BLOQUEIO] conta=0 ordem=1 acao=0
+[1796592929.110] [BLOQUEIO] conta=1 ordem=2 acao=0
+[1796592929.110] [BLOQUEIO] conta=1 ordem=1 acao=1
+[1796592929.110] [BLOQUEIO] conta=0 ordem=2 acao=1
+[1796592929.311] [TRANSACAO] acao=1 ordem_compra=1 ordem_venda=2 conta_compradora=1 conta_vendedora=0 quantidade=3 preco_execucao=90
+[1796592929.311] [TRANSACAO] acao=0 ordem_compra=1 ordem_venda=2 conta_compradora=0 conta_vendedora=1 quantidade=2 preco_execucao=90
