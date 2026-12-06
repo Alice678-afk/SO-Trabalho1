@@ -10,6 +10,7 @@
 #define N_CORRETORAS 2  /**< Número de corretoras ativas */
 #define N_ORDENS_MAX  64 /**< Número máximo de ordens guardadas por livro */
 #define N_ORDENS_TOTAL_MAX (N_ACOES * N_ORDENS_MAX) /**< Número máximo de ordens no mercado */
+#define TIMEOUT_ORDEM_SEG 5 /**< Tempo máximo de espera por uma ordem (em segundos) */
 
 /* ESTRUTURAS DE DADOS                                                       */
 

@@ -1,9 +1,13 @@
+#define _POSIX_C_SOURCE 200809L
+
 #include <stdio.h>
 #include <pthread.h>
 #include <string.h> //strerror
 #include "model.h"
 #include <limits.h> // LLONG_MAX
 #include "logger.h"
+#include <errno.h>
+#include <time.h>
 
 /* ESTADO INTERNO DO MÓDULO                                                  */
 
@@ -356,6 +360,50 @@ int ordem_submeter(int conta_id, TipoOrdem tipo, int acao,
     return 0;
 }
 
+static int ordem_abortar_com_lock(int acao, Ordem *ordem,
+                                  const char *categoria) {
+    if (ordem == NULL) {
+        return -1;
+    }
+
+    struct Conta *c = conta_obter(ordem->conta_id);
+
+    if (c == NULL) {
+        return -1;
+    }
+
+    int resultado = -1;
+
+    if (ordem->tipo == ORDEM_COMPRA) {
+        if (ordem->qtd <= 0 || ordem->preco <= 0 ||
+            ordem->preco > LLONG_MAX / ordem->qtd) {
+            return -1;
+        }
+
+        long long total = ordem->preco * (long long)ordem->qtd;
+        resultado = conta_libertar_fundos(c, total);
+
+    } else if (ordem->tipo == ORDEM_VENDA) {
+        resultado = conta_libertar_acoes(
+            c, ordem->acao, ordem->qtd
+        );
+    }
+
+    if (resultado != 0) {
+        return -1;
+    }
+
+    ordem->estado = ORDEM_ABORTADA;
+
+    log_event(categoria,
+              "ordem=%d conta=%d acao=%d quantidade=%d",
+              ordem->id, c->id, acao, ordem->qtd);
+
+    pthread_cond_broadcast(&livros[acao].cond);
+
+    return 0;
+}
+
 int ordens_pendentes_obter(Ordem *destino, int capacidade) {
     if (destino == NULL || capacidade <= 0) {
         return -1;
@@ -419,19 +467,18 @@ int ordem_abortar(int acao, int id_ordem) {
     LivroOrdens *livro = &livros[acao];
 
     int ret = pthread_mutex_lock(&livro->lock);
+
     if (ret != 0) {
         fprintf(stderr, "[ERRO] pthread_mutex_lock: %s\n",
                 strerror(ret));
         return -1;
     }
 
-    /* Procurar a ordem pendente */
     Ordem *ordem = NULL;
 
     for (int i = 0; i < N_ORDENS_MAX; i++) {
         if (livro->ordens[i].id == id_ordem &&
             livro->ordens[i].estado == ORDEM_PENDENTE) {
-
             ordem = &livro->ordens[i];
             break;
         }
@@ -442,43 +489,11 @@ int ordem_abortar(int acao, int id_ordem) {
         return -1;
     }
 
-    /* Obter a conta que submeteu a ordem */
-    struct Conta *c = conta_obter(ordem->conta_id);
-
-    if (c == NULL) {
-        pthread_mutex_unlock(&livro->lock);
-        return -1;
-    }
-
-    /* Devolver os recursos reservados */
-    int resultado = -1;
-
-    if (ordem->tipo == ORDEM_COMPRA) {
-        long long total = (long long)ordem->qtd * ordem->preco;
-        resultado = conta_libertar_fundos(c, total);
-
-    } else if (ordem->tipo == ORDEM_VENDA) {
-        resultado = conta_libertar_acoes(c, ordem->acao, ordem->qtd);
-    }
-
-    if (resultado != 0) {
-        pthread_mutex_unlock(&livro->lock);
-        return -1;
-    }
-
-    /* Marcar a ordem como abortada */
-    ordem->estado = ORDEM_ABORTADA;
-
-    log_event("ABORTO",
-          "ordem=%d conta=%d acao=%d quantidade=%d",
-          ordem->id, c->id, acao, ordem->qtd);
-
-    /* Acordar threads que estejam à espera */
-    pthread_cond_broadcast(&livro->cond);
+    ret = ordem_abortar_com_lock(acao, ordem, "ABORTO");
 
     pthread_mutex_unlock(&livro->lock);
 
-    return 0;
+    return ret;
 }
 
 int ordem_esperar(int acao, int id_ordem) {
@@ -489,6 +504,7 @@ int ordem_esperar(int acao, int id_ordem) {
     LivroOrdens *livro = &livros[acao];
 
     int ret = pthread_mutex_lock(&livro->lock);
+
     if (ret != 0) {
         fprintf(stderr, "[ERRO] pthread_mutex_lock: %s\n",
                 strerror(ret));
@@ -501,7 +517,6 @@ int ordem_esperar(int acao, int id_ordem) {
     for (int i = 0; i < N_ORDENS_MAX; i++) {
         if (livro->ordens[i].id == id_ordem &&
             livro->ordens[i].estado != ORDEM_LIVRE) {
-
             ordem = &livro->ordens[i];
             break;
         }
@@ -512,19 +527,49 @@ int ordem_esperar(int acao, int id_ordem) {
         return -1;
     }
 
-    /* Esperar enquanto a ordem estiver pendente */
-    if (ordem->estado == ORDEM_PENDENTE) {
-    log_event("BLOQUEIO",
-              "conta=%d ordem=%d acao=%d",
-              ordem->conta_id, ordem->id, acao);
+    /* Calcular o prazo absoluto uma única vez */
+    struct timespec prazo;
+
+    if (clock_gettime(CLOCK_REALTIME, &prazo) != 0) {
+        pthread_mutex_unlock(&livro->lock);
+        return -1;
     }
 
-    while (ordem->estado == ORDEM_PENDENTE) {
-        ret = pthread_cond_wait(&livro->cond, &livro->lock);
+    prazo.tv_sec += TIMEOUT_ORDEM_SEG;
 
-        if (ret != 0) {
-            fprintf(stderr, "[ERRO] pthread_cond_wait: %s\n",
+    int expirou = 0;
+
+    if (ordem->estado == ORDEM_PENDENTE) {
+        log_event("BLOQUEIO",
+                  "conta=%d ordem=%d acao=%d",
+                  ordem->conta_id, ordem->id, acao);
+    }
+
+    /* Esperar enquanto a ordem estiver pendente */
+    while (ordem->estado == ORDEM_PENDENTE) {
+        ret = pthread_cond_timedwait(
+            &livro->cond, &livro->lock, &prazo
+        );
+
+        if (ret == ETIMEDOUT) {
+
+            /* Confirmar que ninguém resolveu a ordem entretanto */
+            if (ordem->estado == ORDEM_PENDENTE) {
+                if (ordem_abortar_com_lock(
+                        acao, ordem, "TIMEOUT") != 0) {
+                    pthread_mutex_unlock(&livro->lock);
+                    return -1;
+                }
+
+                expirou = 1;
+                break;
+            }
+
+        } else if (ret != 0) {
+            fprintf(stderr,
+                    "[ERRO] pthread_cond_timedwait: %s\n",
                     strerror(ret));
+
             pthread_mutex_unlock(&livro->lock);
             return -1;
         }
@@ -532,10 +577,14 @@ int ordem_esperar(int acao, int id_ordem) {
 
     int estado = ordem->estado;
 
-    /* Libertar a posição e limpar todos os dados */
+    /* Libertar a posição depois de obter o resultado */
     memset(ordem, 0, sizeof(*ordem));
 
     pthread_mutex_unlock(&livro->lock);
+
+    if (expirou) {
+        return ETIMEDOUT;
+    }
 
     return estado;
 }
