@@ -37,11 +37,13 @@ static void construir_grafo(const Ordem *o, int n) {
             if (o[i].acao != o[j].acao || o[i].conta_id == o[j].conta_id)
                 continue;
 
-            int u = o[i].conta_id;   
-            int v = o[j].conta_id;  
-            grafo[u][v] = 1;
-            aresta_acao[u][v] = o[i].acao;
-            aresta_id[u][v]   = o[i].id;
+            if (o[i].qtd != o[j].qtd || o[i].preco < o[j].preco) {
+                int u = o[i].conta_id;   
+                int v = o[j].conta_id;  
+                grafo[u][v] = 1;
+                aresta_acao[u][v] = o[i].acao;
+                aresta_id[u][v]   = o[i].id;
+            }
         }
     }
 }
