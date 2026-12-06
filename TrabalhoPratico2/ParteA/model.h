@@ -105,9 +105,9 @@ void mercado_destroy(void);
 struct Conta *conta_obter(int id);
 
 /**
- * @brief Passa um valor do saldo disponível para o saldo reservado.
- * Nota: A função bloqueia e desbloqueia internamente o mutex da conta.
- * @return 0 se correr bem, -1 se não houver saldo ou os dados forem inválidos.
+ * @brief Reserva fundos, esperando pela sua disponibilidade se necessário.
+ * @return 0 em caso de sucesso, ETIMEDOUT se exceder o tempo de espera,
+ *         ou -1 em caso de erro.
  */
 int conta_reservar_fundos(struct Conta *c, long long valor);
 
