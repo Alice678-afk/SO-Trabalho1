@@ -144,8 +144,8 @@ void mercado_imprimir(void) {
             continue;                      /* não consegui bloquear: salta esta conta */
         }
 
-        printf("Conta %d (Corretora %d) | Saldo: %lld (Res: %lld) | Ações: [",
-               c->id, c->corretora, c->saldo, c->saldo_reservado);
+        printf("Conta %d (Corretora %d) | Saldo: %10lld (Res: %10lld) | Ações: [",
+            c->id, c->corretora, c->saldo, c->saldo_reservado);
         for (int a = 0; a < N_ACOES; a++) {
             printf("%d ", c->acoes[a]);
         }
