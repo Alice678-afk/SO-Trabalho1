@@ -1,34 +1,36 @@
+#define _POSIX_C_SOURCE 200809L
 #include <pthread.h>
 #include <string.h>
-#include <unistd.h>
+#include <stdatomic.h>
+#include <time.h>
 #include "supervisor.h"
 #include "../ParteA/model.h"
 #include "logger.h"
-
-static volatile int ativo = 1;
-
+ 
+static atomic_int ativo = 1;
+ 
 /* Grafo para esperar entre as contas */
 static int grafo[N_CONTAS][N_CONTAS];
 static int aresta_acao[N_CONTAS][N_CONTAS];  
 static int aresta_id[N_CONTAS][N_CONTAS];
 static int cor[N_CONTAS];                    /* 0 = livre, 1 = na pilha, 2 = terminado */
-
-
+ 
+ 
 static int vitima_acao, vitima_id;
-
+ 
 void supervisor_parar(void) {
-    ativo = 0;
+    atomic_store(&ativo, 0);
 }
-
+ 
 static void construir_grafo(const Ordem *o, int n) {
     memset(grafo, 0, sizeof(grafo));
-
+ 
     for (int i = 0; i < n; i++) {
         if (o[i].estado != ORDEM_PENDENTE || o[i].tipo != ORDEM_COMPRA)
             continue;
         if (o[i].conta_id < 0 || o[i].conta_id >= N_CONTAS)
             continue;
-
+ 
         for (int j = 0; j < n; j++) {
             if (o[j].estado != ORDEM_PENDENTE || o[j].tipo != ORDEM_VENDA)
                 continue;
@@ -36,7 +38,7 @@ static void construir_grafo(const Ordem *o, int n) {
                 continue;
             if (o[i].acao != o[j].acao || o[i].conta_id == o[j].conta_id)
                 continue;
-
+ 
             if (o[i].qtd != o[j].qtd || o[i].preco < o[j].preco) {
                 int u = o[i].conta_id;   
                 int v = o[j].conta_id;  
@@ -47,13 +49,13 @@ static void construir_grafo(const Ordem *o, int n) {
         }
     }
 }
-
+ 
 /* Devolve 1 se encontrar ciclo a partir de u e devolve o se não encontrar */
 static int dfs(int u) {
     cor[u] = 1;
     for (int v = 0; v < N_CONTAS; v++) {
         if (!grafo[u][v]) continue;
-
+ 
         if (cor[v] == 1) {                       
             vitima_acao = aresta_acao[u][v];
             vitima_id   = aresta_id[u][v];
@@ -65,7 +67,7 @@ static int dfs(int u) {
     cor[u] = 2;
     return 0;
 }
-
+ 
 static int tem_ciclo(void) {
     memset(cor, 0, sizeof(cor));
     for (int i = 0; i < N_CONTAS; i++) {
@@ -74,17 +76,17 @@ static int tem_ciclo(void) {
     }
     return 0;
 }
-
+ 
 void *thread_supervisor(void *arg) {
     (void)arg;
     Ordem pendentes[N_ORDENS_TOTAL_MAX];
-
-    while (ativo) {
+ 
+    while (atomic_load(&ativo)) {
         int n = ordens_pendentes_obter(pendentes, N_ORDENS_TOTAL_MAX);
-
+ 
         if (n > 0) {
             construir_grafo(pendentes, n);
-
+ 
             if (tem_ciclo()) {
                 if (ordem_abortar(vitima_acao, vitima_id) == 0) {
                     log_event("DEADLOCK", "Deadlock detetado: ordem %d (acao %d) abortada com sucesso",
@@ -92,7 +94,9 @@ void *thread_supervisor(void *arg) {
                 }
             }
         }
-        usleep(500000);   
+        struct timespec ts = {0, 500000000L};   /* 500 ms */
+        nanosleep(&ts, NULL);
     }
     return NULL;
 }
+ 

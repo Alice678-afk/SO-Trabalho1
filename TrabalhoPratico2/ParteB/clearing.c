@@ -1,20 +1,22 @@
+#define _POSIX_C_SOURCE 200809L
 #include <pthread.h>
-#include <unistd.h>
+#include <stdatomic.h>
+#include <time.h>
 #include "clearing.h"
 #include "../ParteA/model.h"
 #include "logger.h"
 
-static volatile int ativo = 1;
+static atomic_int ativo = 1;
 
 void clearing_parar(void) {
-    ativo = 0;
+    atomic_store(&ativo, 0);
 }
 
 void *thread_clearing(void *arg) {
     (void)arg;
     Ordem pendentes[N_ORDENS_TOTAL_MAX];
 
-    while (ativo) {
+    while (atomic_load(&ativo)) {
         int n = ordens_pendentes_obter(pendentes, N_ORDENS_TOTAL_MAX);
 
         for (int i = 0; i < n; i++) {
@@ -45,7 +47,8 @@ void *thread_clearing(void *arg) {
             }
         }
 
-        usleep(100000);
+        struct timespec ts = {0, 100000000L};   /* 100 ms */
+        nanosleep(&ts, NULL);
     }
 
     return NULL;
