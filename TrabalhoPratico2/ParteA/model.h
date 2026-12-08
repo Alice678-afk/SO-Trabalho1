@@ -2,7 +2,10 @@
 #ifndef MODEL_H
 #define MODEL_H
 
+#include <errno.h>
 #include <pthread.h>
+
+/* Modelo do mercado: contas, recursos e ordens. */
 
 /* Constantes de configuração */
 
@@ -29,6 +32,7 @@ typedef enum {
     ORDEM_VENDA
 } TipoOrdem;
 
+/* Cada ordem é identificada pela ação e pelo seu ID. */
 typedef struct {
     int id;
     int conta_id;
@@ -39,6 +43,7 @@ typedef struct {
     EstadoOrdem estado;
 } Ordem;
 
+/* Livro de ordens de uma ação. */
 typedef struct {
     Ordem ordens[N_ORDENS_MAX];
     int proximo_id;
@@ -46,6 +51,7 @@ typedef struct {
     pthread_cond_t cond;
 } LivroOrdens;
 
+/* Informação dos recursos de uma conta. */
 typedef struct {
     int conta_id;
     long long saldo_disponivel;
@@ -55,8 +61,11 @@ typedef struct {
     int acoes_reservadas[N_ACOES];
 } EstadoRecursos;
 
-/* Conta de um investidor */
-
+/*
+ * Conta de um investidor.
+ * Os campos devem ser acedidos através das funções do modelo,
+ * para evitar alterações ao mesmo tempo por várias threads.
+ */
 struct Conta {
     int id;
     int corretora;
@@ -106,3 +115,4 @@ int ordens_executar(int acao, int id_compra, int id_venda,
 int recursos_obter(EstadoRecursos *destino, int capacidade);
 
 #endif
+
