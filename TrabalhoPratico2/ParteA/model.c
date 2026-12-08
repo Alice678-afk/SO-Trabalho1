@@ -413,12 +413,15 @@ int ordem_submeter(int conta_id, TipoOrdem tipo, int acao,
     if (tipo == ORDEM_COMPRA) {
         int ret_fundos = conta_reservar_fundos(c, total);
 
+        if (ret_fundos == ETIMEDOUT) {
+            /* O evento TIMEOUT já foi registado em conta_reservar_fundos. */
+            return ETIMEDOUT;
+        }
+
         if (ret_fundos != 0) {
-            if (ret_fundos != ETIMEDOUT) {
-                log_event("REJEITADA",
-                          "conta=%d tipo=%d acao=%d quantidade=%d preco=%lld",
-                          conta_id, tipo, acao, qtd, preco);
-            }
+            log_event("REJEITADA",
+                      "conta=%d tipo=%d acao=%d quantidade=%d preco=%lld",
+                      conta_id, tipo, acao, qtd, preco);
 
             return -1;
         }
