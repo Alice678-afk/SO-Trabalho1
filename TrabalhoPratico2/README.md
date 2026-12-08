@@ -27,6 +27,12 @@ TrabalhoPratico2/
 │   ├── logger.h
 │   └── teste_logger.c
 │
+├── clearing.c
+├── clearing.h
+├── supervisor.c
+├── supervisor.h
+├── teste.c
+│
 └── README.md
 ```
 
@@ -70,7 +76,7 @@ Para compilar os testes do modelo de mercado com o logger:
 ```bash
 cd ParteA
 
-gcc -std=c11 -Wall -Wextra -Wpedantic -pthread \
+gcc -Wall -Wextra -Werror -pthread \
 -I../ParteB model.c teste_model_completo.c \
 ../ParteB/logger.c -o teste_model_completo
 ```
@@ -99,10 +105,9 @@ gcc [opções] ficheiros.c -pthread -o nome_executavel
 
 | Opção | O que faz |
 |---|---|
-| `-std=c11` | Utiliza o padrão C11 |
 | `-Wall` | Ativa avisos comuns |
 | `-Wextra` | Ativa avisos adicionais |
-| `-Wpedantic` | Apresenta avisos de conformidade com o padrão |
+| `-Werror` | Trata qualquer aviso como erro (a compilação falha se houver avisos) |
 | `-pthread` | Ativa o suporte para POSIX Threads |
 | `-I../ParteB` | Indica onde se encontra o ficheiro logger.h |
 
@@ -111,14 +116,14 @@ gcc [opções] ficheiros.c -pthread -o nome_executavel
 Compilar apenas o módulo de mercado:
 
 ```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic -pthread \
+gcc -Wall -Wextra -Werror -pthread \
 -c model.c -o model.o
 ```
 
 Compilar o módulo de mercado com os testes:
 
 ```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic -pthread \
+gcc -Wall -Wextra -Werror -pthread \
 -I../ParteB model.c teste_model_completo.c \
 ../ParteB/logger.c -o teste_model_completo
 ```
