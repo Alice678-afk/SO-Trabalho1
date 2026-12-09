@@ -7,24 +7,24 @@ O projeto implementa um simulador concorrente de uma bolsa de valores em C, em L
 ## Estrutura
 
 ```text
-.
+BolsaDeValores/
+├── Relatório.pdf
 ├── Makefile
 ├── README.md
 ├── ParteA/
 │   ├── model.c          # contas, reservas, livros e execução de ordens
 │   └── model.h          # estruturas e interface pública do modelo
-├── ParteB/
-│   ├── main.c           # arranque, argumentos, sinais, estatísticas e invariantes
-│   ├── trader.c         # threads dos investidores
-│   ├── trader.h
-│   ├── clearing.c       # correspondência e liquidação
-│   ├── clearing.h
-│   ├── supervisor.c     # grafo simplificado e deteção de ciclos
-│   ├── supervisor.h
-│   ├── logger.c         # registo sincronizado em ficheiro
-│   └── logger.h
-├── testes/              # capturas de ecrã dos ensaios realizados
-└── *.log                # registos de auditoria de várias execuções
+└── ParteB/
+    ├── main.c           # arranque, argumentos, sinais, estatísticas e invariantes
+    ├── trader.c         # threads dos investidores
+    ├── trader.h
+    ├── clearing.c       # correspondência e liquidação
+    ├── clearing.h
+    ├── supervisor.c     # grafo simplificado e deteção de ciclos
+    ├── supervisor.h
+    ├── logger.c         # registo sincronizado em ficheiro
+    └── logger.h
+
 ```
 
 Os executáveis (`mercado`, `mercado_tsan` e `mercado_asan`) não são necessários na entrega: são gerados pelo Makefile.
