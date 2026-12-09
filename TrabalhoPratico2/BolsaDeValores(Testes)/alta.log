@@ -1,0 +1,950 @@
+[1796818952.879] [SISTEMA] inicio: traders=8 duracao=60s
+[1796818952.879] [RESERVA_FUNDOS] conta=0 valor=125
+[1796818952.879] [ORDEM_SUBMETIDA] ordem=1 conta=0 tipo=0 acao=3 quantidade=1 preco=125
+[1796818952.879] [RESERVA_ACOES] conta=0 acao=3 quantidade=1
+[1796818952.879] [ORDEM_SUBMETIDA] ordem=2 conta=0 tipo=1 acao=3 quantidade=1 preco=135
+[1796818952.879] [BLOQUEIO] conta=0 ordem=1 acao=3
+[1796818952.879] [RESERVA_ACOES] conta=1 acao=3 quantidade=1
+[1796818952.880] [ORDEM_SUBMETIDA] ordem=3 conta=1 tipo=1 acao=3 quantidade=1 preco=125
+[1796818952.880] [BLOQUEIO] conta=1 ordem=3 acao=3
+[1796818952.880] [RESERVA_FUNDOS] conta=3 valor=135
+[1796818952.879] [RESERVA_ACOES] conta=2 acao=3 quantidade=1
+[1796818952.880] [ORDEM_SUBMETIDA] ordem=5 conta=2 tipo=1 acao=3 quantidade=1 preco=125
+[1796818952.880] [BLOQUEIO] conta=2 ordem=5 acao=3
+[1796818952.880] [RESERVA_FUNDOS] conta=4 valor=135
+[1796818952.880] [ORDEM_SUBMETIDA] ordem=6 conta=4 tipo=0 acao=3 quantidade=1 preco=135
+[1796818952.880] [BLOQUEIO] conta=4 ordem=6 acao=3
+[1796818952.880] [RESERVA_ACOES] conta=7 acao=0 quantidade=3
+[1796818952.880] [ORDEM_SUBMETIDA] ordem=1 conta=7 tipo=1 acao=0 quantidade=3 preco=99
+[1796818952.880] [BLOQUEIO] conta=7 ordem=1 acao=0
+[1796818952.880] [RESERVA_FUNDOS] conta=5 valor=105
+[1796818952.880] [ORDEM_SUBMETIDA] ordem=1 conta=5 tipo=0 acao=1 quantidade=1 preco=105
+[1796818952.880] [RESERVA_ACOES] conta=5 acao=1 quantidade=1
+[1796818952.880] [ORDEM_SUBMETIDA] ordem=2 conta=5 tipo=1 acao=1 quantidade=1 preco=115
+[1796818952.880] [BLOQUEIO] conta=5 ordem=1 acao=1
+[1796818952.880] [ORDEM_SUBMETIDA] ordem=4 conta=3 tipo=0 acao=3 quantidade=1 preco=135
+[1796818952.880] [BLOQUEIO] conta=3 ordem=4 acao=3
+[1796818952.880] [RESERVA_ACOES] conta=6 acao=3 quantidade=1
+[1796818952.880] [ORDEM_SUBMETIDA] ordem=7 conta=6 tipo=1 acao=3 quantidade=1 preco=125
+[1796818952.880] [BLOQUEIO] conta=6 ordem=7 acao=3
+[1796818952.979] [TRANSACAO] acao=3 ordem_compra=1 ordem_venda=3 conta_compradora=0 conta_vendedora=1 quantidade=1 preco_execucao=125
+[1796818952.979] [CARTEIRA] conta=1 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796818952.979] [BLOQUEIO] conta=0 ordem=2 acao=3
+[1796818952.980] [TRANSACAO] acao=3 ordem_compra=4 ordem_venda=2 conta_compradora=3 conta_vendedora=0 quantidade=1 preco_execucao=135
+[1796818952.980] [CARTEIRA] conta=0 saldo=10010 reservado=0 acoes=[10 10 10 10]
+[1796818952.980] [CARTEIRA] conta=3 saldo=9865 reservado=0 acoes=[10 10 10 11]
+[1796818952.980] [TRANSACAO] acao=3 ordem_compra=6 ordem_venda=5 conta_compradora=4 conta_vendedora=2 quantidade=1 preco_execucao=125
+[1796818952.980] [CARTEIRA] conta=4 saldo=9875 reservado=0 acoes=[10 10 10 11]
+[1796818952.980] [CARTEIRA] conta=2 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796818953.033] [RESERVA_FUNDOS] conta=0 valor=105
+[1796818953.033] [ORDEM_SUBMETIDA] ordem=3 conta=0 tipo=0 acao=1 quantidade=1 preco=105
+[1796818953.033] [RESERVA_ACOES] conta=0 acao=1 quantidade=1
+[1796818953.033] [ORDEM_SUBMETIDA] ordem=4 conta=0 tipo=1 acao=1 quantidade=1 preco=115
+[1796818953.033] [BLOQUEIO] conta=0 ordem=3 acao=1
+[1796818953.044] [RESERVA_FUNDOS] conta=2 valor=105
+[1796818953.044] [ORDEM_SUBMETIDA] ordem=5 conta=2 tipo=0 acao=1 quantidade=1 preco=105
+[1796818953.044] [RESERVA_ACOES] conta=2 acao=1 quantidade=1
+[1796818953.044] [ORDEM_SUBMETIDA] ordem=6 conta=2 tipo=1 acao=1 quantidade=1 preco=115
+[1796818953.044] [BLOQUEIO] conta=2 ordem=5 acao=1
+[1796818953.049] [RESERVA_FUNDOS] conta=4 valor=125
+[1796818953.049] [ORDEM_SUBMETIDA] ordem=8 conta=4 tipo=0 acao=3 quantidade=1 preco=125
+[1796818953.049] [BLOQUEIO] conta=4 ordem=8 acao=3
+[1796818953.072] [RESERVA_FUNDOS] conta=3 valor=95
+[1796818953.072] [ORDEM_SUBMETIDA] ordem=2 conta=3 tipo=0 acao=0 quantidade=1 preco=95
+[1796818953.072] [RESERVA_ACOES] conta=3 acao=0 quantidade=1
+[1796818953.072] [ORDEM_SUBMETIDA] ordem=3 conta=3 tipo=1 acao=0 quantidade=1 preco=105
+[1796818953.072] [BLOQUEIO] conta=3 ordem=2 acao=0
+[1796818953.080] [TRANSACAO] acao=3 ordem_compra=8 ordem_venda=7 conta_compradora=4 conta_vendedora=6 quantidade=1 preco_execucao=125
+[1796818953.080] [CARTEIRA] conta=6 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796818953.080] [CARTEIRA] conta=4 saldo=9750 reservado=0 acoes=[10 10 10 12]
+[1796818953.140] [RESERVA_FUNDOS] conta=1 valor=105
+[1796818953.140] [ORDEM_SUBMETIDA] ordem=7 conta=1 tipo=0 acao=1 quantidade=1 preco=105
+[1796818953.140] [RESERVA_ACOES] conta=1 acao=1 quantidade=1
+[1796818953.140] [ORDEM_SUBMETIDA] ordem=8 conta=1 tipo=1 acao=1 quantidade=1 preco=115
+[1796818953.140] [BLOQUEIO] conta=1 ordem=7 acao=1
+[1796818953.236] [RESERVA_FUNDOS] conta=4 valor=125
+[1796818953.236] [ORDEM_SUBMETIDA] ordem=9 conta=4 tipo=0 acao=3 quantidade=1 preco=125
+[1796818953.236] [RESERVA_ACOES] conta=4 acao=3 quantidade=1
+[1796818953.236] [ORDEM_SUBMETIDA] ordem=10 conta=4 tipo=1 acao=3 quantidade=1 preco=135
+[1796818953.236] [BLOQUEIO] conta=4 ordem=9 acao=3
+[1796818953.253] [RESERVA_FUNDOS] conta=6 valor=125
+[1796818953.253] [ORDEM_SUBMETIDA] ordem=11 conta=6 tipo=0 acao=3 quantidade=1 preco=125
+[1796818953.253] [RESERVA_ACOES] conta=6 acao=3 quantidade=1
+[1796818953.253] [ORDEM_SUBMETIDA] ordem=12 conta=6 tipo=1 acao=3 quantidade=1 preco=135
+[1796818953.253] [BLOQUEIO] conta=6 ordem=11 acao=3
+[1796818953.379] [LIBERTACAO_FUNDOS] conta=1 valor=105
+[1796818953.379] [ABORTO] ordem=7 conta=1 acao=1 quantidade=1
+[1796818953.379] [DEADLOCK] Deadlock detetado: ordem 7 (acao 1) abortada com sucesso
+[1796818953.380] [TRADER] conta=1 notificada: ordem=7 acao=1 abortada (deadlock)
+[1796818953.380] [BLOQUEIO] conta=1 ordem=8 acao=1
+[1796818953.880] [LIBERTACAO_FUNDOS] conta=2 valor=105
+[1796818953.880] [ABORTO] ordem=5 conta=2 acao=1 quantidade=1
+[1796818953.880] [DEADLOCK] Deadlock detetado: ordem 5 (acao 1) abortada com sucesso
+[1796818953.880] [TRADER] conta=2 notificada: ordem=5 acao=1 abortada (deadlock)
+[1796818953.880] [BLOQUEIO] conta=2 ordem=6 acao=1
+[1796818954.380] [LIBERTACAO_FUNDOS] conta=5 valor=105
+[1796818954.380] [ABORTO] ordem=1 conta=5 acao=1 quantidade=1
+[1796818954.380] [DEADLOCK] Deadlock detetado: ordem 1 (acao 1) abortada com sucesso
+[1796818954.380] [TRADER] conta=5 notificada: ordem=1 acao=1 abortada (deadlock)
+[1796818954.380] [BLOQUEIO] conta=5 ordem=2 acao=1
+[1796818954.880] [LIBERTACAO_FUNDOS] conta=6 valor=125
+[1796818954.880] [ABORTO] ordem=11 conta=6 acao=3 quantidade=1
+[1796818954.880] [DEADLOCK] Deadlock detetado: ordem 11 (acao 3) abortada com sucesso
+[1796818954.880] [TRADER] conta=6 notificada: ordem=11 acao=3 abortada (deadlock)
+[1796818954.880] [BLOQUEIO] conta=6 ordem=12 acao=3
+[1796818957.880] [LIBERTACAO_ACOES] conta=7 acao=0 quantidade=3
+[1796818957.880] [TIMEOUT] ordem=1 conta=7 acao=0 quantidade=3
+[1796818957.880] [CARTEIRA] conta=7 saldo=10000 reservado=0 acoes=[10 10 10 10]
+[1796818958.033] [LIBERTACAO_FUNDOS] conta=0 valor=105
+[1796818958.033] [TIMEOUT] ordem=3 conta=0 acao=1 quantidade=1
+[1796818958.033] [BLOQUEIO] conta=0 ordem=4 acao=1
+[1796818958.034] [RESERVA_FUNDOS] conta=7 valor=115
+[1796818958.034] [ORDEM_SUBMETIDA] ordem=9 conta=7 tipo=0 acao=1 quantidade=1 preco=115
+[1796818958.034] [BLOQUEIO] conta=7 ordem=9 acao=1
+[1796818958.072] [LIBERTACAO_FUNDOS] conta=3 valor=95
+[1796818958.072] [TIMEOUT] ordem=2 conta=3 acao=0 quantidade=1
+[1796818958.072] [BLOQUEIO] conta=3 ordem=3 acao=0
+[1796818958.086] [TRANSACAO] acao=1 ordem_compra=9 ordem_venda=2 conta_compradora=7 conta_vendedora=5 quantidade=1 preco_execucao=115
+[1796818958.086] [CARTEIRA] conta=7 saldo=9885 reservado=0 acoes=[10 11 10 10]
+[1796818958.086] [CARTEIRA] conta=5 saldo=10115 reservado=0 acoes=[10 9 10 10]
+[1796818958.195] [RESERVA_FUNDOS] conta=5 valor=95
+[1796818958.195] [ORDEM_SUBMETIDA] ordem=4 conta=5 tipo=0 acao=0 quantidade=1 preco=95
+[1796818958.195] [RESERVA_ACOES] conta=5 acao=0 quantidade=1
+[1796818958.195] [ORDEM_SUBMETIDA] ordem=5 conta=5 tipo=1 acao=0 quantidade=1 preco=105
+[1796818958.195] [BLOQUEIO] conta=5 ordem=4 acao=0
+[1796818958.236] [LIBERTACAO_FUNDOS] conta=4 valor=125
+[1796818958.236] [TIMEOUT] ordem=9 conta=4 acao=3 quantidade=1
+[1796818958.236] [BLOQUEIO] conta=4 ordem=10 acao=3
+[1796818958.264] [RESERVA_FUNDOS] conta=7 valor=135
+[1796818958.264] [ORDEM_SUBMETIDA] ordem=13 conta=7 tipo=0 acao=3 quantidade=1 preco=135
+[1796818958.264] [BLOQUEIO] conta=7 ordem=13 acao=3
+[1796818958.286] [TRANSACAO] acao=3 ordem_compra=13 ordem_venda=10 conta_compradora=7 conta_vendedora=4 quantidade=1 preco_execucao=135
+[1796818958.286] [CARTEIRA] conta=4 saldo=9885 reservado=0 acoes=[10 10 10 11]
+[1796818958.286] [CARTEIRA] conta=7 saldo=9750 reservado=0 acoes=[10 11 10 11]
+[1796818958.364] [RESERVA_FUNDOS] conta=7 valor=95
+[1796818958.364] [ORDEM_SUBMETIDA] ordem=6 conta=7 tipo=0 acao=0 quantidade=1 preco=95
+[1796818958.364] [RESERVA_ACOES] conta=7 acao=0 quantidade=1
+[1796818958.365] [ORDEM_SUBMETIDA] ordem=7 conta=7 tipo=1 acao=0 quantidade=1 preco=105
+[1796818958.365] [BLOQUEIO] conta=7 ordem=6 acao=0
+[1796818958.380] [LIBERTACAO_ACOES] conta=1 acao=1 quantidade=1
+[1796818958.380] [TIMEOUT] ordem=8 conta=1 acao=1 quantidade=1
+[1796818958.380] [CARTEIRA] conta=1 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796818958.382] [LIBERTACAO_FUNDOS] conta=7 valor=95
+[1796818958.382] [ABORTO] ordem=6 conta=7 acao=0 quantidade=1
+[1796818958.382] [DEADLOCK] Deadlock detetado: ordem 6 (acao 0) abortada com sucesso
+[1796818958.382] [TRADER] conta=7 notificada: ordem=6 acao=0 abortada (deadlock)
+[1796818958.382] [BLOQUEIO] conta=7 ordem=7 acao=0
+[1796818958.445] [RESERVA_FUNDOS] conta=4 valor=95
+[1796818958.445] [ORDEM_SUBMETIDA] ordem=8 conta=4 tipo=0 acao=0 quantidade=1 preco=95
+[1796818958.445] [RESERVA_ACOES] conta=4 acao=0 quantidade=1
+[1796818958.446] [ORDEM_SUBMETIDA] ordem=9 conta=4 tipo=1 acao=0 quantidade=1 preco=105
+[1796818958.453] [BLOQUEIO] conta=4 ordem=8 acao=0
+[1796818958.571] [RESERVA_FUNDOS] conta=1 valor=105
+[1796818958.571] [ORDEM_SUBMETIDA] ordem=10 conta=1 tipo=0 acao=1 quantidade=1 preco=105
+[1796818958.571] [RESERVA_ACOES] conta=1 acao=1 quantidade=1
+[1796818958.571] [ORDEM_SUBMETIDA] ordem=11 conta=1 tipo=1 acao=1 quantidade=1 preco=115
+[1796818958.571] [BLOQUEIO] conta=1 ordem=10 acao=1
+[1796818958.880] [LIBERTACAO_ACOES] conta=2 acao=1 quantidade=1
+[1796818958.880] [TIMEOUT] ordem=6 conta=2 acao=1 quantidade=1
+[1796818958.880] [CARTEIRA] conta=2 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796818958.882] [LIBERTACAO_FUNDOS] conta=5 valor=95
+[1796818958.882] [ABORTO] ordem=4 conta=5 acao=0 quantidade=1
+[1796818958.882] [DEADLOCK] Deadlock detetado: ordem 4 (acao 0) abortada com sucesso
+[1796818958.882] [TRADER] conta=5 notificada: ordem=4 acao=0 abortada (deadlock)
+[1796818958.882] [BLOQUEIO] conta=5 ordem=5 acao=0
+[1796818958.974] [RESERVA_ACOES] conta=2 acao=0 quantidade=1
+[1796818958.974] [ORDEM_SUBMETIDA] ordem=10 conta=2 tipo=1 acao=0 quantidade=1 preco=95
+[1796818958.974] [BLOQUEIO] conta=2 ordem=10 acao=0
+[1796818958.987] [TRANSACAO] acao=0 ordem_compra=8 ordem_venda=10 conta_compradora=4 conta_vendedora=2 quantidade=1 preco_execucao=95
+[1796818958.987] [BLOQUEIO] conta=4 ordem=9 acao=0
+[1796818958.987] [CARTEIRA] conta=2 saldo=10220 reservado=0 acoes=[9 10 10 9]
+[1796818959.175] [RESERVA_FUNDOS] conta=2 valor=125
+[1796818959.175] [ORDEM_SUBMETIDA] ordem=14 conta=2 tipo=0 acao=3 quantidade=1 preco=125
+[1796818959.175] [RESERVA_ACOES] conta=2 acao=3 quantidade=1
+[1796818959.175] [ORDEM_SUBMETIDA] ordem=15 conta=2 tipo=1 acao=3 quantidade=1 preco=135
+[1796818959.175] [BLOQUEIO] conta=2 ordem=14 acao=3
+[1796818959.881] [LIBERTACAO_ACOES] conta=6 acao=3 quantidade=1
+[1796818959.881] [TIMEOUT] ordem=12 conta=6 acao=3 quantidade=1
+[1796818959.881] [CARTEIRA] conta=6 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796818960.034] [RESERVA_FUNDOS] conta=6 valor=105
+[1796818960.034] [ORDEM_SUBMETIDA] ordem=12 conta=6 tipo=0 acao=1 quantidade=1 preco=105
+[1796818960.034] [RESERVA_ACOES] conta=6 acao=1 quantidade=1
+[1796818960.034] [ORDEM_SUBMETIDA] ordem=13 conta=6 tipo=1 acao=1 quantidade=1 preco=115
+[1796818960.034] [BLOQUEIO] conta=6 ordem=12 acao=1
+[1796818960.382] [LIBERTACAO_FUNDOS] conta=6 valor=105
+[1796818960.382] [ABORTO] ordem=12 conta=6 acao=1 quantidade=1
+[1796818960.382] [DEADLOCK] Deadlock detetado: ordem 12 (acao 1) abortada com sucesso
+[1796818960.382] [TRADER] conta=6 notificada: ordem=12 acao=1 abortada (deadlock)
+[1796818960.382] [BLOQUEIO] conta=6 ordem=13 acao=1
+[1796818963.033] [LIBERTACAO_ACOES] conta=0 acao=1 quantidade=1
+[1796818963.033] [TIMEOUT] ordem=4 conta=0 acao=1 quantidade=1
+[1796818963.033] [CARTEIRA] conta=0 saldo=10010 reservado=0 acoes=[10 10 10 10]
+[1796818963.072] [LIBERTACAO_ACOES] conta=3 acao=0 quantidade=1
+[1796818963.072] [TIMEOUT] ordem=3 conta=3 acao=0 quantidade=1
+[1796818963.072] [CARTEIRA] conta=3 saldo=9865 reservado=0 acoes=[10 10 10 11]
+[1796818963.161] [RESERVA_FUNDOS] conta=0 valor=105
+[1796818963.161] [ORDEM_SUBMETIDA] ordem=11 conta=0 tipo=0 acao=0 quantidade=1 preco=105
+[1796818963.161] [BLOQUEIO] conta=0 ordem=11 acao=0
+[1796818963.195] [TRANSACAO] acao=0 ordem_compra=11 ordem_venda=5 conta_compradora=0 conta_vendedora=5 quantidade=1 preco_execucao=105
+[1796818963.195] [CARTEIRA] conta=5 saldo=10220 reservado=0 acoes=[9 9 10 10]
+[1796818963.195] [CARTEIRA] conta=0 saldo=9905 reservado=0 acoes=[11 10 10 10]
+[1796818963.217] [RESERVA_FUNDOS] conta=3 valor=105
+[1796818963.217] [ORDEM_SUBMETIDA] ordem=14 conta=3 tipo=0 acao=1 quantidade=1 preco=105
+[1796818963.217] [RESERVA_ACOES] conta=3 acao=1 quantidade=1
+[1796818963.217] [ORDEM_SUBMETIDA] ordem=15 conta=3 tipo=1 acao=1 quantidade=1 preco=115
+[1796818963.217] [BLOQUEIO] conta=3 ordem=14 acao=1
+[1796818963.276] [RESERVA_FUNDOS] conta=0 valor=105
+[1796818963.276] [ORDEM_SUBMETIDA] ordem=16 conta=0 tipo=0 acao=1 quantidade=1 preco=105
+[1796818963.276] [RESERVA_ACOES] conta=0 acao=1 quantidade=1
+[1796818963.276] [ORDEM_SUBMETIDA] ordem=17 conta=0 tipo=1 acao=1 quantidade=1 preco=115
+[1796818963.276] [BLOQUEIO] conta=0 ordem=16 acao=1
+[1796818963.339] [RESERVA_FUNDOS] conta=5 valor=105
+[1796818963.339] [ORDEM_SUBMETIDA] ordem=18 conta=5 tipo=0 acao=1 quantidade=1 preco=105
+[1796818963.339] [RESERVA_ACOES] conta=5 acao=1 quantidade=1
+[1796818963.339] [ORDEM_SUBMETIDA] ordem=19 conta=5 tipo=1 acao=1 quantidade=1 preco=115
+[1796818963.339] [BLOQUEIO] conta=5 ordem=18 acao=1
+[1796818963.382] [LIBERTACAO_ACOES] conta=7 acao=0 quantidade=1
+[1796818963.382] [TIMEOUT] ordem=7 conta=7 acao=0 quantidade=1
+[1796818963.382] [CARTEIRA] conta=7 saldo=9750 reservado=0 acoes=[10 11 10 11]
+[1796818963.383] [LIBERTACAO_FUNDOS] conta=1 valor=105
+[1796818963.383] [ABORTO] ordem=10 conta=1 acao=1 quantidade=1
+[1796818963.383] [DEADLOCK] Deadlock detetado: ordem 10 (acao 1) abortada com sucesso
+[1796818963.383] [TRADER] conta=1 notificada: ordem=10 acao=1 abortada (deadlock)
+[1796818963.383] [BLOQUEIO] conta=1 ordem=11 acao=1
+[1796818963.531] [RESERVA_FUNDOS] conta=7 valor=115
+[1796818963.531] [ORDEM_SUBMETIDA] ordem=1 conta=7 tipo=0 acao=2 quantidade=1 preco=115
+[1796818963.531] [RESERVA_ACOES] conta=7 acao=2 quantidade=1
+[1796818963.531] [ORDEM_SUBMETIDA] ordem=2 conta=7 tipo=1 acao=2 quantidade=1 preco=125
+[1796818963.531] [BLOQUEIO] conta=7 ordem=1 acao=2
+[1796818963.883] [LIBERTACAO_FUNDOS] conta=3 valor=105
+[1796818963.883] [ABORTO] ordem=14 conta=3 acao=1 quantidade=1
+[1796818963.883] [DEADLOCK] Deadlock detetado: ordem 14 (acao 1) abortada com sucesso
+[1796818963.883] [TRADER] conta=3 notificada: ordem=14 acao=1 abortada (deadlock)
+[1796818963.883] [BLOQUEIO] conta=3 ordem=15 acao=1
+[1796818963.988] [LIBERTACAO_ACOES] conta=4 acao=0 quantidade=1
+[1796818963.988] [TIMEOUT] ordem=9 conta=4 acao=0 quantidade=1
+[1796818963.988] [CARTEIRA] conta=4 saldo=9790 reservado=0 acoes=[11 10 10 11]
+[1796818964.041] [RESERVA_FUNDOS] conta=4 valor=115
+[1796818964.041] [ORDEM_SUBMETIDA] ordem=20 conta=4 tipo=0 acao=1 quantidade=1 preco=115
+[1796818964.041] [BLOQUEIO] conta=4 ordem=20 acao=1
+[1796818964.097] [TRANSACAO] acao=1 ordem_compra=20 ordem_venda=11 conta_compradora=4 conta_vendedora=1 quantidade=1 preco_execucao=115
+[1796818964.097] [CARTEIRA] conta=4 saldo=9675 reservado=0 acoes=[11 11 10 11]
+[1796818964.097] [CARTEIRA] conta=1 saldo=10240 reservado=0 acoes=[10 9 10 9]
+[1796818964.175] [LIBERTACAO_FUNDOS] conta=2 valor=125
+[1796818964.175] [TIMEOUT] ordem=14 conta=2 acao=3 quantidade=1
+[1796818964.175] [BLOQUEIO] conta=2 ordem=15 acao=3
+[1796818964.216] [RESERVA_FUNDOS] conta=1 valor=95
+[1796818964.216] [ORDEM_SUBMETIDA] ordem=12 conta=1 tipo=0 acao=0 quantidade=1 preco=95
+[1796818964.216] [RESERVA_ACOES] conta=1 acao=0 quantidade=1
+[1796818964.216] [ORDEM_SUBMETIDA] ordem=13 conta=1 tipo=1 acao=0 quantidade=1 preco=105
+[1796818964.216] [BLOQUEIO] conta=1 ordem=12 acao=0
+[1796818964.277] [RESERVA_FUNDOS] conta=4 valor=115
+[1796818964.277] [ORDEM_SUBMETIDA] ordem=21 conta=4 tipo=0 acao=1 quantidade=1 preco=115
+[1796818964.277] [BLOQUEIO] conta=4 ordem=21 acao=1
+[1796818964.298] [TRANSACAO] acao=1 ordem_compra=21 ordem_venda=15 conta_compradora=4 conta_vendedora=3 quantidade=1 preco_execucao=115
+[1796818964.298] [CARTEIRA] conta=3 saldo=9980 reservado=0 acoes=[10 9 10 11]
+[1796818964.298] [CARTEIRA] conta=4 saldo=9560 reservado=0 acoes=[11 12 10 11]
+[1796818964.383] [LIBERTACAO_FUNDOS] conta=5 valor=105
+[1796818964.383] [ABORTO] ordem=18 conta=5 acao=1 quantidade=1
+[1796818964.383] [DEADLOCK] Deadlock detetado: ordem 18 (acao 1) abortada com sucesso
+[1796818964.383] [TRADER] conta=5 notificada: ordem=18 acao=1 abortada (deadlock)
+[1796818964.384] [BLOQUEIO] conta=5 ordem=19 acao=1
+[1796818964.394] [RESERVA_FUNDOS] conta=3 valor=366
+[1796818964.394] [ORDEM_SUBMETIDA] ordem=3 conta=3 tipo=0 acao=2 quantidade=3 preco=122
+[1796818964.394] [BLOQUEIO] conta=3 ordem=3 acao=2
+[1796818964.485] [RESERVA_FUNDOS] conta=4 valor=115
+[1796818964.485] [ORDEM_SUBMETIDA] ordem=4 conta=4 tipo=0 acao=2 quantidade=1 preco=115
+[1796818964.485] [RESERVA_ACOES] conta=4 acao=2 quantidade=1
+[1796818964.485] [ORDEM_SUBMETIDA] ordem=5 conta=4 tipo=1 acao=2 quantidade=1 preco=125
+[1796818964.485] [BLOQUEIO] conta=4 ordem=4 acao=2
+[1796818964.884] [LIBERTACAO_FUNDOS] conta=7 valor=115
+[1796818964.884] [ABORTO] ordem=1 conta=7 acao=2 quantidade=1
+[1796818964.884] [DEADLOCK] Deadlock detetado: ordem 1 (acao 2) abortada com sucesso
+[1796818964.884] [TRADER] conta=7 notificada: ordem=1 acao=2 abortada (deadlock)
+[1796818964.884] [BLOQUEIO] conta=7 ordem=2 acao=2
+[1796818965.382] [LIBERTACAO_ACOES] conta=6 acao=1 quantidade=1
+[1796818965.382] [TIMEOUT] ordem=13 conta=6 acao=1 quantidade=1
+[1796818965.383] [CARTEIRA] conta=6 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796818965.474] [RESERVA_FUNDOS] conta=6 valor=115
+[1796818965.474] [ORDEM_SUBMETIDA] ordem=6 conta=6 tipo=0 acao=2 quantidade=1 preco=115
+[1796818965.474] [RESERVA_ACOES] conta=6 acao=2 quantidade=1
+[1796818965.474] [ORDEM_SUBMETIDA] ordem=7 conta=6 tipo=1 acao=2 quantidade=1 preco=125
+[1796818965.474] [BLOQUEIO] conta=6 ordem=6 acao=2
+[1796818965.884] [LIBERTACAO_FUNDOS] conta=6 valor=115
+[1796818965.884] [ABORTO] ordem=6 conta=6 acao=2 quantidade=1
+[1796818965.884] [DEADLOCK] Deadlock detetado: ordem 6 (acao 2) abortada com sucesso
+[1796818965.884] [TRADER] conta=6 notificada: ordem=6 acao=2 abortada (deadlock)
+[1796818965.884] [BLOQUEIO] conta=6 ordem=7 acao=2
+[1796818968.276] [LIBERTACAO_FUNDOS] conta=0 valor=105
+[1796818968.276] [TIMEOUT] ordem=16 conta=0 acao=1 quantidade=1
+[1796818968.276] [BLOQUEIO] conta=0 ordem=17 acao=1
+[1796818969.175] [LIBERTACAO_ACOES] conta=2 acao=3 quantidade=1
+[1796818969.175] [TIMEOUT] ordem=15 conta=2 acao=3 quantidade=1
+[1796818969.175] [CARTEIRA] conta=2 saldo=10220 reservado=0 acoes=[9 10 10 9]
+[1796818969.216] [LIBERTACAO_FUNDOS] conta=1 valor=95
+[1796818969.217] [TIMEOUT] ordem=12 conta=1 acao=0 quantidade=1
+[1796818969.217] [BLOQUEIO] conta=1 ordem=13 acao=0
+[1796818969.321] [RESERVA_ACOES] conta=2 acao=2 quantidade=3
+[1796818969.322] [ORDEM_SUBMETIDA] ordem=8 conta=2 tipo=1 acao=2 quantidade=3 preco=122
+[1796818969.322] [BLOQUEIO] conta=2 ordem=8 acao=2
+[1796818969.384] [LIBERTACAO_ACOES] conta=5 acao=1 quantidade=1
+[1796818969.384] [TIMEOUT] ordem=19 conta=5 acao=1 quantidade=1
+[1796818969.384] [CARTEIRA] conta=5 saldo=10220 reservado=0 acoes=[9 9 10 10]
+[1796818969.395] [LIBERTACAO_FUNDOS] conta=3 valor=366
+[1796818969.395] [TIMEOUT] ordem=3 conta=3 acao=2 quantidade=3
+[1796818969.395] [CARTEIRA] conta=3 saldo=9980 reservado=0 acoes=[10 9 10 11]
+[1796818969.464] [RESERVA_ACOES] conta=3 acao=0 quantidade=1
+[1796818969.464] [ORDEM_SUBMETIDA] ordem=14 conta=3 tipo=1 acao=0 quantidade=1 preco=95
+[1796818969.464] [BLOQUEIO] conta=3 ordem=14 acao=0
+[1796818969.485] [LIBERTACAO_FUNDOS] conta=4 valor=115
+[1796818969.486] [TIMEOUT] ordem=4 conta=4 acao=2 quantidade=1
+[1796818969.486] [BLOQUEIO] conta=4 ordem=5 acao=2
+[1796818969.498] [RESERVA_FUNDOS] conta=5 valor=105
+[1796818969.498] [ORDEM_SUBMETIDA] ordem=22 conta=5 tipo=0 acao=1 quantidade=1 preco=105
+[1796818969.498] [RESERVA_ACOES] conta=5 acao=1 quantidade=1
+[1796818969.498] [ORDEM_SUBMETIDA] ordem=23 conta=5 tipo=1 acao=1 quantidade=1 preco=115
+[1796818969.498] [BLOQUEIO] conta=5 ordem=22 acao=1
+[1796818969.884] [LIBERTACAO_ACOES] conta=7 acao=2 quantidade=1
+[1796818969.884] [TIMEOUT] ordem=2 conta=7 acao=2 quantidade=1
+[1796818969.884] [CARTEIRA] conta=7 saldo=9750 reservado=0 acoes=[10 11 10 11]
+[1796818969.989] [RESERVA_FUNDOS] conta=7 valor=105
+[1796818969.989] [ORDEM_SUBMETIDA] ordem=24 conta=7 tipo=0 acao=1 quantidade=1 preco=105
+[1796818969.989] [RESERVA_ACOES] conta=7 acao=1 quantidade=1
+[1796818969.989] [ORDEM_SUBMETIDA] ordem=25 conta=7 tipo=1 acao=1 quantidade=1 preco=115
+[1796818969.989] [BLOQUEIO] conta=7 ordem=24 acao=1
+[1796818970.386] [LIBERTACAO_FUNDOS] conta=7 valor=105
+[1796818970.386] [ABORTO] ordem=24 conta=7 acao=1 quantidade=1
+[1796818970.386] [DEADLOCK] Deadlock detetado: ordem 24 (acao 1) abortada com sucesso
+[1796818970.386] [TRADER] conta=7 notificada: ordem=24 acao=1 abortada (deadlock)
+[1796818970.386] [BLOQUEIO] conta=7 ordem=25 acao=1
+[1796818970.885] [LIBERTACAO_ACOES] conta=6 acao=2 quantidade=1
+[1796818970.885] [TIMEOUT] ordem=7 conta=6 acao=2 quantidade=1
+[1796818970.885] [CARTEIRA] conta=6 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796818970.939] [RESERVA_FUNDOS] conta=6 valor=105
+[1796818970.939] [ORDEM_SUBMETIDA] ordem=26 conta=6 tipo=0 acao=1 quantidade=1 preco=105
+[1796818970.939] [RESERVA_ACOES] conta=6 acao=1 quantidade=1
+[1796818970.939] [ORDEM_SUBMETIDA] ordem=27 conta=6 tipo=1 acao=1 quantidade=1 preco=115
+[1796818970.939] [BLOQUEIO] conta=6 ordem=26 acao=1
+[1796818971.387] [LIBERTACAO_FUNDOS] conta=6 valor=105
+[1796818971.387] [ABORTO] ordem=26 conta=6 acao=1 quantidade=1
+[1796818971.387] [DEADLOCK] Deadlock detetado: ordem 26 (acao 1) abortada com sucesso
+[1796818971.387] [TRADER] conta=6 notificada: ordem=26 acao=1 abortada (deadlock)
+[1796818971.387] [BLOQUEIO] conta=6 ordem=27 acao=1
+[1796818973.276] [LIBERTACAO_ACOES] conta=0 acao=1 quantidade=1
+[1796818973.276] [TIMEOUT] ordem=17 conta=0 acao=1 quantidade=1
+[1796818973.276] [CARTEIRA] conta=0 saldo=9905 reservado=0 acoes=[11 10 10 10]
+[1796818973.374] [RESERVA_FUNDOS] conta=0 valor=95
+[1796818973.374] [ORDEM_SUBMETIDA] ordem=15 conta=0 tipo=0 acao=0 quantidade=1 preco=95
+[1796818973.374] [RESERVA_ACOES] conta=0 acao=0 quantidade=1
+[1796818973.374] [ORDEM_SUBMETIDA] ordem=16 conta=0 tipo=1 acao=0 quantidade=1 preco=105
+[1796818973.374] [BLOQUEIO] conta=0 ordem=15 acao=0
+[1796818973.416] [TRANSACAO] acao=0 ordem_compra=15 ordem_venda=14 conta_compradora=0 conta_vendedora=3 quantidade=1 preco_execucao=95
+[1796818973.416] [BLOQUEIO] conta=0 ordem=16 acao=0
+[1796818973.416] [CARTEIRA] conta=3 saldo=10075 reservado=0 acoes=[9 9 10 11]
+[1796818973.587] [RESERVA_FUNDOS] conta=3 valor=246
+[1796818973.587] [ORDEM_SUBMETIDA] ordem=9 conta=3 tipo=0 acao=2 quantidade=2 preco=123
+[1796818973.587] [BLOQUEIO] conta=3 ordem=9 acao=2
+[1796818974.217] [LIBERTACAO_ACOES] conta=1 acao=0 quantidade=1
+[1796818974.217] [TIMEOUT] ordem=13 conta=1 acao=0 quantidade=1
+[1796818974.217] [CARTEIRA] conta=1 saldo=10240 reservado=0 acoes=[10 9 10 9]
+[1796818974.322] [LIBERTACAO_ACOES] conta=2 acao=2 quantidade=3
+[1796818974.322] [TIMEOUT] ordem=8 conta=2 acao=2 quantidade=3
+[1796818974.322] [CARTEIRA] conta=2 saldo=10220 reservado=0 acoes=[9 10 10 9]
+[1796818974.404] [RESERVA_ACOES] conta=1 acao=1 quantidade=3
+[1796818974.404] [ORDEM_SUBMETIDA] ordem=28 conta=1 tipo=1 acao=1 quantidade=3 preco=111
+[1796818974.404] [BLOQUEIO] conta=1 ordem=28 acao=1
+[1796818974.486] [LIBERTACAO_ACOES] conta=4 acao=2 quantidade=1
+[1796818974.486] [TIMEOUT] ordem=5 conta=4 acao=2 quantidade=1
+[1796818974.486] [CARTEIRA] conta=4 saldo=9560 reservado=0 acoes=[11 12 10 11]
+[1796818974.499] [LIBERTACAO_FUNDOS] conta=5 valor=105
+[1796818974.499] [TIMEOUT] ordem=22 conta=5 acao=1 quantidade=1
+[1796818974.499] [BLOQUEIO] conta=5 ordem=23 acao=1
+[1796818974.507] [RESERVA_FUNDOS] conta=2 valor=105
+[1796818974.507] [ORDEM_SUBMETIDA] ordem=17 conta=2 tipo=0 acao=0 quantidade=1 preco=105
+[1796818974.507] [BLOQUEIO] conta=2 ordem=17 acao=0
+[1796818974.518] [TRANSACAO] acao=0 ordem_compra=17 ordem_venda=16 conta_compradora=2 conta_vendedora=0 quantidade=1 preco_execucao=105
+[1796818974.518] [CARTEIRA] conta=2 saldo=10115 reservado=0 acoes=[10 10 10 9]
+[1796818974.518] [CARTEIRA] conta=0 saldo=9915 reservado=0 acoes=[11 10 10 10]
+[1796818974.655] [RESERVA_FUNDOS] conta=4 valor=95
+[1796818974.655] [ORDEM_SUBMETIDA] ordem=18 conta=4 tipo=0 acao=0 quantidade=1 preco=95
+[1796818974.655] [RESERVA_ACOES] conta=4 acao=0 quantidade=1
+[1796818974.655] [ORDEM_SUBMETIDA] ordem=19 conta=4 tipo=1 acao=0 quantidade=1 preco=105
+[1796818974.655] [BLOQUEIO] conta=4 ordem=18 acao=0
+[1796818974.670] [RESERVA_FUNDOS] conta=2 valor=115
+[1796818974.671] [ORDEM_SUBMETIDA] ordem=29 conta=2 tipo=0 acao=1 quantidade=1 preco=115
+[1796818974.671] [BLOQUEIO] conta=2 ordem=29 acao=1
+[1796818974.710] [RESERVA_FUNDOS] conta=0 valor=125
+[1796818974.710] [ORDEM_SUBMETIDA] ordem=16 conta=0 tipo=0 acao=3 quantidade=1 preco=125
+[1796818974.710] [RESERVA_ACOES] conta=0 acao=3 quantidade=1
+[1796818974.710] [ORDEM_SUBMETIDA] ordem=17 conta=0 tipo=1 acao=3 quantidade=1 preco=135
+[1796818974.710] [BLOQUEIO] conta=0 ordem=16 acao=3
+[1796818974.718] [TRANSACAO] acao=1 ordem_compra=29 ordem_venda=23 conta_compradora=2 conta_vendedora=5 quantidade=1 preco_execucao=115
+[1796818974.718] [CARTEIRA] conta=2 saldo=10000 reservado=0 acoes=[10 11 10 9]
+[1796818974.718] [CARTEIRA] conta=5 saldo=10335 reservado=0 acoes=[9 8 10 10]
+[1796818974.795] [RESERVA_FUNDOS] conta=2 valor=95
+[1796818974.795] [ORDEM_SUBMETIDA] ordem=20 conta=2 tipo=0 acao=0 quantidade=1 preco=95
+[1796818974.795] [RESERVA_ACOES] conta=2 acao=0 quantidade=1
+[1796818974.795] [ORDEM_SUBMETIDA] ordem=21 conta=2 tipo=1 acao=0 quantidade=1 preco=105
+[1796818974.795] [BLOQUEIO] conta=2 ordem=20 acao=0
+[1796818974.888] [LIBERTACAO_FUNDOS] conta=4 valor=95
+[1796818974.888] [ABORTO] ordem=18 conta=4 acao=0 quantidade=1
+[1796818974.888] [DEADLOCK] Deadlock detetado: ordem 18 (acao 0) abortada com sucesso
+[1796818974.889] [TRADER] conta=4 notificada: ordem=18 acao=0 abortada (deadlock)
+[1796818974.889] [BLOQUEIO] conta=4 ordem=19 acao=0
+[1796818974.903] [RESERVA_FUNDOS] conta=5 valor=105
+[1796818974.903] [ORDEM_SUBMETIDA] ordem=30 conta=5 tipo=0 acao=1 quantidade=1 preco=105
+[1796818974.903] [RESERVA_ACOES] conta=5 acao=1 quantidade=1
+[1796818974.903] [ORDEM_SUBMETIDA] ordem=31 conta=5 tipo=1 acao=1 quantidade=1 preco=115
+[1796818974.903] [BLOQUEIO] conta=5 ordem=30 acao=1
+[1796818975.387] [LIBERTACAO_ACOES] conta=7 acao=1 quantidade=1
+[1796818975.387] [TIMEOUT] ordem=25 conta=7 acao=1 quantidade=1
+[1796818975.387] [CARTEIRA] conta=7 saldo=9750 reservado=0 acoes=[10 11 10 11]
+[1796818975.490] [RESERVA_FUNDOS] conta=7 valor=115
+[1796818975.490] [ORDEM_SUBMETIDA] ordem=10 conta=7 tipo=0 acao=2 quantidade=1 preco=115
+[1796818975.490] [RESERVA_ACOES] conta=7 acao=2 quantidade=1
+[1796818975.490] [ORDEM_SUBMETIDA] ordem=11 conta=7 tipo=1 acao=2 quantidade=1 preco=125
+[1796818975.490] [BLOQUEIO] conta=7 ordem=10 acao=2
+[1796818976.387] [LIBERTACAO_ACOES] conta=6 acao=1 quantidade=1
+[1796818976.387] [TIMEOUT] ordem=27 conta=6 acao=1 quantidade=1
+[1796818976.387] [CARTEIRA] conta=6 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796818976.558] [RESERVA_FUNDOS] conta=6 valor=95
+[1796818976.559] [ORDEM_SUBMETIDA] ordem=22 conta=6 tipo=0 acao=0 quantidade=1 preco=95
+[1796818976.559] [RESERVA_ACOES] conta=6 acao=0 quantidade=1
+[1796818976.559] [ORDEM_SUBMETIDA] ordem=23 conta=6 tipo=1 acao=0 quantidade=1 preco=105
+[1796818976.559] [BLOQUEIO] conta=6 ordem=22 acao=0
+[1796818976.890] [LIBERTACAO_FUNDOS] conta=6 valor=95
+[1796818976.890] [ABORTO] ordem=22 conta=6 acao=0 quantidade=1
+[1796818976.890] [DEADLOCK] Deadlock detetado: ordem 22 (acao 0) abortada com sucesso
+[1796818976.890] [TRADER] conta=6 notificada: ordem=22 acao=0 abortada (deadlock)
+[1796818976.890] [BLOQUEIO] conta=6 ordem=23 acao=0
+[1796818978.588] [LIBERTACAO_FUNDOS] conta=3 valor=246
+[1796818978.588] [TIMEOUT] ordem=9 conta=3 acao=2 quantidade=2
+[1796818978.588] [CARTEIRA] conta=3 saldo=10075 reservado=0 acoes=[9 9 10 11]
+[1796818978.770] [RESERVA_FUNDOS] conta=3 valor=336
+[1796818978.770] [ORDEM_SUBMETIDA] ordem=32 conta=3 tipo=0 acao=1 quantidade=3 preco=112
+[1796818978.770] [BLOQUEIO] conta=3 ordem=32 acao=1
+[1796818978.827] [TRANSACAO] acao=1 ordem_compra=32 ordem_venda=28 conta_compradora=3 conta_vendedora=1 quantidade=3 preco_execucao=111
+[1796818978.827] [CARTEIRA] conta=3 saldo=9742 reservado=0 acoes=[9 12 10 11]
+[1796818978.827] [CARTEIRA] conta=1 saldo=10573 reservado=0 acoes=[10 6 10 9]
+[1796818978.897] [RESERVA_FUNDOS] conta=1 valor=125
+[1796818978.897] [ORDEM_SUBMETIDA] ordem=18 conta=1 tipo=0 acao=3 quantidade=1 preco=125
+[1796818978.897] [RESERVA_ACOES] conta=1 acao=3 quantidade=1
+[1796818978.897] [ORDEM_SUBMETIDA] ordem=19 conta=1 tipo=1 acao=3 quantidade=1 preco=135
+[1796818978.897] [BLOQUEIO] conta=1 ordem=18 acao=3
+[1796818978.913] [RESERVA_FUNDOS] conta=3 valor=115
+[1796818978.913] [ORDEM_SUBMETIDA] ordem=33 conta=3 tipo=0 acao=1 quantidade=1 preco=115
+[1796818978.913] [BLOQUEIO] conta=3 ordem=33 acao=1
+[1796818978.927] [TRANSACAO] acao=1 ordem_compra=33 ordem_venda=31 conta_compradora=3 conta_vendedora=5 quantidade=1 preco_execucao=115
+[1796818978.927] [CARTEIRA] conta=3 saldo=9627 reservado=0 acoes=[9 13 10 11]
+[1796818979.048] [RESERVA_FUNDOS] conta=3 valor=105
+[1796818979.048] [ORDEM_SUBMETIDA] ordem=34 conta=3 tipo=0 acao=1 quantidade=1 preco=105
+[1796818979.048] [RESERVA_ACOES] conta=3 acao=1 quantidade=1
+[1796818979.048] [ORDEM_SUBMETIDA] ordem=35 conta=3 tipo=1 acao=1 quantidade=1 preco=115
+[1796818979.048] [BLOQUEIO] conta=3 ordem=34 acao=1
+[1796818979.391] [LIBERTACAO_FUNDOS] conta=1 valor=125
+[1796818979.391] [ABORTO] ordem=18 conta=1 acao=3 quantidade=1
+[1796818979.391] [DEADLOCK] Deadlock detetado: ordem 18 (acao 3) abortada com sucesso
+[1796818979.391] [TRADER] conta=1 notificada: ordem=18 acao=3 abortada (deadlock)
+[1796818979.391] [BLOQUEIO] conta=1 ordem=19 acao=3
+[1796818979.711] [LIBERTACAO_FUNDOS] conta=0 valor=125
+[1796818979.711] [TIMEOUT] ordem=16 conta=0 acao=3 quantidade=1
+[1796818979.711] [BLOQUEIO] conta=0 ordem=17 acao=3
+[1796818979.795] [LIBERTACAO_FUNDOS] conta=2 valor=95
+[1796818979.795] [TIMEOUT] ordem=20 conta=2 acao=0 quantidade=1
+[1796818979.795] [BLOQUEIO] conta=2 ordem=21 acao=0
+[1796818979.889] [LIBERTACAO_ACOES] conta=4 acao=0 quantidade=1
+[1796818979.889] [TIMEOUT] ordem=19 conta=4 acao=0 quantidade=1
+[1796818979.889] [CARTEIRA] conta=4 saldo=9560 reservado=0 acoes=[11 12 10 11]
+[1796818979.903] [LIBERTACAO_FUNDOS] conta=5 valor=105
+[1796818979.903] [TIMEOUT] ordem=30 conta=5 acao=1 quantidade=1
+[1796818979.903] [CARTEIRA] conta=5 saldo=10450 reservado=0 acoes=[9 7 10 10]
+[1796818979.947] [RESERVA_FUNDOS] conta=4 valor=115
+[1796818979.947] [ORDEM_SUBMETIDA] ordem=12 conta=4 tipo=0 acao=2 quantidade=1 preco=115
+[1796818979.947] [RESERVA_ACOES] conta=4 acao=2 quantidade=1
+[1796818979.947] [ORDEM_SUBMETIDA] ordem=13 conta=4 tipo=1 acao=2 quantidade=1 preco=125
+[1796818979.947] [BLOQUEIO] conta=4 ordem=12 acao=2
+[1796818979.983] [RESERVA_FUNDOS] conta=5 valor=105
+[1796818979.984] [ORDEM_SUBMETIDA] ordem=36 conta=5 tipo=0 acao=1 quantidade=1 preco=105
+[1796818979.984] [RESERVA_ACOES] conta=5 acao=1 quantidade=1
+[1796818979.984] [ORDEM_SUBMETIDA] ordem=37 conta=5 tipo=1 acao=1 quantidade=1 preco=115
+[1796818979.984] [BLOQUEIO] conta=5 ordem=36 acao=1
+[1796818980.391] [LIBERTACAO_FUNDOS] conta=5 valor=105
+[1796818980.391] [ABORTO] ordem=36 conta=5 acao=1 quantidade=1
+[1796818980.391] [DEADLOCK] Deadlock detetado: ordem 36 (acao 1) abortada com sucesso
+[1796818980.391] [TRADER] conta=5 notificada: ordem=36 acao=1 abortada (deadlock)
+[1796818980.392] [BLOQUEIO] conta=5 ordem=37 acao=1
+[1796818980.491] [LIBERTACAO_FUNDOS] conta=7 valor=115
+[1796818980.491] [TIMEOUT] ordem=10 conta=7 acao=2 quantidade=1
+[1796818980.491] [BLOQUEIO] conta=7 ordem=11 acao=2
+[1796818981.890] [LIBERTACAO_ACOES] conta=6 acao=0 quantidade=1
+[1796818981.890] [TIMEOUT] ordem=23 conta=6 acao=0 quantidade=1
+[1796818981.890] [CARTEIRA] conta=6 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796818982.080] [RESERVA_FUNDOS] conta=6 valor=105
+[1796818982.081] [ORDEM_SUBMETIDA] ordem=24 conta=6 tipo=0 acao=0 quantidade=1 preco=105
+[1796818982.081] [BLOQUEIO] conta=6 ordem=24 acao=0
+[1796818982.133] [TRANSACAO] acao=0 ordem_compra=24 ordem_venda=21 conta_compradora=6 conta_vendedora=2 quantidade=1 preco_execucao=105
+[1796818982.133] [CARTEIRA] conta=6 saldo=10020 reservado=0 acoes=[11 10 10 9]
+[1796818982.133] [CARTEIRA] conta=2 saldo=10105 reservado=0 acoes=[9 11 10 9]
+[1796818982.205] [RESERVA_FUNDOS] conta=2 valor=115
+[1796818982.205] [ORDEM_SUBMETIDA] ordem=14 conta=2 tipo=0 acao=2 quantidade=1 preco=115
+[1796818982.205] [RESERVA_ACOES] conta=2 acao=2 quantidade=1
+[1796818982.205] [ORDEM_SUBMETIDA] ordem=15 conta=2 tipo=1 acao=2 quantidade=1 preco=125
+[1796818982.205] [BLOQUEIO] conta=2 ordem=14 acao=2
+[1796818982.257] [RESERVA_FUNDOS] conta=6 valor=125
+[1796818982.257] [ORDEM_SUBMETIDA] ordem=20 conta=6 tipo=0 acao=3 quantidade=1 preco=125
+[1796818982.257] [RESERVA_ACOES] conta=6 acao=3 quantidade=1
+[1796818982.257] [ORDEM_SUBMETIDA] ordem=21 conta=6 tipo=1 acao=3 quantidade=1 preco=135
+[1796818982.257] [BLOQUEIO] conta=6 ordem=20 acao=3
+[1796818982.392] [LIBERTACAO_FUNDOS] conta=4 valor=115
+[1796818982.393] [ABORTO] ordem=12 conta=4 acao=2 quantidade=1
+[1796818982.393] [DEADLOCK] Deadlock detetado: ordem 12 (acao 2) abortada com sucesso
+[1796818982.393] [TRADER] conta=4 notificada: ordem=12 acao=2 abortada (deadlock)
+[1796818982.393] [BLOQUEIO] conta=4 ordem=13 acao=2
+[1796818984.048] [LIBERTACAO_FUNDOS] conta=3 valor=105
+[1796818984.048] [TIMEOUT] ordem=34 conta=3 acao=1 quantidade=1
+[1796818984.048] [BLOQUEIO] conta=3 ordem=35 acao=1
+[1796818984.391] [LIBERTACAO_ACOES] conta=1 acao=3 quantidade=1
+[1796818984.391] [TIMEOUT] ordem=19 conta=1 acao=3 quantidade=1
+[1796818984.391] [CARTEIRA] conta=1 saldo=10573 reservado=0 acoes=[10 6 10 9]
+[1796818984.448] [RESERVA_ACOES] conta=1 acao=1 quantidade=3
+[1796818984.448] [ORDEM_SUBMETIDA] ordem=38 conta=1 tipo=1 acao=1 quantidade=3 preco=111
+[1796818984.448] [BLOQUEIO] conta=1 ordem=38 acao=1
+[1796818984.711] [LIBERTACAO_ACOES] conta=0 acao=3 quantidade=1
+[1796818984.711] [TIMEOUT] ordem=17 conta=0 acao=3 quantidade=1
+[1796818984.711] [CARTEIRA] conta=0 saldo=9915 reservado=0 acoes=[11 10 10 10]
+[1796818984.864] [RESERVA_FUNDOS] conta=0 valor=135
+[1796818984.864] [ORDEM_SUBMETIDA] ordem=22 conta=0 tipo=0 acao=3 quantidade=1 preco=135
+[1796818984.864] [BLOQUEIO] conta=0 ordem=22 acao=3
+[1796818984.939] [TRANSACAO] acao=3 ordem_compra=22 ordem_venda=21 conta_compradora=0 conta_vendedora=6 quantidade=1 preco_execucao=135
+[1796818984.939] [CARTEIRA] conta=0 saldo=9780 reservado=0 acoes=[11 10 10 11]
+[1796818985.058] [RESERVA_ACOES] conta=0 acao=2 quantidade=1
+[1796818985.058] [ORDEM_SUBMETIDA] ordem=16 conta=0 tipo=1 acao=2 quantidade=1 preco=115
+[1796818985.058] [BLOQUEIO] conta=0 ordem=16 acao=2
+[1796818985.139] [TRANSACAO] acao=2 ordem_compra=14 ordem_venda=16 conta_compradora=2 conta_vendedora=0 quantidade=1 preco_execucao=115
+[1796818985.139] [CARTEIRA] conta=0 saldo=9895 reservado=0 acoes=[11 10 9 11]
+[1796818985.139] [BLOQUEIO] conta=2 ordem=15 acao=2
+[1796818985.217] [RESERVA_FUNDOS] conta=0 valor=105
+[1796818985.217] [ORDEM_SUBMETIDA] ordem=39 conta=0 tipo=0 acao=1 quantidade=1 preco=105
+[1796818985.217] [RESERVA_ACOES] conta=0 acao=1 quantidade=1
+[1796818985.217] [ORDEM_SUBMETIDA] ordem=40 conta=0 tipo=1 acao=1 quantidade=1 preco=115
+[1796818985.217] [BLOQUEIO] conta=0 ordem=39 acao=1
+[1796818985.392] [LIBERTACAO_ACOES] conta=5 acao=1 quantidade=1
+[1796818985.392] [TIMEOUT] ordem=37 conta=5 acao=1 quantidade=1
+[1796818985.392] [CARTEIRA] conta=5 saldo=10450 reservado=0 acoes=[9 7 10 10]
+[1796818985.491] [LIBERTACAO_ACOES] conta=7 acao=2 quantidade=1
+[1796818985.491] [TIMEOUT] ordem=11 conta=7 acao=2 quantidade=1
+[1796818985.491] [CARTEIRA] conta=7 saldo=9750 reservado=0 acoes=[10 11 10 11]
+[1796818985.561] [RESERVA_FUNDOS] conta=5 valor=105
+[1796818985.561] [ORDEM_SUBMETIDA] ordem=41 conta=5 tipo=0 acao=1 quantidade=1 preco=105
+[1796818985.561] [RESERVA_ACOES] conta=5 acao=1 quantidade=1
+[1796818985.561] [ORDEM_SUBMETIDA] ordem=42 conta=5 tipo=1 acao=1 quantidade=1 preco=115
+[1796818985.561] [BLOQUEIO] conta=5 ordem=41 acao=1
+[1796818985.648] [RESERVA_FUNDOS] conta=7 valor=105
+[1796818985.648] [ORDEM_SUBMETIDA] ordem=43 conta=7 tipo=0 acao=1 quantidade=1 preco=105
+[1796818985.648] [RESERVA_ACOES] conta=7 acao=1 quantidade=1
+[1796818985.648] [ORDEM_SUBMETIDA] ordem=44 conta=7 tipo=1 acao=1 quantidade=1 preco=115
+[1796818985.648] [BLOQUEIO] conta=7 ordem=43 acao=1
+[1796818985.894] [LIBERTACAO_FUNDOS] conta=5 valor=105
+[1796818985.894] [ABORTO] ordem=41 conta=5 acao=1 quantidade=1
+[1796818985.894] [DEADLOCK] Deadlock detetado: ordem 41 (acao 1) abortada com sucesso
+[1796818985.894] [TRADER] conta=5 notificada: ordem=41 acao=1 abortada (deadlock)
+[1796818985.894] [BLOQUEIO] conta=5 ordem=42 acao=1
+[1796818986.394] [LIBERTACAO_FUNDOS] conta=7 valor=105
+[1796818986.394] [ABORTO] ordem=43 conta=7 acao=1 quantidade=1
+[1796818986.394] [DEADLOCK] Deadlock detetado: ordem 43 (acao 1) abortada com sucesso
+[1796818986.394] [TRADER] conta=7 notificada: ordem=43 acao=1 abortada (deadlock)
+[1796818986.394] [BLOQUEIO] conta=7 ordem=44 acao=1
+[1796818987.257] [LIBERTACAO_FUNDOS] conta=6 valor=125
+[1796818987.257] [TIMEOUT] ordem=20 conta=6 acao=3 quantidade=1
+[1796818987.257] [CARTEIRA] conta=6 saldo=10155 reservado=0 acoes=[11 10 10 8]
+[1796818987.393] [LIBERTACAO_ACOES] conta=4 acao=2 quantidade=1
+[1796818987.393] [TIMEOUT] ordem=13 conta=4 acao=2 quantidade=1
+[1796818987.393] [CARTEIRA] conta=4 saldo=9560 reservado=0 acoes=[11 12 10 11]
+[1796818987.397] [RESERVA_FUNDOS] conta=6 valor=115
+[1796818987.397] [ORDEM_SUBMETIDA] ordem=45 conta=6 tipo=0 acao=1 quantidade=1 preco=115
+[1796818987.397] [BLOQUEIO] conta=6 ordem=45 acao=1
+[1796818987.445] [TRANSACAO] acao=1 ordem_compra=45 ordem_venda=35 conta_compradora=6 conta_vendedora=3 quantidade=1 preco_execucao=115
+[1796818987.445] [CARTEIRA] conta=3 saldo=9742 reservado=0 acoes=[9 12 10 11]
+[1796818987.445] [CARTEIRA] conta=6 saldo=10040 reservado=0 acoes=[11 11 10 8]
+[1796818987.504] [RESERVA_FUNDOS] conta=3 valor=105
+[1796818987.504] [ORDEM_SUBMETIDA] ordem=46 conta=3 tipo=0 acao=1 quantidade=1 preco=105
+[1796818987.504] [RESERVA_ACOES] conta=3 acao=1 quantidade=1
+[1796818987.504] [ORDEM_SUBMETIDA] ordem=47 conta=3 tipo=1 acao=1 quantidade=1 preco=115
+[1796818987.504] [BLOQUEIO] conta=3 ordem=46 acao=1
+[1796818987.546] [RESERVA_FUNDOS] conta=4 valor=95
+[1796818987.547] [ORDEM_SUBMETIDA] ordem=25 conta=4 tipo=0 acao=0 quantidade=1 preco=95
+[1796818987.547] [RESERVA_ACOES] conta=4 acao=0 quantidade=1
+[1796818987.547] [ORDEM_SUBMETIDA] ordem=26 conta=4 tipo=1 acao=0 quantidade=1 preco=105
+[1796818987.547] [BLOQUEIO] conta=4 ordem=25 acao=0
+[1796818987.621] [RESERVA_FUNDOS] conta=6 valor=125
+[1796818987.621] [ORDEM_SUBMETIDA] ordem=23 conta=6 tipo=0 acao=3 quantidade=1 preco=125
+[1796818987.621] [RESERVA_ACOES] conta=6 acao=3 quantidade=1
+[1796818987.621] [ORDEM_SUBMETIDA] ordem=24 conta=6 tipo=1 acao=3 quantidade=1 preco=135
+[1796818987.621] [BLOQUEIO] conta=6 ordem=23 acao=3
+[1796818987.895] [LIBERTACAO_FUNDOS] conta=3 valor=105
+[1796818987.895] [ABORTO] ordem=46 conta=3 acao=1 quantidade=1
+[1796818987.895] [DEADLOCK] Deadlock detetado: ordem 46 (acao 1) abortada com sucesso
+[1796818987.895] [TRADER] conta=3 notificada: ordem=46 acao=1 abortada (deadlock)
+[1796818987.895] [BLOQUEIO] conta=3 ordem=47 acao=1
+[1796818989.448] [LIBERTACAO_ACOES] conta=1 acao=1 quantidade=3
+[1796818989.448] [TIMEOUT] ordem=38 conta=1 acao=1 quantidade=3
+[1796818989.448] [CARTEIRA] conta=1 saldo=10573 reservado=0 acoes=[10 6 10 9]
+[1796818989.600] [RESERVA_ACOES] conta=1 acao=0 quantidade=1
+[1796818989.600] [ORDEM_SUBMETIDA] ordem=27 conta=1 tipo=1 acao=0 quantidade=1 preco=95
+[1796818989.600] [BLOQUEIO] conta=1 ordem=27 acao=0
+[1796818989.649] [TRANSACAO] acao=0 ordem_compra=25 ordem_venda=27 conta_compradora=4 conta_vendedora=1 quantidade=1 preco_execucao=95
+[1796818989.649] [CARTEIRA] conta=1 saldo=10668 reservado=0 acoes=[9 6 10 9]
+[1796818989.649] [BLOQUEIO] conta=4 ordem=26 acao=0
+[1796818989.711] [RESERVA_FUNDOS] conta=1 valor=95
+[1796818989.711] [ORDEM_SUBMETIDA] ordem=28 conta=1 tipo=0 acao=0 quantidade=1 preco=95
+[1796818989.711] [RESERVA_ACOES] conta=1 acao=0 quantidade=1
+[1796818989.711] [ORDEM_SUBMETIDA] ordem=29 conta=1 tipo=1 acao=0 quantidade=1 preco=105
+[1796818989.711] [BLOQUEIO] conta=1 ordem=28 acao=0
+[1796818990.140] [LIBERTACAO_ACOES] conta=2 acao=2 quantidade=1
+[1796818990.140] [TIMEOUT] ordem=15 conta=2 acao=2 quantidade=1
+[1796818990.140] [CARTEIRA] conta=2 saldo=9990 reservado=0 acoes=[9 11 11 9]
+[1796818990.217] [LIBERTACAO_FUNDOS] conta=0 valor=105
+[1796818990.217] [TIMEOUT] ordem=39 conta=0 acao=1 quantidade=1
+[1796818990.217] [BLOQUEIO] conta=0 ordem=40 acao=1
+[1796818990.318] [RESERVA_FUNDOS] conta=2 valor=115
+[1796818990.318] [ORDEM_SUBMETIDA] ordem=48 conta=2 tipo=0 acao=1 quantidade=1 preco=115
+[1796818990.318] [BLOQUEIO] conta=2 ordem=48 acao=1
+[1796818990.349] [TRANSACAO] acao=1 ordem_compra=48 ordem_venda=47 conta_compradora=2 conta_vendedora=3 quantidade=1 preco_execucao=115
+[1796818990.349] [CARTEIRA] conta=3 saldo=9857 reservado=0 acoes=[9 11 10 11]
+[1796818990.349] [CARTEIRA] conta=2 saldo=9875 reservado=0 acoes=[9 12 11 9]
+[1796818990.449] [RESERVA_FUNDOS] conta=2 valor=95
+[1796818990.449] [ORDEM_SUBMETIDA] ordem=30 conta=2 tipo=0 acao=0 quantidade=1 preco=95
+[1796818990.449] [RESERVA_ACOES] conta=2 acao=0 quantidade=1
+[1796818990.449] [ORDEM_SUBMETIDA] ordem=31 conta=2 tipo=1 acao=0 quantidade=1 preco=105
+[1796818990.449] [BLOQUEIO] conta=2 ordem=30 acao=0
+[1796818990.507] [RESERVA_FUNDOS] conta=3 valor=115
+[1796818990.507] [ORDEM_SUBMETIDA] ordem=17 conta=3 tipo=0 acao=2 quantidade=1 preco=115
+[1796818990.507] [RESERVA_ACOES] conta=3 acao=2 quantidade=1
+[1796818990.507] [ORDEM_SUBMETIDA] ordem=18 conta=3 tipo=1 acao=2 quantidade=1 preco=125
+[1796818990.507] [BLOQUEIO] conta=3 ordem=17 acao=2
+[1796818990.894] [LIBERTACAO_ACOES] conta=5 acao=1 quantidade=1
+[1796818990.894] [TIMEOUT] ordem=42 conta=5 acao=1 quantidade=1
+[1796818990.894] [CARTEIRA] conta=5 saldo=10450 reservado=0 acoes=[9 7 10 10]
+[1796818990.896] [LIBERTACAO_FUNDOS] conta=2 valor=95
+[1796818990.896] [ABORTO] ordem=30 conta=2 acao=0 quantidade=1
+[1796818990.896] [DEADLOCK] Deadlock detetado: ordem 30 (acao 0) abortada com sucesso
+[1796818990.896] [TRADER] conta=2 notificada: ordem=30 acao=0 abortada (deadlock)
+[1796818990.896] [BLOQUEIO] conta=2 ordem=31 acao=0
+[1796818991.090] [RESERVA_FUNDOS] conta=5 valor=105
+[1796818991.090] [ORDEM_SUBMETIDA] ordem=32 conta=5 tipo=0 acao=0 quantidade=1 preco=105
+[1796818991.090] [BLOQUEIO] conta=5 ordem=32 acao=0
+[1796818991.150] [TRANSACAO] acao=0 ordem_compra=32 ordem_venda=26 conta_compradora=5 conta_vendedora=4 quantidade=1 preco_execucao=105
+[1796818991.150] [CARTEIRA] conta=4 saldo=9570 reservado=0 acoes=[11 12 10 11]
+[1796818991.150] [CARTEIRA] conta=5 saldo=10345 reservado=0 acoes=[10 7 10 10]
+[1796818991.250] [RESERVA_FUNDOS] conta=4 valor=115
+[1796818991.250] [ORDEM_SUBMETIDA] ordem=19 conta=4 tipo=0 acao=2 quantidade=1 preco=115
+[1796818991.250] [RESERVA_ACOES] conta=4 acao=2 quantidade=1
+[1796818991.250] [ORDEM_SUBMETIDA] ordem=20 conta=4 tipo=1 acao=2 quantidade=1 preco=125
+[1796818991.250] [BLOQUEIO] conta=4 ordem=19 acao=2
+[1796818991.289] [RESERVA_FUNDOS] conta=5 valor=115
+[1796818991.289] [ORDEM_SUBMETIDA] ordem=21 conta=5 tipo=0 acao=2 quantidade=1 preco=115
+[1796818991.289] [RESERVA_ACOES] conta=5 acao=2 quantidade=1
+[1796818991.289] [ORDEM_SUBMETIDA] ordem=22 conta=5 tipo=1 acao=2 quantidade=1 preco=125
+[1796818991.289] [BLOQUEIO] conta=5 ordem=21 acao=2
+[1796818991.394] [LIBERTACAO_ACOES] conta=7 acao=1 quantidade=1
+[1796818991.394] [TIMEOUT] ordem=44 conta=7 acao=1 quantidade=1
+[1796818991.394] [CARTEIRA] conta=7 saldo=9750 reservado=0 acoes=[10 11 10 11]
+[1796818991.396] [LIBERTACAO_FUNDOS] conta=4 valor=115
+[1796818991.396] [ABORTO] ordem=19 conta=4 acao=2 quantidade=1
+[1796818991.396] [DEADLOCK] Deadlock detetado: ordem 19 (acao 2) abortada com sucesso
+[1796818991.396] [TRADER] conta=4 notificada: ordem=19 acao=2 abortada (deadlock)
+[1796818991.396] [BLOQUEIO] conta=4 ordem=20 acao=2
+[1796818991.517] [RESERVA_ACOES] conta=7 acao=2 quantidade=3
+[1796818991.517] [ORDEM_SUBMETIDA] ordem=23 conta=7 tipo=1 acao=2 quantidade=3 preco=120
+[1796818991.518] [BLOQUEIO] conta=7 ordem=23 acao=2
+[1796818991.896] [LIBERTACAO_FUNDOS] conta=5 valor=115
+[1796818991.896] [ABORTO] ordem=21 conta=5 acao=2 quantidade=1
+[1796818991.896] [DEADLOCK] Deadlock detetado: ordem 21 (acao 2) abortada com sucesso
+[1796818991.896] [TRADER] conta=5 notificada: ordem=21 acao=2 abortada (deadlock)
+[1796818991.896] [BLOQUEIO] conta=5 ordem=22 acao=2
+[1796818992.622] [LIBERTACAO_FUNDOS] conta=6 valor=125
+[1796818992.622] [TIMEOUT] ordem=23 conta=6 acao=3 quantidade=1
+[1796818992.622] [BLOQUEIO] conta=6 ordem=24 acao=3
+[1796818994.711] [LIBERTACAO_FUNDOS] conta=1 valor=95
+[1796818994.711] [TIMEOUT] ordem=28 conta=1 acao=0 quantidade=1
+[1796818994.711] [BLOQUEIO] conta=1 ordem=29 acao=0
+[1796818995.217] [LIBERTACAO_ACOES] conta=0 acao=1 quantidade=1
+[1796818995.217] [TIMEOUT] ordem=40 conta=0 acao=1 quantidade=1
+[1796818995.217] [CARTEIRA] conta=0 saldo=9895 reservado=0 acoes=[11 10 9 11]
+[1796818995.375] [RESERVA_FUNDOS] conta=0 valor=360
+[1796818995.375] [ORDEM_SUBMETIDA] ordem=24 conta=0 tipo=0 acao=2 quantidade=3 preco=120
+[1796818995.375] [BLOQUEIO] conta=0 ordem=24 acao=2
+[1796818995.455] [TRANSACAO] acao=2 ordem_compra=24 ordem_venda=23 conta_compradora=0 conta_vendedora=7 quantidade=3 preco_execucao=120
+[1796818995.455] [CARTEIRA] conta=7 saldo=10110 reservado=0 acoes=[10 11 7 11]
+[1796818995.455] [CARTEIRA] conta=0 saldo=9535 reservado=0 acoes=[11 10 12 11]
+[1796818995.507] [LIBERTACAO_FUNDOS] conta=3 valor=115
+[1796818995.507] [TIMEOUT] ordem=17 conta=3 acao=2 quantidade=1
+[1796818995.507] [BLOQUEIO] conta=3 ordem=18 acao=2
+[1796818995.615] [RESERVA_FUNDOS] conta=7 valor=125
+[1796818995.615] [ORDEM_SUBMETIDA] ordem=25 conta=7 tipo=0 acao=3 quantidade=1 preco=125
+[1796818995.615] [RESERVA_ACOES] conta=7 acao=3 quantidade=1
+[1796818995.615] [ORDEM_SUBMETIDA] ordem=26 conta=7 tipo=1 acao=3 quantidade=1 preco=135
+[1796818995.615] [BLOQUEIO] conta=7 ordem=25 acao=3
+[1796818995.638] [RESERVA_FUNDOS] conta=0 valor=105
+[1796818995.638] [ORDEM_SUBMETIDA] ordem=49 conta=0 tipo=0 acao=1 quantidade=1 preco=105
+[1796818995.638] [RESERVA_ACOES] conta=0 acao=1 quantidade=1
+[1796818995.638] [ORDEM_SUBMETIDA] ordem=50 conta=0 tipo=1 acao=1 quantidade=1 preco=115
+[1796818995.638] [BLOQUEIO] conta=0 ordem=49 acao=1
+[1796818995.896] [LIBERTACAO_ACOES] conta=2 acao=0 quantidade=1
+[1796818995.896] [TIMEOUT] ordem=31 conta=2 acao=0 quantidade=1
+[1796818995.896] [CARTEIRA] conta=2 saldo=9875 reservado=0 acoes=[9 12 11 9]
+[1796818996.025] [RESERVA_FUNDOS] conta=2 valor=125
+[1796818996.026] [ORDEM_SUBMETIDA] ordem=27 conta=2 tipo=0 acao=3 quantidade=1 preco=125
+[1796818996.026] [RESERVA_ACOES] conta=2 acao=3 quantidade=1
+[1796818996.026] [ORDEM_SUBMETIDA] ordem=28 conta=2 tipo=1 acao=3 quantidade=1 preco=135
+[1796818996.026] [BLOQUEIO] conta=2 ordem=27 acao=3
+[1796818996.396] [LIBERTACAO_ACOES] conta=4 acao=2 quantidade=1
+[1796818996.396] [TIMEOUT] ordem=20 conta=4 acao=2 quantidade=1
+[1796818996.396] [CARTEIRA] conta=4 saldo=9570 reservado=0 acoes=[11 12 10 11]
+[1796818996.398] [LIBERTACAO_FUNDOS] conta=7 valor=125
+[1796818996.398] [ABORTO] ordem=25 conta=7 acao=3 quantidade=1
+[1796818996.398] [DEADLOCK] Deadlock detetado: ordem 25 (acao 3) abortada com sucesso
+[1796818996.398] [TRADER] conta=7 notificada: ordem=25 acao=3 abortada (deadlock)
+[1796818996.398] [BLOQUEIO] conta=7 ordem=26 acao=3
+[1796818996.545] [RESERVA_ACOES] conta=4 acao=1 quantidade=1
+[1796818996.545] [ORDEM_SUBMETIDA] ordem=51 conta=4 tipo=1 acao=1 quantidade=1 preco=111
+[1796818996.545] [BLOQUEIO] conta=4 ordem=51 acao=1
+[1796818996.896] [LIBERTACAO_ACOES] conta=5 acao=2 quantidade=1
+[1796818996.897] [TIMEOUT] ordem=22 conta=5 acao=2 quantidade=1
+[1796818996.897] [CARTEIRA] conta=5 saldo=10345 reservado=0 acoes=[10 7 10 10]
+[1796818997.002] [RESERVA_FUNDOS] conta=5 valor=105
+[1796818997.002] [ORDEM_SUBMETIDA] ordem=52 conta=5 tipo=0 acao=1 quantidade=1 preco=105
+[1796818997.002] [RESERVA_ACOES] conta=5 acao=1 quantidade=1
+[1796818997.002] [ORDEM_SUBMETIDA] ordem=53 conta=5 tipo=1 acao=1 quantidade=1 preco=115
+[1796818997.002] [BLOQUEIO] conta=5 ordem=52 acao=1
+[1796818997.399] [LIBERTACAO_FUNDOS] conta=5 valor=105
+[1796818997.399] [ABORTO] ordem=52 conta=5 acao=1 quantidade=1
+[1796818997.399] [DEADLOCK] Deadlock detetado: ordem 52 (acao 1) abortada com sucesso
+[1796818997.399] [TRADER] conta=5 notificada: ordem=52 acao=1 abortada (deadlock)
+[1796818997.399] [BLOQUEIO] conta=5 ordem=53 acao=1
+[1796818997.622] [LIBERTACAO_ACOES] conta=6 acao=3 quantidade=1
+[1796818997.622] [TIMEOUT] ordem=24 conta=6 acao=3 quantidade=1
+[1796818997.622] [CARTEIRA] conta=6 saldo=10040 reservado=0 acoes=[11 11 10 8]
+[1796818997.758] [RESERVA_FUNDOS] conta=6 valor=105
+[1796818997.758] [ORDEM_SUBMETIDA] ordem=54 conta=6 tipo=0 acao=1 quantidade=1 preco=105
+[1796818997.758] [RESERVA_ACOES] conta=6 acao=1 quantidade=1
+[1796818997.758] [ORDEM_SUBMETIDA] ordem=55 conta=6 tipo=1 acao=1 quantidade=1 preco=115
+[1796818997.758] [BLOQUEIO] conta=6 ordem=54 acao=1
+[1796818997.899] [LIBERTACAO_FUNDOS] conta=6 valor=105
+[1796818997.899] [ABORTO] ordem=54 conta=6 acao=1 quantidade=1
+[1796818997.899] [DEADLOCK] Deadlock detetado: ordem 54 (acao 1) abortada com sucesso
+[1796818997.899] [TRADER] conta=6 notificada: ordem=54 acao=1 abortada (deadlock)
+[1796818997.899] [BLOQUEIO] conta=6 ordem=55 acao=1
+[1796818999.711] [LIBERTACAO_ACOES] conta=1 acao=0 quantidade=1
+[1796818999.711] [TIMEOUT] ordem=29 conta=1 acao=0 quantidade=1
+[1796818999.712] [CARTEIRA] conta=1 saldo=10668 reservado=0 acoes=[9 6 10 9]
+[1796818999.901] [RESERVA_FUNDOS] conta=1 valor=115
+[1796818999.901] [ORDEM_SUBMETIDA] ordem=25 conta=1 tipo=0 acao=2 quantidade=1 preco=115
+[1796818999.901] [RESERVA_ACOES] conta=1 acao=2 quantidade=1
+[1796818999.901] [ORDEM_SUBMETIDA] ordem=26 conta=1 tipo=1 acao=2 quantidade=1 preco=125
+[1796818999.901] [BLOQUEIO] conta=1 ordem=25 acao=2
+[1796819000.507] [LIBERTACAO_ACOES] conta=3 acao=2 quantidade=1
+[1796819000.507] [TIMEOUT] ordem=18 conta=3 acao=2 quantidade=1
+[1796819000.507] [CARTEIRA] conta=3 saldo=9857 reservado=0 acoes=[9 11 10 11]
+[1796819000.564] [RESERVA_FUNDOS] conta=3 valor=125
+[1796819000.564] [ORDEM_SUBMETIDA] ordem=29 conta=3 tipo=0 acao=3 quantidade=1 preco=125
+[1796819000.564] [RESERVA_ACOES] conta=3 acao=3 quantidade=1
+[1796819000.564] [ORDEM_SUBMETIDA] ordem=30 conta=3 tipo=1 acao=3 quantidade=1 preco=135
+[1796819000.564] [BLOQUEIO] conta=3 ordem=29 acao=3
+[1796819000.638] [LIBERTACAO_FUNDOS] conta=0 valor=105
+[1796819000.638] [TIMEOUT] ordem=49 conta=0 acao=1 quantidade=1
+[1796819000.638] [BLOQUEIO] conta=0 ordem=50 acao=1
+[1796819000.901] [LIBERTACAO_FUNDOS] conta=3 valor=125
+[1796819000.901] [ABORTO] ordem=29 conta=3 acao=3 quantidade=1
+[1796819000.901] [DEADLOCK] Deadlock detetado: ordem 29 (acao 3) abortada com sucesso
+[1796819000.901] [TRADER] conta=3 notificada: ordem=29 acao=3 abortada (deadlock)
+[1796819000.901] [BLOQUEIO] conta=3 ordem=30 acao=3
+[1796819001.026] [LIBERTACAO_FUNDOS] conta=2 valor=125
+[1796819001.026] [TIMEOUT] ordem=27 conta=2 acao=3 quantidade=1
+[1796819001.026] [BLOQUEIO] conta=2 ordem=28 acao=3
+[1796819001.398] [LIBERTACAO_ACOES] conta=7 acao=3 quantidade=1
+[1796819001.398] [TIMEOUT] ordem=26 conta=7 acao=3 quantidade=1
+[1796819001.399] [CARTEIRA] conta=7 saldo=10110 reservado=0 acoes=[10 11 7 11]
+[1796819001.510] [RESERVA_FUNDOS] conta=7 valor=95
+[1796819001.510] [ORDEM_SUBMETIDA] ordem=33 conta=7 tipo=0 acao=0 quantidade=1 preco=95
+[1796819001.510] [RESERVA_ACOES] conta=7 acao=0 quantidade=1
+[1796819001.510] [ORDEM_SUBMETIDA] ordem=34 conta=7 tipo=1 acao=0 quantidade=1 preco=105
+[1796819001.510] [BLOQUEIO] conta=7 ordem=33 acao=0
+[1796819001.545] [LIBERTACAO_ACOES] conta=4 acao=1 quantidade=1
+[1796819001.545] [TIMEOUT] ordem=51 conta=4 acao=1 quantidade=1
+[1796819001.545] [CARTEIRA] conta=4 saldo=9570 reservado=0 acoes=[11 12 10 11]
+[1796819001.614] [RESERVA_FUNDOS] conta=4 valor=95
+[1796819001.614] [ORDEM_SUBMETIDA] ordem=35 conta=4 tipo=0 acao=0 quantidade=1 preco=95
+[1796819001.614] [RESERVA_ACOES] conta=4 acao=0 quantidade=1
+[1796819001.614] [ORDEM_SUBMETIDA] ordem=36 conta=4 tipo=1 acao=0 quantidade=1 preco=105
+[1796819001.614] [BLOQUEIO] conta=4 ordem=35 acao=0
+[1796819001.901] [LIBERTACAO_FUNDOS] conta=7 valor=95
+[1796819001.901] [ABORTO] ordem=33 conta=7 acao=0 quantidade=1
+[1796819001.901] [DEADLOCK] Deadlock detetado: ordem 33 (acao 0) abortada com sucesso
+[1796819001.902] [TRADER] conta=7 notificada: ordem=33 acao=0 abortada (deadlock)
+[1796819001.902] [BLOQUEIO] conta=7 ordem=34 acao=0
+[1796819002.399] [LIBERTACAO_ACOES] conta=5 acao=1 quantidade=1
+[1796819002.399] [TIMEOUT] ordem=53 conta=5 acao=1 quantidade=1
+[1796819002.399] [CARTEIRA] conta=5 saldo=10345 reservado=0 acoes=[10 7 10 10]
+[1796819002.449] [RESERVA_FUNDOS] conta=5 valor=115
+[1796819002.450] [ORDEM_SUBMETIDA] ordem=27 conta=5 tipo=0 acao=2 quantidade=1 preco=115
+[1796819002.450] [RESERVA_ACOES] conta=5 acao=2 quantidade=1
+[1796819002.450] [ORDEM_SUBMETIDA] ordem=28 conta=5 tipo=1 acao=2 quantidade=1 preco=125
+[1796819002.450] [BLOQUEIO] conta=5 ordem=27 acao=2
+[1796819002.899] [LIBERTACAO_ACOES] conta=6 acao=1 quantidade=1
+[1796819002.900] [TIMEOUT] ordem=55 conta=6 acao=1 quantidade=1
+[1796819002.900] [CARTEIRA] conta=6 saldo=10040 reservado=0 acoes=[11 11 10 8]
+[1796819002.901] [LIBERTACAO_FUNDOS] conta=5 valor=115
+[1796819002.902] [ABORTO] ordem=27 conta=5 acao=2 quantidade=1
+[1796819002.902] [DEADLOCK] Deadlock detetado: ordem 27 (acao 2) abortada com sucesso
+[1796819002.902] [TRADER] conta=5 notificada: ordem=27 acao=2 abortada (deadlock)
+[1796819002.902] [BLOQUEIO] conta=5 ordem=28 acao=2
+[1796819003.005] [RESERVA_FUNDOS] conta=6 valor=115
+[1796819003.005] [ORDEM_SUBMETIDA] ordem=29 conta=6 tipo=0 acao=2 quantidade=1 preco=115
+[1796819003.005] [RESERVA_ACOES] conta=6 acao=2 quantidade=1
+[1796819003.005] [ORDEM_SUBMETIDA] ordem=30 conta=6 tipo=1 acao=2 quantidade=1 preco=125
+[1796819003.005] [BLOQUEIO] conta=6 ordem=29 acao=2
+[1796819003.402] [LIBERTACAO_FUNDOS] conta=6 valor=115
+[1796819003.402] [ABORTO] ordem=29 conta=6 acao=2 quantidade=1
+[1796819003.402] [DEADLOCK] Deadlock detetado: ordem 29 (acao 2) abortada com sucesso
+[1796819003.402] [TRADER] conta=6 notificada: ordem=29 acao=2 abortada (deadlock)
+[1796819003.402] [BLOQUEIO] conta=6 ordem=30 acao=2
+[1796819004.901] [LIBERTACAO_FUNDOS] conta=1 valor=115
+[1796819004.901] [TIMEOUT] ordem=25 conta=1 acao=2 quantidade=1
+[1796819004.901] [BLOQUEIO] conta=1 ordem=26 acao=2
+[1796819005.639] [LIBERTACAO_ACOES] conta=0 acao=1 quantidade=1
+[1796819005.639] [TIMEOUT] ordem=50 conta=0 acao=1 quantidade=1
+[1796819005.639] [CARTEIRA] conta=0 saldo=9535 reservado=0 acoes=[11 10 12 11]
+[1796819005.697] [RESERVA_FUNDOS] conta=0 valor=115
+[1796819005.697] [ORDEM_SUBMETIDA] ordem=31 conta=0 tipo=0 acao=2 quantidade=1 preco=115
+[1796819005.697] [RESERVA_ACOES] conta=0 acao=2 quantidade=1
+[1796819005.697] [ORDEM_SUBMETIDA] ordem=32 conta=0 tipo=1 acao=2 quantidade=1 preco=125
+[1796819005.697] [BLOQUEIO] conta=0 ordem=31 acao=2
+[1796819005.901] [LIBERTACAO_ACOES] conta=3 acao=3 quantidade=1
+[1796819005.901] [TIMEOUT] ordem=30 conta=3 acao=3 quantidade=1
+[1796819005.901] [CARTEIRA] conta=3 saldo=9857 reservado=0 acoes=[9 11 10 11]
+[1796819006.026] [LIBERTACAO_ACOES] conta=2 acao=3 quantidade=1
+[1796819006.026] [TIMEOUT] ordem=28 conta=2 acao=3 quantidade=1
+[1796819006.026] [CARTEIRA] conta=2 saldo=9875 reservado=0 acoes=[9 12 11 9]
+[1796819006.055] [RESERVA_FUNDOS] conta=3 valor=125
+[1796819006.055] [ORDEM_SUBMETIDA] ordem=31 conta=3 tipo=0 acao=3 quantidade=1 preco=125
+[1796819006.056] [RESERVA_ACOES] conta=3 acao=3 quantidade=1
+[1796819006.056] [ORDEM_SUBMETIDA] ordem=32 conta=3 tipo=1 acao=3 quantidade=1 preco=135
+[1796819006.056] [BLOQUEIO] conta=3 ordem=31 acao=3
+[1796819006.176] [RESERVA_FUNDOS] conta=2 valor=105
+[1796819006.176] [ORDEM_SUBMETIDA] ordem=56 conta=2 tipo=0 acao=1 quantidade=1 preco=105
+[1796819006.176] [RESERVA_ACOES] conta=2 acao=1 quantidade=1
+[1796819006.176] [ORDEM_SUBMETIDA] ordem=57 conta=2 tipo=1 acao=1 quantidade=1 preco=115
+[1796819006.176] [BLOQUEIO] conta=2 ordem=56 acao=1
+[1796819006.614] [LIBERTACAO_FUNDOS] conta=4 valor=95
+[1796819006.614] [TIMEOUT] ordem=35 conta=4 acao=0 quantidade=1
+[1796819006.614] [BLOQUEIO] conta=4 ordem=36 acao=0
+[1796819006.902] [LIBERTACAO_ACOES] conta=7 acao=0 quantidade=1
+[1796819006.902] [TIMEOUT] ordem=34 conta=7 acao=0 quantidade=1
+[1796819006.902] [CARTEIRA] conta=7 saldo=10110 reservado=0 acoes=[10 11 7 11]
+[1796819007.081] [RESERVA_FUNDOS] conta=7 valor=95
+[1796819007.081] [ORDEM_SUBMETIDA] ordem=37 conta=7 tipo=0 acao=0 quantidade=1 preco=95
+[1796819007.081] [RESERVA_ACOES] conta=7 acao=0 quantidade=1
+[1796819007.081] [ORDEM_SUBMETIDA] ordem=38 conta=7 tipo=1 acao=0 quantidade=1 preco=105
+[1796819007.081] [BLOQUEIO] conta=7 ordem=37 acao=0
+[1796819007.902] [LIBERTACAO_ACOES] conta=5 acao=2 quantidade=1
+[1796819007.902] [TIMEOUT] ordem=28 conta=5 acao=2 quantidade=1
+[1796819007.902] [CARTEIRA] conta=5 saldo=10345 reservado=0 acoes=[10 7 10 10]
+[1796819008.056] [RESERVA_FUNDOS] conta=5 valor=115
+[1796819008.057] [ORDEM_SUBMETIDA] ordem=33 conta=5 tipo=0 acao=2 quantidade=1 preco=115
+[1796819008.057] [RESERVA_ACOES] conta=5 acao=2 quantidade=1
+[1796819008.057] [ORDEM_SUBMETIDA] ordem=34 conta=5 tipo=1 acao=2 quantidade=1 preco=125
+[1796819008.057] [BLOQUEIO] conta=5 ordem=33 acao=2
+[1796819008.402] [LIBERTACAO_ACOES] conta=6 acao=2 quantidade=1
+[1796819008.402] [TIMEOUT] ordem=30 conta=6 acao=2 quantidade=1
+[1796819008.402] [CARTEIRA] conta=6 saldo=10040 reservado=0 acoes=[11 11 10 8]
+[1796819008.404] [LIBERTACAO_FUNDOS] conta=5 valor=115
+[1796819008.404] [ABORTO] ordem=33 conta=5 acao=2 quantidade=1
+[1796819008.404] [DEADLOCK] Deadlock detetado: ordem 33 (acao 2) abortada com sucesso
+[1796819008.404] [TRADER] conta=5 notificada: ordem=33 acao=2 abortada (deadlock)
+[1796819008.404] [BLOQUEIO] conta=5 ordem=34 acao=2
+[1796819008.482] [RESERVA_FUNDOS] conta=6 valor=105
+[1796819008.482] [ORDEM_SUBMETIDA] ordem=39 conta=6 tipo=0 acao=0 quantidade=1 preco=105
+[1796819008.482] [BLOQUEIO] conta=6 ordem=39 acao=0
+[1796819008.580] [TRANSACAO] acao=0 ordem_compra=39 ordem_venda=38 conta_compradora=6 conta_vendedora=7 quantidade=1 preco_execucao=105
+[1796819008.580] [CARTEIRA] conta=6 saldo=9935 reservado=0 acoes=[12 11 10 8]
+[1796819008.738] [RESERVA_ACOES] conta=6 acao=1 quantidade=1
+[1796819008.738] [ORDEM_SUBMETIDA] ordem=58 conta=6 tipo=1 acao=1 quantidade=1 preco=105
+[1796819008.738] [BLOQUEIO] conta=6 ordem=58 acao=1
+[1796819008.781] [TRANSACAO] acao=1 ordem_compra=56 ordem_venda=58 conta_compradora=2 conta_vendedora=6 quantidade=1 preco_execucao=105
+[1796819008.781] [CARTEIRA] conta=6 saldo=10040 reservado=0 acoes=[12 10 10 8]
+[1796819008.781] [BLOQUEIO] conta=2 ordem=57 acao=1
+[1796819008.975] [RESERVA_FUNDOS] conta=6 valor=115
+[1796819008.975] [ORDEM_SUBMETIDA] ordem=35 conta=6 tipo=0 acao=2 quantidade=1 preco=115
+[1796819008.975] [RESERVA_ACOES] conta=6 acao=2 quantidade=1
+[1796819008.975] [ORDEM_SUBMETIDA] ordem=36 conta=6 tipo=1 acao=2 quantidade=1 preco=125
+[1796819008.975] [BLOQUEIO] conta=6 ordem=35 acao=2
+[1796819009.404] [LIBERTACAO_FUNDOS] conta=6 valor=115
+[1796819009.404] [ABORTO] ordem=35 conta=6 acao=2 quantidade=1
+[1796819009.404] [DEADLOCK] Deadlock detetado: ordem 35 (acao 2) abortada com sucesso
+[1796819009.404] [TRADER] conta=6 notificada: ordem=35 acao=2 abortada (deadlock)
+[1796819009.404] [BLOQUEIO] conta=6 ordem=36 acao=2
+[1796819009.901] [LIBERTACAO_ACOES] conta=1 acao=2 quantidade=1
+[1796819009.901] [TIMEOUT] ordem=26 conta=1 acao=2 quantidade=1
+[1796819009.901] [CARTEIRA] conta=1 saldo=10668 reservado=0 acoes=[9 6 10 9]
+[1796819009.971] [RESERVA_FUNDOS] conta=1 valor=105
+[1796819009.971] [ORDEM_SUBMETIDA] ordem=40 conta=1 tipo=0 acao=0 quantidade=1 preco=105
+[1796819009.971] [BLOQUEIO] conta=1 ordem=40 acao=0
+[1796819009.983] [TRANSACAO] acao=0 ordem_compra=40 ordem_venda=36 conta_compradora=1 conta_vendedora=4 quantidade=1 preco_execucao=105
+[1796819009.983] [CARTEIRA] conta=1 saldo=10563 reservado=0 acoes=[10 6 10 9]
+[1796819009.983] [CARTEIRA] conta=4 saldo=9675 reservado=0 acoes=[10 12 10 11]
+[1796819010.125] [RESERVA_FUNDOS] conta=4 valor=95
+[1796819010.125] [ORDEM_SUBMETIDA] ordem=41 conta=4 tipo=0 acao=0 quantidade=1 preco=95
+[1796819010.125] [RESERVA_ACOES] conta=4 acao=0 quantidade=1
+[1796819010.125] [ORDEM_SUBMETIDA] ordem=42 conta=4 tipo=1 acao=0 quantidade=1 preco=105
+[1796819010.125] [BLOQUEIO] conta=4 ordem=41 acao=0
+[1796819010.154] [RESERVA_FUNDOS] conta=1 valor=336
+[1796819010.154] [ORDEM_SUBMETIDA] ordem=59 conta=1 tipo=0 acao=1 quantidade=3 preco=112
+[1796819010.154] [BLOQUEIO] conta=1 ordem=59 acao=1
+[1796819010.698] [LIBERTACAO_FUNDOS] conta=0 valor=115
+[1796819010.698] [TIMEOUT] ordem=31 conta=0 acao=2 quantidade=1
+[1796819010.698] [BLOQUEIO] conta=0 ordem=32 acao=2
+[1796819011.056] [LIBERTACAO_FUNDOS] conta=3 valor=125
+[1796819011.056] [TIMEOUT] ordem=31 conta=3 acao=3 quantidade=1
+[1796819011.056] [BLOQUEIO] conta=3 ordem=32 acao=3
+[1796819012.082] [LIBERTACAO_FUNDOS] conta=7 valor=95
+[1796819012.082] [TIMEOUT] ordem=37 conta=7 acao=0 quantidade=1
+[1796819012.082] [CARTEIRA] conta=7 saldo=10215 reservado=0 acoes=[9 11 7 11]
+[1796819012.188] [RESERVA_FUNDOS] conta=7 valor=95
+[1796819012.188] [ORDEM_SUBMETIDA] ordem=43 conta=7 tipo=0 acao=0 quantidade=1 preco=95
+[1796819012.188] [RESERVA_ACOES] conta=7 acao=0 quantidade=1
+[1796819012.188] [ORDEM_SUBMETIDA] ordem=44 conta=7 tipo=1 acao=0 quantidade=1 preco=105
+[1796819012.188] [BLOQUEIO] conta=7 ordem=43 acao=0
+[1796819012.406] [LIBERTACAO_FUNDOS] conta=7 valor=95
+[1796819012.406] [ABORTO] ordem=43 conta=7 acao=0 quantidade=1
+[1796819012.406] [DEADLOCK] Deadlock detetado: ordem 43 (acao 0) abortada com sucesso
+[1796819012.406] [TRADER] conta=7 notificada: ordem=43 acao=0 abortada (deadlock)
+[1796819012.406] [BLOQUEIO] conta=7 ordem=44 acao=0
+[1796819013.404] [LIBERTACAO_ACOES] conta=5 acao=2 quantidade=1
+[1796819013.404] [TIMEOUT] ordem=34 conta=5 acao=2 quantidade=1
+[1796819013.404] [CARTEIRA] conta=5 saldo=10345 reservado=0 acoes=[10 7 10 10]
+[1796819013.781] [LIBERTACAO_ACOES] conta=2 acao=1 quantidade=1
+[1796819013.781] [TIMEOUT] ordem=57 conta=2 acao=1 quantidade=1
+[1796819013.781] [CARTEIRA] conta=2 saldo=9770 reservado=0 acoes=[9 13 11 9]
+[1796819014.405] [LIBERTACAO_ACOES] conta=6 acao=2 quantidade=1
+[1796819014.405] [TIMEOUT] ordem=36 conta=6 acao=2 quantidade=1
+[1796819014.405] [CARTEIRA] conta=6 saldo=10040 reservado=0 acoes=[12 10 10 8]
+[1796819015.125] [LIBERTACAO_FUNDOS] conta=4 valor=95
+[1796819015.125] [TIMEOUT] ordem=41 conta=4 acao=0 quantidade=1
+[1796819015.125] [BLOQUEIO] conta=4 ordem=42 acao=0
+[1796819015.154] [LIBERTACAO_FUNDOS] conta=1 valor=336
+[1796819015.154] [TIMEOUT] ordem=59 conta=1 acao=1 quantidade=3
+[1796819015.154] [CARTEIRA] conta=1 saldo=10563 reservado=0 acoes=[10 6 10 9]
+[1796819015.698] [LIBERTACAO_ACOES] conta=0 acao=2 quantidade=1
+[1796819015.698] [TIMEOUT] ordem=32 conta=0 acao=2 quantidade=1
+[1796819015.698] [CARTEIRA] conta=0 saldo=9535 reservado=0 acoes=[11 10 12 11]
+[1796819016.056] [LIBERTACAO_ACOES] conta=3 acao=3 quantidade=1
+[1796819016.056] [TIMEOUT] ordem=32 conta=3 acao=3 quantidade=1
+[1796819016.056] [CARTEIRA] conta=3 saldo=9857 reservado=0 acoes=[9 11 10 11]
+[1796819017.406] [LIBERTACAO_ACOES] conta=7 acao=0 quantidade=1
+[1796819017.406] [TIMEOUT] ordem=44 conta=7 acao=0 quantidade=1
+[1796819017.406] [CARTEIRA] conta=7 saldo=10215 reservado=0 acoes=[9 11 7 11]
+[1796819020.125] [LIBERTACAO_ACOES] conta=4 acao=0 quantidade=1
+[1796819020.125] [TIMEOUT] ordem=42 conta=4 acao=0 quantidade=1
+[1796819020.125] [CARTEIRA] conta=4 saldo=9675 reservado=0 acoes=[10 12 10 11]
+[1796819020.410] [SISTEMA] fim: submetidas=171 executadas=52 deadlock=35 timeout=84 rejeitadas=0 invariantes=OK

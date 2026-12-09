@@ -1,0 +1,33 @@
+[1796818610.291] [SISTEMA] inicio: traders=3 duracao=5s
+[1796818610.346] [RESERVA_FUNDOS] conta=0 valor=125
+[1796818610.362] [ORDEM_SUBMETIDA] ordem=1 conta=0 tipo=0 acao=3 quantidade=1 preco=125
+[1796818610.366] [RESERVA_ACOES] conta=0 acao=3 quantidade=1
+[1796818610.367] [ORDEM_SUBMETIDA] ordem=2 conta=0 tipo=1 acao=3 quantidade=1 preco=135
+[1796818610.368] [BLOQUEIO] conta=0 ordem=1 acao=3
+[1796818610.365] [RESERVA_ACOES] conta=2 acao=3 quantidade=1
+[1796818610.373] [ORDEM_SUBMETIDA] ordem=3 conta=2 tipo=1 acao=3 quantidade=1 preco=125
+[1796818610.373] [BLOQUEIO] conta=2 ordem=3 acao=3
+[1796818610.357] [RESERVA_ACOES] conta=1 acao=0 quantidade=3
+[1796818610.377] [ORDEM_SUBMETIDA] ordem=1 conta=1 tipo=1 acao=0 quantidade=3 preco=104
+[1796818610.377] [BLOQUEIO] conta=1 ordem=1 acao=0
+[1796818610.443] [TRANSACAO] acao=3 ordem_compra=1 ordem_venda=3 conta_compradora=0 conta_vendedora=2 quantidade=1 preco_execucao=125
+[1796818610.445] [CARTEIRA] conta=2 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796818610.447] [BLOQUEIO] conta=0 ordem=2 acao=3
+[1796818610.511] [RESERVA_FUNDOS] conta=2 valor=105
+[1796818610.512] [ORDEM_SUBMETIDA] ordem=1 conta=2 tipo=0 acao=1 quantidade=1 preco=105
+[1796818610.512] [RESERVA_ACOES] conta=2 acao=1 quantidade=1
+[1796818610.513] [ORDEM_SUBMETIDA] ordem=2 conta=2 tipo=1 acao=1 quantidade=1 preco=115
+[1796818610.513] [BLOQUEIO] conta=2 ordem=1 acao=1
+[1796818615.381] [LIBERTACAO_ACOES] conta=1 acao=0 quantidade=3
+[1796818615.383] [TIMEOUT] ordem=1 conta=1 acao=0 quantidade=3
+[1796818615.384] [CARTEIRA] conta=1 saldo=10000 reservado=0 acoes=[10 10 10 10]
+[1796818615.447] [LIBERTACAO_ACOES] conta=0 acao=3 quantidade=1
+[1796818615.448] [TIMEOUT] ordem=2 conta=0 acao=3 quantidade=1
+[1796818615.449] [CARTEIRA] conta=0 saldo=9875 reservado=0 acoes=[10 10 10 11]
+[1796818615.515] [LIBERTACAO_FUNDOS] conta=2 valor=105
+[1796818615.515] [TIMEOUT] ordem=1 conta=2 acao=1 quantidade=1
+[1796818615.516] [BLOQUEIO] conta=2 ordem=2 acao=1
+[1796818620.516] [LIBERTACAO_ACOES] conta=2 acao=1 quantidade=1
+[1796818620.516] [TIMEOUT] ordem=2 conta=2 acao=1 quantidade=1
+[1796818620.517] [CARTEIRA] conta=2 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796818620.865] [SISTEMA] fim: submetidas=6 executadas=2 deadlock=0 timeout=4 rejeitadas=0 invariantes=OK

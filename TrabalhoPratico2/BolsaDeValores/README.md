@@ -1,178 +1,158 @@
-# SO-Trabalho1
+# Simulador de Bolsa de Valores
 
-Simulador de uma Bolsa de Valores desenvolvido no âmbito da unidade curricular de **Sistemas Operativos**.
+Trabalho Prático 2 de **Sistemas Operativos** — Licenciatura em Engenharia Informática, Universidade de Aveiro / DETI (2026).
 
-O projeto utiliza a linguagem C e mecanismos de programação concorrente POSIX para simular operações de compra e venda de ações entre diferentes investidores.
+O projeto implementa um simulador concorrente de uma bolsa de valores em C, em Linux, utilizando POSIX Threads. Os traders submetem ordens de compra e venda; a Clearing House procura correspondências e executa transações; o Supervisor analisa dependências entre ordens pendentes e pode abortar uma ordem; o modelo protege contas e livros de ordens com mutexes e variáveis de condição.
 
-## Grupo
-
-| Nome | Número mecanográfico |
-|---|---|
-| Adriana Martins | 132842 |
-| Alice Tembe | 134713 |
-
-## Estrutura da entrega
+## Estrutura
 
 ```text
-TrabalhoPratico2/
-│
+.
+├── Makefile
+├── README.md
 ├── ParteA/
-│   ├── model.c
-│   ├── model.h
-│   ├── teste_model.c
-│   └── teste_model_completo.c
-│
+│   ├── model.c          # contas, reservas, livros e execução de ordens
+│   └── model.h          # estruturas e interface pública do modelo
 ├── ParteB/
-│   ├── logger.c
-│   ├── logger.h
-│   └── teste_logger.c
-│
-├── clearing.c
-├── clearing.h
-├── supervisor.c
-├── supervisor.h
-├── teste.c
-│
-└── README.md
+│   ├── main.c           # arranque, argumentos, sinais, estatísticas e invariantes
+│   ├── trader.c         # threads dos investidores
+│   ├── trader.h
+│   ├── clearing.c       # correspondência e liquidação
+│   ├── clearing.h
+│   ├── supervisor.c     # grafo simplificado e deteção de ciclos
+│   ├── supervisor.h
+│   ├── logger.c         # registo sincronizado em ficheiro
+│   └── logger.h
+├── testes/              # capturas de ecrã dos ensaios realizados
+└── *.log                # registos de auditoria de várias execuções
 ```
 
-*Nota: a estrutura deverá ser atualizada quando forem integrados os restantes módulos do projeto.*
+Os executáveis (`mercado`, `mercado_tsan` e `mercado_asan`) não são necessários na entrega: são gerados pelo Makefile.
 
 ## Requisitos
 
-Para compilar e executar o projeto é necessário:
+- Linux;
+- GCC com suporte para C11 e POSIX Threads;
+- `make`;
+- Opcional, para os ensaios de análise: Valgrind.
 
-- Sistema operativo Linux.
-- Compilador GCC.
-- Suporte para a linguagem C.
-- Biblioteca POSIX Threads (`pthread`).
-- Terminal Linux.
-
-## Instalação
-
-Instalar as ferramentas necessárias através de:
+Em Debian/Ubuntu, as ferramentas base podem ser instaladas com:
 
 ```bash
 sudo apt update
-sudo apt install build-essential
+sudo apt install build-essential valgrind
 ```
 
-Clonar o repositório:
+## Compilar
+
+Na pasta raiz do projeto:
 
 ```bash
-git clone URL_DO_REPOSITORIO
+make
 ```
 
-Entrar na pasta do projeto:
+O comando cria o executável `mercado`. A compilação usa `-std=c11 -Wall -Wextra -Werror -pthread` e inclui os cabeçalhos da `ParteB`.
+
+Para forçar uma recompilação:
 
 ```bash
-cd TrabalhoPratico2
+make -B
 ```
 
-## Início rápido
+## Executar
 
-Para compilar os testes do modelo de mercado com o logger:
+A sintaxe é:
 
 ```bash
-cd ParteA
-
-gcc -Wall -Wextra -Werror -pthread \
--I../ParteB model.c teste_model_completo.c \
-../ParteB/logger.c -o teste_model_completo
+./mercado [n_traders] [duracao_seg] [prob_cruzada] [ficheiro_log]
 ```
 
-Executar os testes:
+| Argumento | Intervalo | Valor por omissão | Significado |
+|---|---:|---:|---|
+| `n_traders` | 1 a 8 | 6 | Número de threads trader criadas. |
+| `duracao_seg` | 1 a 86400 | 15 | Duração pretendida da simulação, em segundos. |
+| `prob_cruzada` | 0 a 100 | 15 | Probabilidade, em percentagem, de um trader tentar o cenário de ordens cruzadas. |
+| `ficheiro_log` | caminho válido | `auditoria.log` | Ficheiro onde são escritos os eventos. O diretório indicado tem de existir e permitir escrita. |
+
+Exemplos:
 
 ```bash
-timeout 15s ./teste_model_completo
+# Valores por omissão: 6 traders, 15 segundos, 15% de ordens cruzadas
+./mercado
+
+# Oito traders durante 30 segundos, com 60% de ordens cruzadas
+./mercado 8 30 60 c1.log
+
+# Um trader sem contraparte: útil para observar timeouts
+./mercado 1 10 0 t1.log
 ```
 
-## Como correr o projeto
+O programa apresenta o estado inicial e final das oito contas, estatísticas por trader e a verificação de invariantes. No final, as threads são terminadas e juntadas antes de destruir os mutexes e as variáveis de condição. `Ctrl+C` (`SIGINT`) e `SIGTERM` pedem uma paragem ordenada.
 
-Atualmente, é possível compilar e executar os testes individuais da componente de gestão do mercado.
+## Configuração do modelo
 
-A execução do simulador completo depende da integração dos restantes módulos, incluindo os traders, a Clearing House e a thread supervisora.
+A configuração do modelo é fixa no código:
 
-## Sintaxe
+- 8 contas;
+- 4 ações por conta;
+- 2 corretoras, atribuídas alternadamente;
+- 10 000 unidades monetárias e 10 ações de cada título por conta, no início;
+- 64 posições por livro de ordens (256 no total);
+- timeout de 5 segundos para a espera por fundos e para o resultado de uma ordem.
 
-A compilação utiliza a seguinte estrutura geral:
+O total inicial é, portanto, de 80 000 unidades monetárias e 80 ações de cada título. Estes valores não são parâmetros da linha de comandos.
+
+## Auditoria
+
+O logger abre o ficheiro em modo de escrita (`"w"`), pelo que uma nova execução com o mesmo caminho substitui o conteúdo anterior. Cada linha contém uma marca temporal baseada em `CLOCK_REALTIME`, em segundos e milissegundos desde a época Unix, seguida da categoria do evento e dos dados associados. O acesso ao ficheiro é protegido por um mutex.
+
+As categorias incluem, entre outras, `SISTEMA`, `ORDEM_SUBMETIDA`, `RESERVA_FUNDOS`, `RESERVA_ACOES`, `LIBERTACAO_FUNDOS`, `LIBERTACAO_ACOES`, `TRANSACAO`, `ABORTO`, `TIMEOUT`, `DEADLOCK`, `TRADER` e `CARTEIRA`.
+
+Exemplo de consulta:
 
 ```bash
-gcc [opções] ficheiros.c -pthread -o nome_executavel
+grep -E 'TRANSACAO|DEADLOCK|TIMEOUT' auditoria.log
 ```
 
-## Opções
+## Testes e análise
 
-| Opção | O que faz |
-|---|---|
-| `-Wall` | Ativa avisos comuns |
-| `-Wextra` | Ativa avisos adicionais |
-| `-Werror` | Trata qualquer aviso como erro (a compilação falha se houver avisos) |
-| `-pthread` | Ativa o suporte para POSIX Threads |
-| `-I../ParteB` | Indica onde se encontra o ficheiro logger.h |
+As capturas de ecrã estão em `testes/`; o relatório descreve o comando, o resultado observado e a conclusão de cada grupo. Alguns nomes originais das capturas não coincidem com o comando efetivamente visível na imagem. O ficheiro `testes/LEIA-ME.md` identifica essas situações.
 
-## Exemplos
-
-Compilar apenas o módulo de mercado:
+Alvos do Makefile:
 
 ```bash
-gcc -Wall -Wextra -Werror -pthread \
--c model.c -o model.o
+make tsan   # compila com ThreadSanitizer e executa um cenário de concorrência
+make asan   # compila com AddressSanitizer e UndefinedBehaviorSanitizer
 ```
 
-Compilar o módulo de mercado com os testes:
+Outros ensaios usados:
 
 ```bash
-gcc -Wall -Wextra -Werror -pthread \
--I../ParteB model.c teste_model_completo.c \
-../ParteB/logger.c -o teste_model_completo
+valgrind --leak-check=full --error-exitcode=1 ./mercado 4 5 30 v.log
+valgrind --tool=helgrind ./mercado 3 5 30 h.log
 ```
 
-Executar os testes:
+O resultado de uma execução pode variar com o escalonamento das threads. As seeds iniciais dos traders são fixas, mas a ordem de intercalação das threads não é controlada; por isso, os contadores não devem ser tratados como constantes.
+
+## Limitações conhecidas
+
+1. O número de contas, ações, corretoras, saldo inicial, carteira inicial e capacidade dos livros está fixo no código.
+2. A execução exige a mesma quantidade do lado da compra e da venda; não há execuções parciais. O preço da transação é o preço da venda.
+3. O Supervisor usa um grafo simplificado de incompatibilidades entre ordens pendentes, não um grafo completo de alocação/pedido de recursos. Pode, por isso, detetar ciclos que não correspondam a um impasse real e abortar uma ordem desnecessariamente.
+4. A Clearing House e o Supervisor consultam o estado por polling, respetivamente a cada 100 ms e 500 ms, introduzindo alguma latência.
+5. Uma posição de livro só volta a ficar livre quando o trader que espera chama `ordem_esperar()` e recolhe o resultado.
+6. A paragem pode demorar até cerca de 10 segundos adicionais, porque um trader no cenário cruzado pode esperar sequencialmente por duas ordens, cada uma com timeout de 5 segundos.
+7. O ficheiro de log é reescrito em cada execução. O número de linhas pode variar; não é garantido que duas execuções produzam o mesmo tamanho de log.
+8. Os identificadores de ordem são atribuídos por livro; a identificação completa é o par (ação, ID).
+9. `recursos_obter()` devolve um retrato coerente de cada conta individualmente, mas não bloqueia todas as contas em simultâneo para criar uma fotografia global atómica.
+10. A ausência de avisos numa execução do ThreadSanitizer ou do Helgrind não constitui uma prova matemática de ausência de data races.
+11. O Helgrind pode suprimir alguns avisos internos da biblioteca e, na captura incluída, terminou sem erros não suprimidos.
+12. A validação foi realizada em Linux com GCC; falta repetir os ensaios nas máquinas dos laboratórios do DETI.
+
+## Limpar ficheiros gerados
 
 ```bash
-./teste_model_completo
+make clean
 ```
 
-## Como ler os resultados
-
-Durante a execução dos testes são apresentadas mensagens que indicam o sucesso de cada grupo de testes.
-
-Exemplo:
-
-```text
-1. Operacoes basicas e aborto: OK
-2. Livro cheio e reutilizacao: OK
-3. Submissoes simultaneas e esperas: OK
-4. Transacoes concorrentes e mutexes: OK
-
-TODOS OS TESTES PASSARAM!
-```
-
-Os eventos de auditoria são guardados no ficheiro de log, permitindo acompanhar as operações realizadas.
-
-## Resolução de problemas
-
-| Problema | Solução |
-|---|---|
-| `gcc: command not found` | Instalar o GCC através de `sudo apt install build-essential` |
-| `logger.h: No such file or directory` | Verificar o caminho indicado em `-I../ParteB` |
-| `undefined reference to log_event` | Confirmar que `logger.c` está incluído na compilação |
-| `teste_model_completo: No such file or directory` | Compilar primeiro o executável |
-| O teste termina por timeout | Investigar possíveis bloqueios entre threads |
-| Um teste apresenta `FALHOU` | Consultar a linha indicada e verificar a condição que falhou |
-
-## Tecnologias utilizadas
-
-- Linguagem C.
-- Linux.
-- GCC.
-- POSIX Threads.
-- Mutexes e variáveis de condição.
-- Logging em ficheiro.
-
-## Estado do projeto
-
-A componente de gestão de contas, reservas e livros de ordens encontra-se implementada e dispõe de testes individuais.
-
-A integração com os restantes componentes e a validação do simulador completo serão realizadas posteriormente.
+**Atenção:** o alvo `clean` remove os executáveis e também os ficheiros `*.log` na pasta raiz. Não o execute antes de guardar os logs que pretende conservar.

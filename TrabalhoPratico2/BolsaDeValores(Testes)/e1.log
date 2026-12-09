@@ -1,0 +1,13 @@
+[1796817950.749] [SISTEMA] inicio: traders=1 duracao=10s
+[1796817950.750] [RESERVA_FUNDOS] conta=0 valor=125
+[1796817950.750] [ORDEM_SUBMETIDA] ordem=1 conta=0 tipo=0 acao=3 quantidade=1 preco=125
+[1796817950.750] [RESERVA_ACOES] conta=0 acao=3 quantidade=1
+[1796817950.750] [ORDEM_SUBMETIDA] ordem=2 conta=0 tipo=1 acao=3 quantidade=1 preco=135
+[1796817950.750] [BLOQUEIO] conta=0 ordem=1 acao=3
+[1796817955.750] [LIBERTACAO_FUNDOS] conta=0 valor=125
+[1796817955.750] [TIMEOUT] ordem=1 conta=0 acao=3 quantidade=1
+[1796817955.750] [BLOQUEIO] conta=0 ordem=2 acao=3
+[1796817960.750] [LIBERTACAO_ACOES] conta=0 acao=3 quantidade=1
+[1796817960.750] [TIMEOUT] ordem=2 conta=0 acao=3 quantidade=1
+[1796817960.750] [CARTEIRA] conta=0 saldo=10000 reservado=0 acoes=[10 10 10 10]
+[1796817961.253] [SISTEMA] fim: submetidas=2 executadas=0 deadlock=0 timeout=2 rejeitadas=0 invariantes=OK

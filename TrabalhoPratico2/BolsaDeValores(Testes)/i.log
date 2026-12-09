@@ -1,0 +1,285 @@
+[1796819115.329] [SISTEMA] inicio: traders=6 duracao=60s
+[1796819115.330] [RESERVA_FUNDOS] conta=0 valor=125
+[1796819115.330] [ORDEM_SUBMETIDA] ordem=1 conta=0 tipo=0 acao=3 quantidade=1 preco=125
+[1796819115.330] [RESERVA_ACOES] conta=0 acao=3 quantidade=1
+[1796819115.330] [ORDEM_SUBMETIDA] ordem=2 conta=0 tipo=1 acao=3 quantidade=1 preco=135
+[1796819115.330] [BLOQUEIO] conta=0 ordem=1 acao=3
+[1796819115.330] [RESERVA_FUNDOS] conta=3 valor=135
+[1796819115.330] [ORDEM_SUBMETIDA] ordem=3 conta=3 tipo=0 acao=3 quantidade=1 preco=135
+[1796819115.330] [BLOQUEIO] conta=3 ordem=3 acao=3
+[1796819115.330] [RESERVA_ACOES] conta=1 acao=3 quantidade=1
+[1796819115.330] [ORDEM_SUBMETIDA] ordem=4 conta=1 tipo=1 acao=3 quantidade=1 preco=125
+[1796819115.330] [BLOQUEIO] conta=1 ordem=4 acao=3
+[1796819115.330] [RESERVA_ACOES] conta=2 acao=3 quantidade=1
+[1796819115.330] [RESERVA_FUNDOS] conta=5 valor=135
+[1796819115.330] [ORDEM_SUBMETIDA] ordem=6 conta=5 tipo=0 acao=3 quantidade=1 preco=135
+[1796819115.330] [BLOQUEIO] conta=5 ordem=6 acao=3
+[1796819115.330] [RESERVA_FUNDOS] conta=4 valor=135
+[1796819115.330] [ORDEM_SUBMETIDA] ordem=7 conta=4 tipo=0 acao=3 quantidade=1 preco=135
+[1796819115.330] [BLOQUEIO] conta=4 ordem=7 acao=3
+[1796819115.330] [ORDEM_SUBMETIDA] ordem=5 conta=2 tipo=1 acao=3 quantidade=1 preco=125
+[1796819115.330] [BLOQUEIO] conta=2 ordem=5 acao=3
+[1796819115.430] [TRANSACAO] acao=3 ordem_compra=1 ordem_venda=4 conta_compradora=0 conta_vendedora=1 quantidade=1 preco_execucao=125
+[1796819115.430] [TRANSACAO] acao=3 ordem_compra=3 ordem_venda=2 conta_compradora=3 conta_vendedora=0 quantidade=1 preco_execucao=135
+[1796819115.430] [CARTEIRA] conta=3 saldo=9865 reservado=0 acoes=[10 10 10 11]
+[1796819115.430] [CARTEIRA] conta=5 saldo=9875 reservado=0 acoes=[10 10 10 11]
+[1796819115.430] [CARTEIRA] conta=0 saldo=10010 reservado=0 acoes=[10 10 10 10]
+[1796819115.430] [CARTEIRA] conta=2 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796819115.430] [CARTEIRA] conta=1 saldo=10125 reservado=0 acoes=[10 10 10 9]
+[1796819115.430] [TRANSACAO] acao=3 ordem_compra=6 ordem_venda=5 conta_compradora=5 conta_vendedora=2 quantidade=1 preco_execucao=125
+[1796819115.484] [RESERVA_ACOES] conta=0 acao=2 quantidade=1
+[1796819115.484] [ORDEM_SUBMETIDA] ordem=1 conta=0 tipo=1 acao=2 quantidade=1 preco=121
+[1796819115.484] [BLOQUEIO] conta=0 ordem=1 acao=2
+[1796819115.495] [RESERVA_FUNDOS] conta=2 valor=121
+[1796819115.495] [ORDEM_SUBMETIDA] ordem=2 conta=2 tipo=0 acao=2 quantidade=1 preco=121
+[1796819115.495] [BLOQUEIO] conta=2 ordem=2 acao=2
+[1796819115.523] [RESERVA_ACOES] conta=3 acao=3 quantidade=1
+[1796819115.523] [ORDEM_SUBMETIDA] ordem=8 conta=3 tipo=1 acao=3 quantidade=1 preco=135
+[1796819115.523] [BLOQUEIO] conta=3 ordem=8 acao=3
+[1796819115.532] [TRANSACAO] acao=2 ordem_compra=2 ordem_venda=1 conta_compradora=2 conta_vendedora=0 quantidade=1 preco_execucao=121
+[1796819115.532] [TRANSACAO] acao=3 ordem_compra=7 ordem_venda=8 conta_compradora=4 conta_vendedora=3 quantidade=1 preco_execucao=135
+[1796819115.532] [CARTEIRA] conta=3 saldo=10000 reservado=0 acoes=[10 10 10 10]
+[1796819115.532] [CARTEIRA] conta=0 saldo=10131 reservado=0 acoes=[10 10 9 10]
+[1796819115.532] [CARTEIRA] conta=2 saldo=10004 reservado=0 acoes=[10 10 11 9]
+[1796819115.532] [CARTEIRA] conta=4 saldo=9865 reservado=0 acoes=[10 10 10 11]
+[1796819115.591] [RESERVA_FUNDOS] conta=1 valor=106
+[1796819115.591] [ORDEM_SUBMETIDA] ordem=1 conta=1 tipo=0 acao=1 quantidade=1 preco=106
+[1796819115.591] [BLOQUEIO] conta=1 ordem=1 acao=1
+[1796819115.601] [RESERVA_ACOES] conta=4 acao=1 quantidade=1
+[1796819115.601] [ORDEM_SUBMETIDA] ordem=2 conta=4 tipo=1 acao=1 quantidade=1 preco=106
+[1796819115.601] [BLOQUEIO] conta=4 ordem=2 acao=1
+[1796819115.602] [RESERVA_ACOES] conta=5 acao=1 quantidade=1
+[1796819115.602] [ORDEM_SUBMETIDA] ordem=3 conta=5 tipo=1 acao=1 quantidade=1 preco=106
+[1796819115.602] [BLOQUEIO] conta=5 ordem=3 acao=1
+[1796819115.612] [RESERVA_FUNDOS] conta=0 valor=106
+[1796819115.612] [ORDEM_SUBMETIDA] ordem=4 conta=0 tipo=0 acao=1 quantidade=1 preco=106
+[1796819115.612] [BLOQUEIO] conta=0 ordem=4 acao=1
+[1796819115.632] [TRANSACAO] acao=1 ordem_compra=1 ordem_venda=2 conta_compradora=1 conta_vendedora=4 quantidade=1 preco_execucao=106
+[1796819115.632] [CARTEIRA] conta=4 saldo=9971 reservado=0 acoes=[10 9 10 11]
+[1796819115.632] [CARTEIRA] conta=0 saldo=10025 reservado=0 acoes=[10 11 9 10]
+[1796819115.632] [CARTEIRA] conta=5 saldo=9981 reservado=0 acoes=[10 9 10 11]
+[1796819115.632] [CARTEIRA] conta=1 saldo=10019 reservado=0 acoes=[10 11 10 9]
+[1796819115.632] [TRANSACAO] acao=1 ordem_compra=4 ordem_venda=3 conta_compradora=0 conta_vendedora=5 quantidade=1 preco_execucao=106
+[1796819115.644] [RESERVA_FUNDOS] conta=2 valor=330
+[1796819115.644] [ORDEM_SUBMETIDA] ordem=5 conta=2 tipo=0 acao=1 quantidade=3 preco=110
+[1796819115.644] [BLOQUEIO] conta=2 ordem=5 acao=1
+[1796819115.654] [RESERVA_ACOES] conta=3 acao=1 quantidade=2
+[1796819115.654] [ORDEM_SUBMETIDA] ordem=6 conta=3 tipo=1 acao=1 quantidade=2 preco=112
+[1796819115.654] [BLOQUEIO] conta=3 ordem=6 acao=1
+[1796819115.697] [RESERVA_FUNDOS] conta=5 valor=115
+[1796819115.697] [ORDEM_SUBMETIDA] ordem=3 conta=5 tipo=0 acao=2 quantidade=1 preco=115
+[1796819115.697] [RESERVA_ACOES] conta=5 acao=2 quantidade=1
+[1796819115.697] [ORDEM_SUBMETIDA] ordem=4 conta=5 tipo=1 acao=2 quantidade=1 preco=125
+[1796819115.697] [BLOQUEIO] conta=5 ordem=3 acao=2
+[1796819115.721] [RESERVA_FUNDOS] conta=0 valor=208
+[1796819115.721] [ORDEM_SUBMETIDA] ordem=1 conta=0 tipo=0 acao=0 quantidade=2 preco=104
+[1796819115.721] [BLOQUEIO] conta=0 ordem=1 acao=0
+[1796819115.750] [RESERVA_FUNDOS] conta=1 valor=95
+[1796819115.750] [ORDEM_SUBMETIDA] ordem=2 conta=1 tipo=0 acao=0 quantidade=1 preco=95
+[1796819115.750] [RESERVA_ACOES] conta=1 acao=0 quantidade=1
+[1796819115.750] [ORDEM_SUBMETIDA] ordem=3 conta=1 tipo=1 acao=0 quantidade=1 preco=105
+[1796819115.750] [BLOQUEIO] conta=1 ordem=2 acao=0
+[1796819115.788] [RESERVA_FUNDOS] conta=4 valor=224
+[1796819115.788] [ORDEM_SUBMETIDA] ordem=7 conta=4 tipo=0 acao=1 quantidade=2 preco=112
+[1796819115.788] [BLOQUEIO] conta=4 ordem=7 acao=1
+[1796819115.832] [TRANSACAO] acao=1 ordem_compra=7 ordem_venda=6 conta_compradora=4 conta_vendedora=3 quantidade=2 preco_execucao=112
+[1796819115.832] [CARTEIRA] conta=4 saldo=9747 reservado=0 acoes=[10 11 10 11]
+[1796819115.832] [CARTEIRA] conta=3 saldo=10224 reservado=0 acoes=[10 8 10 10]
+[1796819115.922] [RESERVA_FUNDOS] conta=4 valor=125
+[1796819115.922] [ORDEM_SUBMETIDA] ordem=5 conta=4 tipo=0 acao=2 quantidade=1 preco=125
+[1796819115.922] [BLOQUEIO] conta=4 ordem=5 acao=2
+[1796819115.933] [TRANSACAO] acao=2 ordem_compra=5 ordem_venda=4 conta_compradora=4 conta_vendedora=5 quantidade=1 preco_execucao=125
+[1796819115.933] [CARTEIRA] conta=4 saldo=9622 reservado=0 acoes=[10 11 11 11]
+[1796819115.991] [RESERVA_ACOES] conta=3 acao=0 quantidade=2
+[1796819115.991] [ORDEM_SUBMETIDA] ordem=4 conta=3 tipo=1 acao=0 quantidade=2 preco=104
+[1796819115.991] [BLOQUEIO] conta=3 ordem=4 acao=0
+[1796819116.033] [TRANSACAO] acao=0 ordem_compra=1 ordem_venda=4 conta_compradora=0 conta_vendedora=3 quantidade=2 preco_execucao=104
+[1796819116.033] [CARTEIRA] conta=3 saldo=10432 reservado=0 acoes=[8 8 10 10]
+[1796819116.033] [CARTEIRA] conta=0 saldo=9817 reservado=0 acoes=[12 11 9 10]
+[1796819116.078] [RESERVA_ACOES] conta=4 acao=0 quantidade=1
+[1796819116.078] [ORDEM_SUBMETIDA] ordem=5 conta=4 tipo=1 acao=0 quantidade=1 preco=95
+[1796819116.078] [BLOQUEIO] conta=4 ordem=5 acao=0
+[1796819116.104] [RESERVA_FUNDOS] conta=3 valor=95
+[1796819116.104] [ORDEM_SUBMETIDA] ordem=6 conta=3 tipo=0 acao=0 quantidade=1 preco=95
+[1796819116.104] [RESERVA_ACOES] conta=3 acao=0 quantidade=1
+[1796819116.104] [ORDEM_SUBMETIDA] ordem=7 conta=3 tipo=1 acao=0 quantidade=1 preco=105
+[1796819116.104] [BLOQUEIO] conta=3 ordem=6 acao=0
+[1796819116.133] [TRANSACAO] acao=0 ordem_compra=2 ordem_venda=5 conta_compradora=1 conta_vendedora=4 quantidade=1 preco_execucao=95
+[1796819116.133] [CARTEIRA] conta=4 saldo=9717 reservado=0 acoes=[9 11 11 11]
+[1796819116.133] [BLOQUEIO] conta=1 ordem=3 acao=0
+[1796819116.186] [RESERVA_ACOES] conta=0 acao=2 quantidade=1
+[1796819116.187] [ORDEM_SUBMETIDA] ordem=6 conta=0 tipo=1 acao=2 quantidade=1 preco=115
+[1796819116.187] [BLOQUEIO] conta=0 ordem=6 acao=2
+[1796819116.234] [TRANSACAO] acao=2 ordem_compra=3 ordem_venda=6 conta_compradora=5 conta_vendedora=0 quantidade=1 preco_execucao=115
+[1796819116.234] [CARTEIRA] conta=0 saldo=9932 reservado=0 acoes=[12 11 8 10]
+[1796819116.234] [CARTEIRA] conta=5 saldo=9991 reservado=0 acoes=[10 9 10 11]
+[1796819116.269] [RESERVA_FUNDOS] conta=4 valor=105
+[1796819116.269] [ORDEM_SUBMETIDA] ordem=8 conta=4 tipo=0 acao=0 quantidade=1 preco=105
+[1796819116.269] [BLOQUEIO] conta=4 ordem=8 acao=0
+[1796819116.334] [TRANSACAO] acao=0 ordem_compra=8 ordem_venda=3 conta_compradora=4 conta_vendedora=1 quantidade=1 preco_execucao=105
+[1796819116.334] [CARTEIRA] conta=4 saldo=9612 reservado=0 acoes=[10 11 11 11]
+[1796819116.334] [CARTEIRA] conta=1 saldo=10029 reservado=0 acoes=[10 11 10 9]
+[1796819116.339] [RESERVA_ACOES] conta=5 acao=1 quantidade=3
+[1796819116.339] [ORDEM_SUBMETIDA] ordem=8 conta=5 tipo=1 acao=1 quantidade=3 preco=110
+[1796819116.339] [BLOQUEIO] conta=5 ordem=8 acao=1
+[1796819116.423] [RESERVA_FUNDOS] conta=0 valor=105
+[1796819116.423] [ORDEM_SUBMETIDA] ordem=9 conta=0 tipo=0 acao=0 quantidade=1 preco=105
+[1796819116.423] [BLOQUEIO] conta=0 ordem=9 acao=0
+[1796819116.434] [TRANSACAO] acao=0 ordem_compra=9 ordem_venda=7 conta_compradora=0 conta_vendedora=3 quantidade=1 preco_execucao=105
+[1796819116.434] [TRANSACAO] acao=1 ordem_compra=5 ordem_venda=8 conta_compradora=2 conta_vendedora=5 quantidade=3 preco_execucao=110
+[1796819116.434] [CARTEIRA] conta=0 saldo=9827 reservado=0 acoes=[13 11 8 10]
+[1796819116.434] [CARTEIRA] conta=5 saldo=10321 reservado=0 acoes=[10 6 10 11]
+[1796819116.434] [CARTEIRA] conta=2 saldo=9674 reservado=0 acoes=[10 13 11 9]
+[1796819116.456] [RESERVA_ACOES] conta=4 acao=0 quantidade=1
+[1796819116.456] [ORDEM_SUBMETIDA] ordem=10 conta=4 tipo=1 acao=0 quantidade=1 preco=95
+[1796819116.456] [BLOQUEIO] conta=4 ordem=10 acao=0
+[1796819116.514] [RESERVA_FUNDOS] conta=5 valor=105
+[1796819116.514] [ORDEM_SUBMETIDA] ordem=9 conta=5 tipo=0 acao=1 quantidade=1 preco=105
+[1796819116.514] [RESERVA_ACOES] conta=5 acao=1 quantidade=1
+[1796819116.514] [ORDEM_SUBMETIDA] ordem=10 conta=5 tipo=1 acao=1 quantidade=1 preco=115
+[1796819116.514] [BLOQUEIO] conta=5 ordem=9 acao=1
+[1796819116.521] [RESERVA_ACOES] conta=1 acao=1 quantidade=3
+[1796819116.521] [ORDEM_SUBMETIDA] ordem=11 conta=1 tipo=1 acao=1 quantidade=3 preco=111
+[1796819116.521] [BLOQUEIO] conta=1 ordem=11 acao=1
+[1796819116.534] [TRANSACAO] acao=0 ordem_compra=6 ordem_venda=10 conta_compradora=3 conta_vendedora=4 quantidade=1 preco_execucao=95
+[1796819116.534] [CARTEIRA] conta=4 saldo=9707 reservado=0 acoes=[9 11 11 11]
+[1796819116.534] [CARTEIRA] conta=3 saldo=10442 reservado=0 acoes=[8 8 10 10]
+[1796819116.577] [RESERVA_ACOES] conta=0 acao=1 quantidade=1
+[1796819116.577] [ORDEM_SUBMETIDA] ordem=12 conta=0 tipo=1 acao=1 quantidade=1 preco=105
+[1796819116.577] [BLOQUEIO] conta=0 ordem=12 acao=1
+[1796819116.580] [RESERVA_ACOES] conta=2 acao=2 quantidade=3
+[1796819116.580] [ORDEM_SUBMETIDA] ordem=7 conta=2 tipo=1 acao=2 quantidade=3 preco=122
+[1796819116.580] [BLOQUEIO] conta=2 ordem=7 acao=2
+[1796819116.592] [RESERVA_FUNDOS] conta=4 valor=105
+[1796819116.592] [ORDEM_SUBMETIDA] ordem=13 conta=4 tipo=0 acao=1 quantidade=1 preco=105
+[1796819116.592] [BLOQUEIO] conta=4 ordem=13 acao=1
+[1796819116.595] [RESERVA_FUNDOS] conta=3 valor=125
+[1796819116.595] [ORDEM_SUBMETIDA] ordem=9 conta=3 tipo=0 acao=3 quantidade=1 preco=125
+[1796819116.595] [RESERVA_ACOES] conta=3 acao=3 quantidade=1
+[1796819116.595] [ORDEM_SUBMETIDA] ordem=10 conta=3 tipo=1 acao=3 quantidade=1 preco=135
+[1796819116.595] [BLOQUEIO] conta=3 ordem=9 acao=3
+[1796819116.634] [TRANSACAO] acao=1 ordem_compra=9 ordem_venda=12 conta_compradora=5 conta_vendedora=0 quantidade=1 preco_execucao=105
+[1796819116.634] [BLOQUEIO] conta=5 ordem=10 acao=1
+[1796819116.634] [CARTEIRA] conta=0 saldo=9932 reservado=0 acoes=[13 10 8 10]
+[1796819116.785] [RESERVA_FUNDOS] conta=0 valor=366
+[1796819116.785] [ORDEM_SUBMETIDA] ordem=8 conta=0 tipo=0 acao=2 quantidade=3 preco=122
+[1796819116.785] [BLOQUEIO] conta=0 ordem=8 acao=2
+[1796819116.835] [TRANSACAO] acao=2 ordem_compra=8 ordem_venda=7 conta_compradora=0 conta_vendedora=2 quantidade=3 preco_execucao=122
+[1796819116.835] [CARTEIRA] conta=0 saldo=9566 reservado=0 acoes=[13 10 11 10]
+[1796819116.835] [CARTEIRA] conta=2 saldo=10040 reservado=0 acoes=[10 13 8 9]
+[1796819116.893] [RESERVA_ACOES] conta=0 acao=3 quantidade=1
+[1796819116.893] [ORDEM_SUBMETIDA] ordem=11 conta=0 tipo=1 acao=3 quantidade=1 preco=125
+[1796819116.894] [BLOQUEIO] conta=0 ordem=11 acao=3
+[1796819116.935] [TRANSACAO] acao=3 ordem_compra=9 ordem_venda=11 conta_compradora=3 conta_vendedora=0 quantidade=1 preco_execucao=125
+[1796819116.935] [CARTEIRA] conta=0 saldo=9691 reservado=0 acoes=[13 10 11 9]
+[1796819116.935] [BLOQUEIO] conta=3 ordem=10 acao=3
+[1796819117.021] [RESERVA_FUNDOS] conta=2 valor=115
+[1796819117.021] [ORDEM_SUBMETIDA] ordem=14 conta=2 tipo=0 acao=1 quantidade=1 preco=115
+[1796819117.021] [BLOQUEIO] conta=2 ordem=14 acao=1
+[1796819117.036] [TRANSACAO] acao=1 ordem_compra=14 ordem_venda=10 conta_compradora=2 conta_vendedora=5 quantidade=1 preco_execucao=115
+[1796819117.036] [CARTEIRA] conta=2 saldo=9925 reservado=0 acoes=[10 14 8 9]
+[1796819117.036] [CARTEIRA] conta=5 saldo=10331 reservado=0 acoes=[10 6 10 11]
+[1796819117.111] [RESERVA_FUNDOS] conta=0 valor=135
+[1796819117.111] [ORDEM_SUBMETIDA] ordem=12 conta=0 tipo=0 acao=3 quantidade=1 preco=135
+[1796819117.111] [BLOQUEIO] conta=0 ordem=12 acao=3
+[1796819117.136] [TRANSACAO] acao=3 ordem_compra=12 ordem_venda=10 conta_compradora=0 conta_vendedora=3 quantidade=1 preco_execucao=135
+[1796819117.136] [CARTEIRA] conta=3 saldo=10452 reservado=0 acoes=[8 8 10 10]
+[1796819117.136] [CARTEIRA] conta=0 saldo=9556 reservado=0 acoes=[13 10 11 10]
+[1796819117.188] [RESERVA_ACOES] conta=2 acao=1 quantidade=1
+[1796819117.188] [ORDEM_SUBMETIDA] ordem=15 conta=2 tipo=1 acao=1 quantidade=1 preco=105
+[1796819117.188] [BLOQUEIO] conta=2 ordem=15 acao=1
+[1796819117.199] [RESERVA_ACOES] conta=0 acao=1 quantidade=1
+[1796819117.199] [ORDEM_SUBMETIDA] ordem=16 conta=0 tipo=1 acao=1 quantidade=1 preco=105
+[1796819117.199] [BLOQUEIO] conta=0 ordem=16 acao=1
+[1796819117.205] [RESERVA_FUNDOS] conta=5 valor=105
+[1796819117.205] [ORDEM_SUBMETIDA] ordem=17 conta=5 tipo=0 acao=1 quantidade=1 preco=105
+[1796819117.205] [BLOQUEIO] conta=5 ordem=17 acao=1
+[1796819117.236] [TRANSACAO] acao=1 ordem_compra=17 ordem_venda=15 conta_compradora=5 conta_vendedora=2 quantidade=1 preco_execucao=105
+[1796819117.236] [TRANSACAO] acao=1 ordem_compra=13 ordem_venda=16 conta_compradora=4 conta_vendedora=0 quantidade=1 preco_execucao=105
+[1796819117.236] [CARTEIRA] conta=0 saldo=9661 reservado=0 acoes=[13 9 11 10]
+[1796819117.236] [CARTEIRA] conta=5 saldo=10226 reservado=0 acoes=[10 7 10 11]
+[1796819117.236] [CARTEIRA] conta=4 saldo=9602 reservado=0 acoes=[9 12 11 11]
+[1796819117.236] [CARTEIRA] conta=2 saldo=10030 reservado=0 acoes=[10 13 8 9]
+[1796819117.259] [RESERVA_FUNDOS] conta=3 valor=333
+[1796819117.259] [ORDEM_SUBMETIDA] ordem=18 conta=3 tipo=0 acao=1 quantidade=3 preco=111
+[1796819117.259] [BLOQUEIO] conta=3 ordem=18 acao=1
+[1796819117.312] [RESERVA_ACOES] conta=2 acao=0 quantidade=1
+[1796819117.312] [ORDEM_SUBMETIDA] ordem=11 conta=2 tipo=1 acao=0 quantidade=1 preco=97
+[1796819117.312] [BLOQUEIO] conta=2 ordem=11 acao=0
+[1796819117.324] [RESERVA_FUNDOS] conta=5 valor=234
+[1796819117.324] [ORDEM_SUBMETIDA] ordem=9 conta=5 tipo=0 acao=2 quantidade=2 preco=117
+[1796819117.324] [BLOQUEIO] conta=5 ordem=9 acao=2
+[1796819117.336] [TRANSACAO] acao=1 ordem_compra=18 ordem_venda=11 conta_compradora=3 conta_vendedora=1 quantidade=3 preco_execucao=111
+[1796819117.336] [CARTEIRA] conta=3 saldo=10119 reservado=0 acoes=[8 11 10 10]
+[1796819117.336] [CARTEIRA] conta=1 saldo=10362 reservado=0 acoes=[10 8 10 9]
+[1796819117.370] [RESERVA_ACOES] conta=0 acao=1 quantidade=3
+[1796819117.370] [ORDEM_SUBMETIDA] ordem=19 conta=0 tipo=1 acao=1 quantidade=3 preco=107
+[1796819117.370] [BLOQUEIO] conta=0 ordem=19 acao=1
+[1796819117.406] [RESERVA_FUNDOS] conta=1 valor=125
+[1796819117.406] [ORDEM_SUBMETIDA] ordem=13 conta=1 tipo=0 acao=3 quantidade=1 preco=125
+[1796819117.406] [RESERVA_ACOES] conta=1 acao=3 quantidade=1
+[1796819117.406] [ORDEM_SUBMETIDA] ordem=14 conta=1 tipo=1 acao=3 quantidade=1 preco=135
+[1796819117.406] [BLOQUEIO] conta=1 ordem=13 acao=3
+[1796819117.430] [RESERVA_FUNDOS] conta=4 valor=97
+[1796819117.430] [ORDEM_SUBMETIDA] ordem=12 conta=4 tipo=0 acao=0 quantidade=1 preco=97
+[1796819117.430] [BLOQUEIO] conta=4 ordem=12 acao=0
+[1796819117.436] [TRANSACAO] acao=0 ordem_compra=12 ordem_venda=11 conta_compradora=4 conta_vendedora=2 quantidade=1 preco_execucao=97
+[1796819117.436] [CARTEIRA] conta=4 saldo=9505 reservado=0 acoes=[10 12 11 11]
+[1796819117.436] [CARTEIRA] conta=2 saldo=10127 reservado=0 acoes=[9 13 8 9]
+[1796819117.520] [RESERVA_ACOES] conta=2 acao=2 quantidade=2
+[1796819117.520] [ORDEM_SUBMETIDA] ordem=10 conta=2 tipo=1 acao=2 quantidade=2 preco=117
+[1796819117.520] [BLOQUEIO] conta=2 ordem=10 acao=2
+[1796819117.533] [RESERVA_ACOES] conta=3 acao=3 quantidade=1
+[1796819117.533] [ORDEM_SUBMETIDA] ordem=15 conta=3 tipo=1 acao=3 quantidade=1 preco=125
+[1796819117.533] [BLOQUEIO] conta=3 ordem=15 acao=3
+[1796819117.537] [TRANSACAO] acao=2 ordem_compra=9 ordem_venda=10 conta_compradora=5 conta_vendedora=2 quantidade=2 preco_execucao=117
+[1796819117.537] [CARTEIRA] conta=2 saldo=10361 reservado=0 acoes=[9 13 6 9]
+[1796819117.537] [TRANSACAO] acao=3 ordem_compra=13 ordem_venda=15 conta_compradora=1 conta_vendedora=3 quantidade=1 preco_execucao=125
+[1796819117.537] [BLOQUEIO] conta=1 ordem=14 acao=3
+[1796819117.537] [CARTEIRA] conta=3 saldo=10244 reservado=0 acoes=[8 11 10 9]
+[1796819117.537] [CARTEIRA] conta=5 saldo=9992 reservado=0 acoes=[10 7 12 11]
+[1796819117.593] [RESERVA_FUNDOS] conta=4 valor=198
+[1796819117.593] [ORDEM_SUBMETIDA] ordem=13 conta=4 tipo=0 acao=0 quantidade=2 preco=99
+[1796819117.593] [BLOQUEIO] conta=4 ordem=13 acao=0
+[1796819117.631] [RESERVA_FUNDOS] conta=3 valor=402
+[1796819117.631] [ORDEM_SUBMETIDA] ordem=16 conta=3 tipo=0 acao=3 quantidade=3 preco=134
+[1796819117.631] [BLOQUEIO] conta=3 ordem=16 acao=3
+[1796819117.670] [RESERVA_FUNDOS] conta=5 valor=135
+[1796819117.670] [ORDEM_SUBMETIDA] ordem=17 conta=5 tipo=0 acao=3 quantidade=1 preco=135
+[1796819117.670] [BLOQUEIO] conta=5 ordem=17 acao=3
+[1796819117.696] [RESERVA_ACOES] conta=2 acao=0 quantidade=1
+[1796819117.696] [ORDEM_SUBMETIDA] ordem=14 conta=2 tipo=1 acao=0 quantidade=1 preco=99
+[1796819117.696] [BLOQUEIO] conta=2 ordem=14 acao=0
+[1796819117.737] [TRANSACAO] acao=3 ordem_compra=17 ordem_venda=14 conta_compradora=5 conta_vendedora=1 quantidade=1 preco_execucao=135
+[1796819117.737] [CARTEIRA] conta=5 saldo=9857 reservado=0 acoes=[10 7 12 12]
+[1796819117.737] [CARTEIRA] conta=1 saldo=10372 reservado=0 acoes=[10 8 10 9]
+[1796819117.794] [RESERVA_ACOES] conta=1 acao=1 quantidade=3
+[1796819117.794] [ORDEM_SUBMETIDA] ordem=20 conta=1 tipo=1 acao=1 quantidade=3 preco=111
+[1796819117.794] [BLOQUEIO] conta=1 ordem=20 acao=1
+[1796819117.883] [RESERVA_FUNDOS] conta=5 valor=105
+[1796819117.883] [ORDEM_SUBMETIDA] ordem=21 conta=5 tipo=0 acao=1 quantidade=1 preco=105
+[1796819117.883] [RESERVA_ACOES] conta=5 acao=1 quantidade=1
+[1796819117.883] [ORDEM_SUBMETIDA] ordem=22 conta=5 tipo=1 acao=1 quantidade=1 preco=115
+[1796819117.883] [BLOQUEIO] conta=5 ordem=21 acao=1
+[1796819122.370] [LIBERTACAO_ACOES] conta=0 acao=1 quantidade=3
+[1796819122.370] [TIMEOUT] ordem=19 conta=0 acao=1 quantidade=3
+[1796819122.370] [CARTEIRA] conta=0 saldo=9661 reservado=0 acoes=[13 9 11 10]
+[1796819122.593] [LIBERTACAO_FUNDOS] conta=4 valor=198
+[1796819122.593] [TIMEOUT] ordem=13 conta=4 acao=0 quantidade=2
+[1796819122.593] [CARTEIRA] conta=4 saldo=9505 reservado=0 acoes=[10 12 11 11]
+[1796819122.631] [LIBERTACAO_FUNDOS] conta=3 valor=402
+[1796819122.631] [TIMEOUT] ordem=16 conta=3 acao=3 quantidade=3
+[1796819122.631] [CARTEIRA] conta=3 saldo=10244 reservado=0 acoes=[8 11 10 9]
+[1796819122.696] [LIBERTACAO_ACOES] conta=2 acao=0 quantidade=1
+[1796819122.697] [TIMEOUT] ordem=14 conta=2 acao=0 quantidade=1
+[1796819122.697] [CARTEIRA] conta=2 saldo=10361 reservado=0 acoes=[9 13 6 9]
+[1796819122.794] [LIBERTACAO_ACOES] conta=1 acao=1 quantidade=3
+[1796819122.794] [TIMEOUT] ordem=20 conta=1 acao=1 quantidade=3
+[1796819122.794] [CARTEIRA] conta=1 saldo=10372 reservado=0 acoes=[10 8 10 9]
+[1796819122.884] [LIBERTACAO_FUNDOS] conta=5 valor=105
+[1796819122.884] [TIMEOUT] ordem=21 conta=5 acao=1 quantidade=1
+[1796819122.884] [BLOQUEIO] conta=5 ordem=22 acao=1
+[1796819127.884] [LIBERTACAO_ACOES] conta=5 acao=1 quantidade=1
+[1796819127.884] [TIMEOUT] ordem=22 conta=5 acao=1 quantidade=1
+[1796819127.884] [CARTEIRA] conta=5 saldo=9857 reservado=0 acoes=[10 7 12 12]
+[1796819128.335] [SISTEMA] fim: submetidas=63 executadas=56 deadlock=0 timeout=7 rejeitadas=0 invariantes=OK
