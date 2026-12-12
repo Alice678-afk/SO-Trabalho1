@@ -8,7 +8,8 @@ O projeto implementa um simulador concorrente de uma bolsa de valores em C, em L
 
 ```text
 BolsaDeValores/
-├── Relatório.pdf
+├── SO-Relatório.pdf
+├── SO-Relatório.docx
 ├── Makefile
 ├── README.md
 ├── ParteA/
