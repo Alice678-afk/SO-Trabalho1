@@ -1,0 +1,18 @@
+[1797090535.032] [RESERVA_FUNDOS] conta=1 valor=100
+[1797090535.032] [ORDEM_SUBMETIDA] ordem=1 conta=1 tipo=0 acao=0 quantidade=1 preco=100
+[1797090535.032] [RESERVA_FUNDOS] conta=2 valor=10000
+[1797090535.032] [RESERVA_FUNDOS] conta=3 valor=100
+[1797090535.032] [ORDEM_SUBMETIDA] ordem=1 conta=3 tipo=0 acao=1 quantidade=1 preco=100
+[1797090535.032] [RESERVA_ACOES] conta=4 acao=1 quantidade=1
+[1797090535.032] [ORDEM_SUBMETIDA] ordem=2 conta=4 tipo=1 acao=1 quantidade=1 preco=100
+[1797090535.034] [BLOQUEIO] conta=0 recurso=fundos pedido=20000 saldo=10000
+[1797090535.034] [BLOQUEIO] conta=1 ordem=1 acao=0
+[1797090535.034] [BLOQUEIO] conta=2 recurso=fundos pedido=5000 saldo=0
+[1797090535.034] [BLOQUEIO] conta=3 ordem=1 acao=1
+[1797090536.033] [LIBERTACAO_FUNDOS] conta=2 valor=6000
+[1797090536.034] [RESERVA_FUNDOS] conta=2 valor=5000
+[1797090536.034] [TRANSACAO] acao=1 ordem_compra=1 ordem_venda=2 conta_compradora=3 conta_vendedora=4 quantidade=1 preco_execucao=100
+[1797090540.034] [TIMEOUT] conta=0 pedido_fundos=20000
+[1797090540.034] [LIBERTACAO_FUNDOS] conta=1 valor=100
+[1797090540.034] [TIMEOUT] ordem=1 conta=1 acao=0 quantidade=1
+[1797090540.035] [LIBERTACAO_FUNDOS] conta=2 valor=9000
